@@ -75,6 +75,11 @@ function extractControllerCalls(sourceCode, filePath, extension) {
       node.specifiers.forEach((specifier) => {
         importedModules.push({
           name: specifier.local.name,
+          importedName:
+            specifier.type === "ImportSpecifier"
+              ? specifier.imported.name
+              : "default",
+          type: specifier.type,
           source: node.source.value,
         });
       });
@@ -112,8 +117,10 @@ function extractControllerCalls(sourceCode, filePath, extension) {
       if (serviceImport) {
         serviceCalls.push({
           controllerName: currentController,
+          controllerSourceFile: filePath,
           object,
           method,
+          importedName: serviceImport.importedName,
           line: node.loc?.start.line,
           sourceFile: serviceImport.source,
         });

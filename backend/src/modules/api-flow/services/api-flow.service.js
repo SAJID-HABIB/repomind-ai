@@ -7,8 +7,16 @@ import { matchEndpoints } from "./endpointMatcher.service.js";
 import { createExecutionFlow } from "./executionTracer.service.js";
 import { extractMiddlewareDetails } from "../parsers/middleware.parser.js";
 import { extractMountRoutes } from "../parsers/mountRoutes.parser.js";
+import { buildImportExportMap } from "./importExport.resolver.js";
+import { resolveImportedAxiosInstances } from "./axiosInstance.resolver.js";
 
 async function analyzeApiFlow(selectedFiles) {
+  const importExportMap = buildImportExportMap(selectedFiles);
+
+  const importedAxiosInstances = resolveImportedAxiosInstances(
+    selectedFiles,
+    importExportMap,
+  );
   const frontendRequests = [];
   const backendRoutes = [];
   const mountRoutes = [];
@@ -38,6 +46,7 @@ async function analyzeApiFlow(selectedFiles) {
         file.content,
         file.path,
         extension,
+        importedAxiosInstances,
       );
 
       frontendRequests.push(...requests);
@@ -65,7 +74,7 @@ async function analyzeApiFlow(selectedFiles) {
       controllerDeclarations.push(...controllerResult.controllers);
     }
 
-    const services = extractServiceDetails(file.content, extension);
+    const services = extractServiceDetails(file.content, file.path, extension);
     const middlewares = extractMiddlewareDetails(
       file.content,
       file.path,
@@ -120,6 +129,7 @@ async function analyzeApiFlow(selectedFiles) {
         serviceDetails,
         middlewareDetails,
         controllerDeclarations,
+        importExportMap,
       );
     });
 

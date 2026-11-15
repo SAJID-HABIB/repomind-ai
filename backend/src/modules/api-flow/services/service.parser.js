@@ -1,6 +1,6 @@
 import { parse } from "@babel/parser";
 
-function extractServiceDetails(sourceCode, extension) {
+function extractServiceDetails(sourceCode, filePath, extension) {
   const plugins = [];
 
   if ([".ts", ".tsx"].includes(extension)) {
@@ -49,6 +49,7 @@ function extractServiceDetails(sourceCode, extension) {
     if (node.type === "FunctionDeclaration" && !currentFunction) {
       currentFunction = {
         functionName: node.id?.name,
+        sourceFile: filePath,
         line: node.loc?.start.line,
         databaseCalls: [],
       };
@@ -64,6 +65,7 @@ function extractServiceDetails(sourceCode, extension) {
     ) {
       currentFunction = {
         functionName: node.id?.name,
+        sourceFile: filePath,
         line: node.loc?.start.line,
         databaseCalls: [],
       };
@@ -76,6 +78,7 @@ function extractServiceDetails(sourceCode, extension) {
     ) {
       currentFunction = {
         functionName: node.key?.name,
+        sourceFile: filePath,
         line: node.loc?.start.line,
         databaseCalls: [],
       };

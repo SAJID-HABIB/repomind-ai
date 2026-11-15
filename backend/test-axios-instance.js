@@ -13,6 +13,7 @@ const selectedFiles = [
     export const api = axios.create({
       baseURL: "http://localhost:5000/api",
     });
+    export default api;
 
     export const authClient = axios.create({
       baseURL: "http://localhost:5000/auth",
@@ -22,10 +23,12 @@ const selectedFiles = [
   {
   path: "frontend/src/api/user.api.js",
   content: `
-    import * as apiServices from "../services/api.js";
+  import defaultApi from "../services/api.js";
 
-    apiServices.api.get("/users");
-    apiServices.authClient.get("/login");
+defaultApi.get("/users");
+
+userApi.get("/users");
+authenticationApi.get("/login");
   `,
 },
 ];

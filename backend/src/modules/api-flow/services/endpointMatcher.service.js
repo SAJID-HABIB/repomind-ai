@@ -18,19 +18,15 @@ function matchEndpoint(frontendRequest, backendRoute) {
   return sameMethod && samePath;
 }
 
-function matchEndpoints(frontendRequest, backendRoute) {
-  return frontendRequest.map((request) => {
-    const matchedRoutes = backendRoute.filter((route) =>
-      matchEndpoint(request, route),
-    );
-    return {
-      frontendRequest: request,
-      matchedRoutes,
-      matched: matchedRoutes.length > 0,
-    };
-  });
-}
+function matchEndpoint(frontendRequest, backendRoute) {
+  const sameMethod =
+    frontendRequest.method?.toUpperCase() ===
+    backendRoute.method?.toUpperCase();
 
+  const samePath = matchDynamicPath(frontendRequest.url, backendRoute.path);
+
+  return sameMethod && samePath;
+}
 function matchDynamicPath(requestPath, routePath) {
   const requestSegments = normalizePath(requestPath).split("/");
   const routeSegments = normalizePath(routePath).split("/");

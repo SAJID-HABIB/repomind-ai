@@ -2,7 +2,7 @@ import { parse } from "@babel/parser";
 function extractAxiosInstances(sourceCode, filePath) {
   const ast = parse(sourceCode, {
     sourceType: "unambiguous",
-    plugins: [".jsx", "typescript"],
+    plugins: ["jsx", "typescript"],
   });
   const instances = [];
   function visit(node) {
@@ -60,6 +60,38 @@ function resolveImportedAxiosInstances(selectedFiles, importExportMap) {
 
       for (const specifier of imported.specifiers) {
         const resolvedExport = specifier.resolvedExport;
+        if (resolvedExport?.type === "namespace") {
+          const sourceFileRecord = importExportMap.find(
+            (item) => item.filePath === resolvedExport.filePath,
+          );
+
+          if (!sourceFileRecord) continue;
+
+          const axiosInstances = extractAxiosInstances(
+            selectedFiles.find((item) => item.path === resolvedExport.filePath)
+              ?.content || "",
+            resolvedExport.filePath,
+          );
+
+          for (const instance of axiosInstances) {
+            const matchingExport = sourceFileRecord.exports.find(
+              (item) =>
+                item.type === "named" && item.local === instance.instanceName,
+            );
+
+            if (!matchingExport) continue;
+
+            importedInstances.push({
+              instanceName: `${specifier.local}.${matchingExport.exported}`,
+              originalInstanceName: instance.instanceName,
+              baseURL: instance.baseURL,
+              sourceFile: instance.sourceFile,
+              importedIn: file.filePath,
+            });
+          }
+
+          continue;
+        }
 
         if (!resolvedExport) continue;
         const exportName =

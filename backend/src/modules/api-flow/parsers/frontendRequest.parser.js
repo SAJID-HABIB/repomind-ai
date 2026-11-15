@@ -1,5 +1,5 @@
 import { parse } from "@babel/parser";
-function extractUrl(argument, sourceCode) {
+function extractUrl(argument, sourceCode, visited = new Set()) {
   if (!argument) {
     return null;
   }
@@ -21,20 +21,52 @@ function extractUrl(argument, sourceCode) {
     });
     return parts.join("");
   }
+  if (argument.type === "BinaryExpression" && argument.operator === "+") {
+    const left = extractUrl(argument.left, sourceCode, visited);
+    const right = extractUrl(argument.right, sourceCode, visited);
+
+    if (left !== null && right !== null) {
+      return left + right;
+    }
+
+    return null;
+  }
   if (argument.type === "Identifier") {
     const variableName = argument.name;
+    if (visited.has(variableName)) {
+      return null;
+    }
+
+    visited.add(variableName);
 
     const variableRegex = new RegExp(
-      `\\b(?:const|let|var)\\s+${variableName}\\s*=\\s*["'\`]([^"'\`]*)["'\`]`,
+      `\\b(?:const|let|var)\\s+${variableName}\\s*=\\s*([^;\\n]+)`,
     );
 
     const match = sourceCode.match(variableRegex);
 
-    return match ? match[1] : null;
+    if (match) {
+      const variableValue = match[1].trim();
+
+      const variableAst = parse(variableValue, {
+        sourceType: "unambiguous",
+      });
+
+      const variableExpression = variableAst.program.body[0]?.expression;
+
+      return extractUrl(variableExpression, sourceCode, visited);
+    }
+
+    return null;
   }
   return null;
 }
-function extractFrontendRequests(sourceCode, filePath, extension) {
+function extractFrontendRequests(
+  sourceCode,
+  filePath,
+  extension,
+  importedAxiosInstances = [],
+) {
   const plugins = [];
   if ([".ts", ".tsx"].includes(extension)) {
     plugins.push("typescript");
@@ -60,7 +92,7 @@ function extractFrontendRequests(sourceCode, filePath, extension) {
   }
 
   const requests = [];
-  const axiosInstances = new Set();
+  const axiosInstances = new Map();
 
   function collectAxiosInstances(node) {
     if (
@@ -72,7 +104,27 @@ function extractFrontendRequests(sourceCode, filePath, extension) {
       node.init.callee.object.name === "axios" &&
       node.init.callee.property.name === "create"
     ) {
-      axiosInstances.add(node.id.name);
+      const config = node.init.arguments[0];
+
+      let baseURL = null;
+
+      if (config?.type === "ObjectExpression") {
+        const baseURLProperty = config.properties.find(
+          (property) =>
+            property.type === "ObjectProperty" &&
+            (property.key.name === "baseURL" ||
+              property.key.value === "baseURL"),
+        );
+
+        if (baseURLProperty?.value?.type === "StringLiteral") {
+          baseURL = baseURLProperty.value.value;
+        }
+      }
+
+      axiosInstances.set(node.id.name, {
+        instanceName: node.id.name,
+        baseURL,
+      });
     }
 
     for (const key of Object.keys(node)) {
@@ -110,6 +162,13 @@ function extractFrontendRequests(sourceCode, filePath, extension) {
   }
 
   collectAxiosInstances(ast.program);
+  const importedInstanceMap = new Map();
+
+  for (const instance of importedAxiosInstances) {
+    if (instance.importedIn === filePath) {
+      importedInstanceMap.set(instance.instanceName, instance);
+    }
+  }
   const apiImports = ast.program.body
     .filter(
       (node) =>
@@ -174,19 +233,49 @@ function extractFrontendRequests(sourceCode, filePath, extension) {
     }
     if (
       node.type === "CallExpression" &&
-      node.callee?.type === "MemberExpression" &&
-      node.callee.object?.type === "Identifier" &&
-      node.callee.object.name === "axios"
+      node.callee?.type === "MemberExpression"
     ) {
-      const method = node.callee.property.name.toUpperCase();
-      if (["GET", "POST", "PUT", "PATCH", "DELETE"].includes(method)) {
-        requests.push({
-          method,
-          url: extractUrl(node.arguments[0], sourceCode),
-          requestType: "axios",
-          sourceFile: filePath,
-          line: node.loc?.start.line,
-        });
+      const objectName =
+        node.callee.object?.type === "Identifier"
+          ? node.callee.object.name
+          : null;
+
+      const methodName = node.callee.computed
+        ? node.callee.property?.value
+        : node.callee.property?.name;
+
+      const supportedMethods = ["GET", "POST", "PUT", "PATCH", "DELETE"];
+
+      if (objectName && supportedMethods.includes(methodName?.toUpperCase())) {
+        const method = methodName.toUpperCase();
+
+        const isAxios =
+          objectName === "axios" ||
+          axiosInstances.has(objectName) ||
+          importedInstanceMap.has(objectName);
+
+        if (isAxios) {
+          const requestUrl = extractUrl(node.arguments[0], sourceCode);
+
+          const axiosInstance =
+            axiosInstances.get(objectName) ||
+            importedInstanceMap.get(objectName);
+          const baseURL = axiosInstance?.baseURL;
+
+          let finalUrl = requestUrl;
+
+          if (baseURL && requestUrl && !/^https?:\/\//i.test(requestUrl)) {
+            finalUrl = `${baseURL.replace(/\/+$/, "")}/${requestUrl.replace(/^\/+/, "")}`;
+          }
+
+          requests.push({
+            method,
+            url: finalUrl,
+            requestType: "axios",
+            sourceFile: filePath,
+            line: node.loc?.start.line,
+          });
+        }
       }
     }
     for (const key of Object.keys(node)) {

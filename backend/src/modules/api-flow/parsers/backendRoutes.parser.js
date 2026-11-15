@@ -77,7 +77,13 @@ function extractBackendRoutes(sourceCode, filePath, extension) {
           if (argument.type === "Identifier") {
             return argument.name;
           }
-
+          if (
+            argument.type === "MemberExpression" &&
+            argument.object.type === "Identifier" &&
+            argument.property.type === "Identifier"
+          ) {
+            return argument.property.name;
+          }
           if (argument.type === "ArrowFunctionExpression") {
             return "inline-arrow-function";
           }
@@ -91,10 +97,35 @@ function extractBackendRoutes(sourceCode, filePath, extension) {
         .filter(Boolean);
 
       if (routePath !== null) {
-        const controllerImports = handlers
-          .map((handler) =>
-            importedControllers.find((item) => item.name === handler),
-          )
+        const controllerImports = node.arguments
+          .slice(1)
+          .map((argument) => {
+            if (
+              argument.type === "MemberExpression" &&
+              argument.object.type === "Identifier" &&
+              argument.property.type === "Identifier"
+            ) {
+              const importedController = importedControllers.find(
+                (item) => item.name === argument.object.name,
+              );
+
+              if (importedController) {
+                return {
+                  name: argument.property.name,
+                  object: argument.object.name,
+                  source: importedController.source,
+                };
+              }
+            }
+
+            if (argument.type === "Identifier") {
+              return importedControllers.find(
+                (item) => item.name === argument.name,
+              );
+            }
+
+            return null;
+          })
           .filter(Boolean);
         routes.push({
           method: node.callee.property.name.toUpperCase(),

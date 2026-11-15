@@ -218,7 +218,10 @@ function buildImportExportMap(selectedFiles) {
 
             return {
               type: "named",
-              imported: specifier.imported.name,
+              imported:
+                specifier.imported.type === "Identifier"
+                  ? specifier.imported.name
+                  : specifier.imported.value,
               local: specifier.local.name,
             };
           }),
