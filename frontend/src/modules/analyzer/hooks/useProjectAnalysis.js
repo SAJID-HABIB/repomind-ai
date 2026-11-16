@@ -25,6 +25,7 @@ function useProjectAnalysis({
     setIsLocalScanning(true);
     setLocalScanError("");
     setAnalysisResult(null);
+    setSourceFiles([]);
     setCurrentPage(1);
     setExpandedFile(null);
 
@@ -72,6 +73,7 @@ function useProjectAnalysis({
     setIsGitHubScanning(true);
     setGithubScanError("");
     setAnalysisResult(null);
+    setSourceFiles([]);
     setCurrentPage(1);
     setExpandedFile(null);
     try {

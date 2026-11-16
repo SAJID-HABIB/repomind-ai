@@ -1,5 +1,13 @@
 import { parse } from "@babel/parser";
 function extractUrl(argument, sourceCode, visited = new Set()) {
+console.log("URL ARGUMENT:", {
+  type: argument?.type,
+  name: argument?.name,
+  value: argument?.value,
+});
+  if (argument?.type === "Identifier") {
+  console.log("IDENTIFIER FOUND:", argument.name);
+}
   if (!argument) {
     return null;
   }
@@ -33,6 +41,7 @@ function extractUrl(argument, sourceCode, visited = new Set()) {
   }
   if (argument.type === "Identifier") {
     const variableName = argument.name;
+    console.log("Resolving URL variable:", variableName);
     if (visited.has(variableName)) {
       return null;
     }
@@ -44,6 +53,7 @@ function extractUrl(argument, sourceCode, visited = new Set()) {
     );
 
     const match = sourceCode.match(variableRegex);
+    console.log("Variable declaration found:", match?.[1]);
 
     if (match) {
       const variableValue = match[1].trim();

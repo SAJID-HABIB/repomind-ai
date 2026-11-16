@@ -36,6 +36,7 @@ function extractServiceDetails(sourceCode, filePath, extension) {
 
   const visited = new WeakSet();
   let currentFunction = null;
+  let currentClass = null;
   function visit(node) {
     if (!node || typeof node !== "object") {
       return;
@@ -46,8 +47,16 @@ function extractServiceDetails(sourceCode, filePath, extension) {
     visited.add(node);
     let previousFunction = currentFunction;
     let enteredFunction = false;
+    const previousClass = currentClass;
+    let enteredClass = false;
+
+    if (node.type === "ClassDeclaration") {
+      currentClass = node.id?.name || null;
+      enteredClass = true;
+    }
     if (node.type === "FunctionDeclaration" && !currentFunction) {
       currentFunction = {
+        className: currentClass,
         functionName: node.id?.name,
         sourceFile: filePath,
         line: node.loc?.start.line,
@@ -64,6 +73,7 @@ function extractServiceDetails(sourceCode, filePath, extension) {
       !currentFunction
     ) {
       currentFunction = {
+        className: currentClass,
         functionName: node.id?.name,
         sourceFile: filePath,
         line: node.loc?.start.line,
@@ -77,6 +87,7 @@ function extractServiceDetails(sourceCode, filePath, extension) {
       !currentFunction
     ) {
       currentFunction = {
+        className: currentClass,
         functionName: node.key?.name,
         sourceFile: filePath,
         line: node.loc?.start.line,
@@ -124,6 +135,7 @@ function extractServiceDetails(sourceCode, filePath, extension) {
     if (enteredFunction) {
       currentFunction = previousFunction;
     }
+    if (enteredClass) currentClass = previousClass;
   }
   visit(ast.program);
   return serviceDetails;

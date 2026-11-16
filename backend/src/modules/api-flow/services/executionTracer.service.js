@@ -131,7 +131,11 @@ function matchControllerServices(
 
     const matchedService = serviceDetails.find(
       (service) =>
-        service.functionName === controllerCall.method &&
+        service.functionName ===
+          (controllerCall.importedName &&
+          controllerCall.importedName !== "default"
+            ? controllerCall.importedName
+            : controllerCall.method) &&
         servicePath &&
         normalizePath(service.sourceFile) === normalizePath(servicePath),
     );

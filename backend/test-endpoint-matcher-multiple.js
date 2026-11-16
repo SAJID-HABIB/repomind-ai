@@ -1,4 +1,4 @@
-import { matchEndpoints } from "./src/modules/api-flow/services/endpointMatcher.service.js";
+import { matchEndpoint } from "./src/modules/api-flow/services/endpointMatcher.service.js";
 
 // Frontend API Requests
 const frontendRequests = [
@@ -47,6 +47,6 @@ const backendRoutes = [
 ];
 
 // Run matcher
-const results = matchEndpoints(frontendRequests, backendRoutes);
+const results = matchEndpoint(frontendRequests, backendRoutes);
 
 console.log(JSON.stringify(results, null, 2));

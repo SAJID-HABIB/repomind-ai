@@ -146,6 +146,7 @@ async function analyzeApiFlow(selectedFiles) {
     totalRoutes: backendRoutes.length,
     totalMatched: matchedEndpoints.filter((match) => match.matched).length,
     executionFlows,
+    serviceDetails,
   };
 }
 

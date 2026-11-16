@@ -346,4 +346,4 @@ function buildImportExportMap(selectedFiles) {
   return results;
 }
 
-export { buildImportExportMap };
+export { buildImportExportMap, normalizePath };

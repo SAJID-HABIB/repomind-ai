@@ -11,14 +11,6 @@ function normalizePath(path) {
 }
 
 function matchEndpoint(frontendRequest, backendRoute) {
-  const sameMethod = frontendRequest.method === backendRoute.method;
-
-  const samePath = matchDynamicPath(frontendRequest.url, backendRoute.path);
-
-  return sameMethod && samePath;
-}
-
-function matchEndpoint(frontendRequest, backendRoute) {
   const sameMethod =
     frontendRequest.method?.toUpperCase() ===
     backendRoute.method?.toUpperCase();
@@ -35,6 +27,19 @@ function matchDynamicPath(requestPath, routePath) {
   }
   return routeSegments.every((segment, index) => {
     return segment.startsWith(":") || segment === requestSegments[index];
+  });
+}
+function matchEndpoints(frontendRequests, backendRoutes) {
+  return frontendRequests.map((frontendRequest) => {
+    const matchedRoutes = backendRoutes.filter((backendRoute) =>
+      matchEndpoint(frontendRequest, backendRoute),
+    );
+
+    return {
+      frontendRequest,
+      matched: matchedRoutes.length > 0,
+      matchedRoutes,
+    };
   });
 }
 export { normalizePath, matchEndpoint, matchDynamicPath, matchEndpoints };
