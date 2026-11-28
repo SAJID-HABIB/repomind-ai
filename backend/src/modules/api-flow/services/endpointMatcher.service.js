@@ -16,12 +16,25 @@ function matchEndpoint(frontendRequest, backendRoute) {
     backendRoute.method?.toUpperCase();
 
   const samePath = matchDynamicPath(frontendRequest.url, backendRoute.path);
+  console.log("ENDPOINT MATCH:", {
+  frontendUrl: frontendRequest.url,
+  frontendMethod: frontendRequest.method,
+  backendPath: backendRoute.path,
+  backendMethod: backendRoute.method,
+  samePath,
+});
 
   return sameMethod && samePath;
 }
 function matchDynamicPath(requestPath, routePath) {
   const requestSegments = normalizePath(requestPath).split("/");
   const routeSegments = normalizePath(routePath).split("/");
+  console.log("MATCHING PATHS:", {
+  requestPath,
+  routePath,
+  requestSegments,
+  routeSegments,
+});
   if (requestSegments.length !== routeSegments.length) {
     return false;
   }

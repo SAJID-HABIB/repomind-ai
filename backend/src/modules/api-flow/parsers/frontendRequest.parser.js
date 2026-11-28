@@ -1,24 +1,25 @@
-import { parse } from "@babel/parser";
+import { parse, parseExpression } from "@babel/parser";
 function extractUrl(argument, sourceCode, visited = new Set()) {
-console.log("URL ARGUMENT:", {
-  type: argument?.type,
-  name: argument?.name,
-  value: argument?.value,
-});
-  if (argument?.type === "Identifier") {
-  console.log("IDENTIFIER FOUND:", argument.name);
-}
   if (!argument) {
     return null;
   }
+
+  console.log("URL ARGUMENT:", {
+    type: argument.type,
+    name: argument.name,
+    value: argument.value,
+  });
+
   if (argument.type === "StringLiteral") {
     return argument.value;
   }
+
   if (argument.type === "TemplateLiteral") {
     const parts = [];
 
     argument.quasis.forEach((quasi, index) => {
       parts.push(quasi.value.cooked ?? quasi.value.raw);
+
       if (index < argument.expressions.length) {
         const expression = argument.expressions[index];
 
@@ -27,8 +28,10 @@ console.log("URL ARGUMENT:", {
         );
       }
     });
+
     return parts.join("");
   }
+
   if (argument.type === "BinaryExpression" && argument.operator === "+") {
     const left = extractUrl(argument.left, sourceCode, visited);
     const right = extractUrl(argument.right, sourceCode, visited);
@@ -39,9 +42,12 @@ console.log("URL ARGUMENT:", {
 
     return null;
   }
+
   if (argument.type === "Identifier") {
     const variableName = argument.name;
+
     console.log("Resolving URL variable:", variableName);
+
     if (visited.has(variableName)) {
       return null;
     }
@@ -53,6 +59,7 @@ console.log("URL ARGUMENT:", {
     );
 
     const match = sourceCode.match(variableRegex);
+
     console.log("Variable declaration found:", match?.[1]);
 
     if (match) {
@@ -61,16 +68,33 @@ console.log("URL ARGUMENT:", {
       const variableAst = parse(variableValue, {
         sourceType: "unambiguous",
       });
+      console.log("VARIABLE VALUE RAW:", JSON.stringify(variableValue));
 
-      const variableExpression = variableAst.program.body[0]?.expression;
+console.log("PARSED AST BODY:", variableAst.program?.body);
 
-      return extractUrl(variableExpression, sourceCode, visited);
+console.log("FIRST BODY NODE:", variableAst.program?.body?.[0]);
+
+      const variableExpression = parseExpression(variableValue);
+
+      console.log("VARIABLE EXPRESSION:", variableExpression);
+
+      const resolvedUrl = extractUrl(
+        variableExpression,
+        sourceCode,
+        visited,
+      );
+
+      console.log("FINAL RESOLVED URL:", resolvedUrl);
+
+      return resolvedUrl;
     }
 
     return null;
   }
+
   return null;
 }
+
 function extractFrontendRequests(
   sourceCode,
   filePath,
@@ -235,7 +259,11 @@ function extractFrontendRequests(
 
       requests.push({
         method,
-        url: extractUrl(node.arguments[0], sourceCode),
+        url: (() => {
+          console.log("FETCH SOURCE FILE:", filePath);
+          console.log("FETCH ARGUMENT:", node.arguments[0]);
+          return extractUrl(node.arguments[0], sourceCode);
+        })(),
         requestType: "fetch",
         sourceFile: filePath,
         line: node.loc?.start.line,

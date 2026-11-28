@@ -11,6 +11,7 @@ import { buildImportExportMap } from "./importExport.resolver.js";
 import { resolveImportedAxiosInstances } from "./axiosInstance.resolver.js";
 
 async function analyzeApiFlow(selectedFiles) {
+  console.log("🔥 API FLOW SERVICE STARTED");
   const importExportMap = buildImportExportMap(selectedFiles);
 
   const importedAxiosInstances = resolveImportedAxiosInstances(
@@ -91,12 +92,24 @@ async function analyzeApiFlow(selectedFiles) {
     const importedRouter = importedRouters.find(
       (item) => item.routerName === mount.routerName,
     );
+     console.log("MOUNT DEBUG:", {
+    mount,
+    importedRouter,
+  });
 
-    if (!importedRouter) continue;
-
+    if (!importedRouter) {
+          console.log("IMPORTED ROUTER NOT FOUND:", mount.routerName);
+      continue;
+    }
     const mountedRoutes = backendRoutes.filter(
       (route) => route.sourceFile === importedRouter.resolvedPath,
     );
+    console.log("ROUTER PATH DEBUG:", {
+  importedPath: importedRouter.resolvedPath,
+  backendFiles: [
+    ...new Set(backendRoutes.map((route) => route.sourceFile)),
+  ],
+});
 
     mountedRoutes.forEach((route) => {
       route.originalPath = route.path;
