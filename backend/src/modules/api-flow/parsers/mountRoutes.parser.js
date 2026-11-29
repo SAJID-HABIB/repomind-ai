@@ -97,10 +97,20 @@ function extractMountRoutes(sourceCode, filePath, extension) {
   }
 
   visit(ast.program);
+  const mountedRouterNames = new Set(
+    mountRoutes.map((mount) => mount.routerName),
+  );
+
+  const routerImports = importedRouters
+    .filter((item) => mountedRouterNames.has(item.routerName))
+    .map((item) => ({
+      ...item,
+      sourceFile: filePath,
+    }));
 
   return {
     mountRoutes,
-    importedRouters,
+    importedRouters: routerImports,
   };
 }
 
