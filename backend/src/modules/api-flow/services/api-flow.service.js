@@ -17,6 +17,10 @@ async function analyzeApiFlow(selectedFiles) {
     selectedFiles,
     importExportMap,
   );
+  console.log(
+  "RESOLVED AXIOS INSTANCES:",
+  JSON.stringify(importedAxiosInstances, null, 2),
+);
   const frontendRequests = [];
   const backendRoutes = [];
   const mountRoutes = [];

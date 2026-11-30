@@ -1,5 +1,91 @@
 import { parse } from "@babel/parser";
-function extractAxiosInstances(sourceCode, filePath) {
+import {
+  extractEnvironmentVariables,
+  extractVariableDependencies,
+  resolveVariableDependency,
+  getMemberExpressionPath,
+} from "../parsers/environment.parser.js";
+function findImportedVariable(variableName, filePath, importExportMap) {
+  const currentFile = importExportMap.find((file) => file.filePath === filePath);
+
+  if (!currentFile) return null;
+
+  const importedVariable = currentFile.imports
+    ?.flatMap((item) => item.specifiers || [])
+    .find((specifier) => specifier.local === variableName);
+
+  if (!importedVariable?.resolvedExport) return null;
+
+  return importedVariable.resolvedExport;
+}
+function resolveBaseURL(
+  value,
+  environmentVariables,
+  dependencies,
+  importExportMap,
+  filePath,
+) {
+  if (!value) return null;
+
+  // Direct string
+  if (value.type === "StringLiteral") {
+    return value.value;
+  }
+
+  // Environment reference
+  if (
+    value.type === "MemberExpression" ||
+    value.type === "OptionalMemberExpression"
+  ) {
+    const reference = getMemberExpressionPath(value);
+
+    if (
+      reference?.startsWith("import.meta.env.") ||
+      reference?.startsWith("process.env.")
+    ) {
+      const variableName = reference.split(".").pop();
+
+      return environmentVariables[variableName] ?? null;
+    }
+  }
+
+  // Imported variable
+  if (value.type === "Identifier") {
+    const importedVariable = findImportedVariable(
+      value.name,
+      filePath,
+      importExportMap,
+    );
+
+    if (importedVariable) {
+      const dependency = dependencies.find(
+        (item) =>
+          item.variableName === importedVariable.local &&
+          item.sourceFile === importedVariable.filePath,
+      );
+
+      if (dependency?.dependencyType === "static") {
+        return dependency.value;
+      }
+    }
+
+    // Same-file variable fallback
+    return resolveVariableDependency(
+      value.name,
+      dependencies,
+      environmentVariables,
+    );
+  }
+
+  return null;
+}
+function extractAxiosInstances(
+  sourceCode,
+  filePath,
+  environmentVariables = {},
+  dependencies = [],
+   importExportMap = [],
+) {
   const ast = parse(sourceCode, {
     sourceType: "unambiguous",
     plugins: ["jsx", "typescript"],
@@ -26,8 +112,14 @@ function extractAxiosInstances(sourceCode, filePath) {
             property.type === "ObjectProperty" &&
             property.key.name === "baseURL",
         );
-        if (baseURLProperty.value.value) {
-          baseURL = baseURLProperty.value.value;
+        if (baseURLProperty) {
+          baseURL = resolveBaseURL(
+            baseURLProperty.value,
+            environmentVariables,
+            dependencies,
+            importExportMap,
+            filePath,
+          );
         }
       }
       instances.push({
@@ -51,7 +143,9 @@ function extractAxiosInstances(sourceCode, filePath) {
 
 function resolveImportedAxiosInstances(selectedFiles, importExportMap) {
   const importedInstances = [];
+  const environmentVariables = extractEnvironmentVariables(selectedFiles);
 
+  const dependencies = extractVariableDependencies(selectedFiles);
   for (const file of importExportMap) {
     for (const imported of file.imports) {
       console.log("Current file:", file.filePath);
@@ -71,6 +165,9 @@ function resolveImportedAxiosInstances(selectedFiles, importExportMap) {
             selectedFiles.find((item) => item.path === resolvedExport.filePath)
               ?.content || "",
             resolvedExport.filePath,
+            environmentVariables,
+            dependencies,
+            importExportMap,
           );
 
           for (const instance of axiosInstances) {
@@ -100,6 +197,9 @@ function resolveImportedAxiosInstances(selectedFiles, importExportMap) {
           selectedFiles.find((item) => item.path === resolvedExport.filePath)
             ?.content || "",
           resolvedExport.filePath,
+          environmentVariables,
+          dependencies,
+          importExportMap,
         );
         const matchingInstance = axiosInstance.find(
           (instance) =>
