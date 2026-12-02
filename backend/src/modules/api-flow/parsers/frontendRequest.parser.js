@@ -97,6 +97,7 @@ function extractFrontendRequests(
   extension,
   importedAxiosInstances = [],
 ) {
+  console.log("FRONTEND REQUEST PARSER RUNNING:", filePath);
   const plugins = [];
   if ([".ts", ".tsx"].includes(extension)) {
     plugins.push("typescript");
@@ -195,10 +196,30 @@ function extractFrontendRequests(
   const importedInstanceMap = new Map();
 
   for (const instance of importedAxiosInstances) {
-    if (instance.importedIn === filePath) {
-      importedInstanceMap.set(instance.instanceName, instance);
-    }
+  if (instance.importedIn === filePath) {
+    importedInstanceMap.set(instance.instanceName, instance);
+
+    console.log("AXIOS INSTANCE MATCHED:", {
+      currentFile: filePath,
+      instance,
+    });
   }
+}
+ console.log("CURRENT FILE PATH:", filePath);
+
+console.log(
+  "ALL IMPORTED AXIOS INSTANCES:",
+  importedAxiosInstances.map((instance) => ({
+    instanceName: instance.instanceName,
+    importedIn: instance.importedIn,
+    sourceFile: instance.sourceFile,
+  })),
+);
+
+console.log(
+  "MATCHED AXIOS INSTANCES:",
+  [...importedInstanceMap.entries()],
+);
   const apiImports = ast.program.body
     .filter(
       (node) =>
@@ -305,7 +326,12 @@ function extractFrontendRequests(
 
         if (isAxios) {
           const requestUrl = extractUrl(node.arguments[0], sourceCode);
-
+console.log("AXIOS REQUEST DEBUG:", {
+  filePath,
+  method,
+  argumentType: node.arguments[0]?.type,
+  requestUrl,
+});
           const axiosInstance =
             axiosInstances.get(objectName) ||
             importedInstanceMap.get(objectName);

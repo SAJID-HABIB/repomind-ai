@@ -18,9 +18,9 @@ async function analyzeApiFlow(selectedFiles) {
     importExportMap,
   );
   console.log(
-  "RESOLVED AXIOS INSTANCES:",
-  JSON.stringify(importedAxiosInstances, null, 2),
-);
+    "RESOLVED AXIOS INSTANCES:",
+    JSON.stringify(importedAxiosInstances, null, 2),
+  );
   const frontendRequests = [];
   const backendRoutes = [];
   const mountRoutes = [];
@@ -33,15 +33,10 @@ async function analyzeApiFlow(selectedFiles) {
   // Step 1: Process all selected files
   for (const file of selectedFiles) {
     const extension = "." + file.path.split(".").pop();
-      const mountResult = extractMountRoutes(
-        file.content,
-        file.path,
-        extension,
-      );
+    const mountResult = extractMountRoutes(file.content, file.path, extension);
 
-      mountRoutes.push(...mountResult.mountRoutes);
-      importedRouters.push(...mountResult.importedRouters);
-    
+    mountRoutes.push(...mountResult.mountRoutes);
+    importedRouters.push(...mountResult.importedRouters);
 
     if (file.path.startsWith("frontend/")) {
       const requests = extractFrontendRequests(
@@ -54,20 +49,8 @@ async function analyzeApiFlow(selectedFiles) {
       frontendRequests.push(...requests);
     }
     if (file.path.startsWith("backend/")) {
-    const routes = extractBackendRoutes(file.content, file.path, extension);
-// console.log(
-//   "BACKEND ROUTES:",
-//   JSON.stringify(
-//     backendRoutes.map((route) => ({
-//       method: route.method,
-//       path: route.path,
-//       sourceFile: route.sourceFile,
-//     })),
-//     null,
-//     2,
-//   ),
-// );
-    backendRoutes.push(...routes);
+      const routes = extractBackendRoutes(file.content, file.path, extension);
+      backendRoutes.push(...routes);
     }
 
     const controllerResult = extractControllerCalls(
@@ -93,64 +76,77 @@ async function analyzeApiFlow(selectedFiles) {
     middlewareDetails.push(...middlewares);
     serviceDetails.push(...services);
   }
-
   // Step 2: Match frontend requests with backend routes
-// Step 2: Match frontend requests with backend routes
-for (const mount of mountRoutes) {
-  const importedRouter = importedRouters.find(
-    (item) => item.routerName === mount.routerName,
-  );
+  const mountedBackendRoutes = [];
+  const mountedRouteSources = new Set();
 
-  if (!importedRouter) {
-    continue;
+  for (const mount of mountRoutes) {
+    const importedRouter = importedRouters.find(
+      (item) => item.routerName === mount.routerName,
+    );
+
+    if (!importedRouter) continue;
+
+    const mountedRoutes = backendRoutes.filter(
+      (route) => route.sourceFile === importedRouter.resolvedPath,
+    );
+
+    mountedRoutes.forEach((route) => {
+      mountedRouteSources.add(route.sourceFile);
+
+      const originalPath = route.originalPath ?? route.path;
+
+      const mountedPath = `${mount.prefix}/${originalPath}`
+        .replace(/\/+/g, "/")
+        .replace(/\/$/, "");
+
+      mountedBackendRoutes.push({
+        ...route,
+        originalPath,
+        path: mountedPath,
+      });
+    });
   }
 
-  const mountedRoutes = backendRoutes.filter(
-    (route) => route.sourceFile === importedRouter.resolvedPath,
+  const unmountedRoutes = backendRoutes.filter(
+    (route) => !mountedRouteSources.has(route.sourceFile),
   );
 
-  mountedRoutes.forEach((route) => {
-    route.originalPath = route.path;
+  const finalBackendRoutes = [...mountedBackendRoutes, ...unmountedRoutes];
 
-    route.path = `${mount.prefix}/${route.originalPath}`
-      .replace(/\/+/g, "/")
-      .replace(/\/$/, "");
+  // Final routes after applying mount prefixes
+  console.log(
+    "FINAL BACKEND ROUTES:",
+    JSON.stringify(
+      finalBackendRoutes.map((route) => ({
+        method: route.method,
+        path: route.path,
+        sourceFile: route.sourceFile,
+      })),
+      null,
+      2,
+    ),
+  );
+
+  // Match frontend requests with final backend routes
+  const matchedEndpoints = matchEndpoints(frontendRequests, finalBackendRoutes);
+  // Debug: Matching Results
+  console.log("MATCHING RESULTS:", {
+    totalRequests: frontendRequests.length,
+    totalRoutes: backendRoutes.length,
+    totalMatched: matchedEndpoints.filter((match) => match.matched).length,
+    totalUnmatched: matchedEndpoints.filter((match) => !match.matched).length,
   });
-}
 
-// Final routes after applying mount prefixes
-console.log(
-  "FINAL BACKEND ROUTES:",
-  JSON.stringify(
-    backendRoutes.map((route) => ({
-      method: route.method,
-      path: route.path,
-      sourceFile: route.sourceFile,
-    })),
-    null,
-    2,
-  ),
-);
-
-// Match frontend requests with final backend routes
-const matchedEndpoints = matchEndpoints(frontendRequests, backendRoutes);
-// Debug: Matching Results
-console.log("MATCHING RESULTS:", {
-  totalRequests: frontendRequests.length,
-  totalRoutes: backendRoutes.length,
-  totalMatched: matchedEndpoints.filter((match) => match.matched).length,
-  totalUnmatched: matchedEndpoints.filter((match) => !match.matched).length,
-});
-
-console.log(
-  "UNMATCHED REQUESTS:",
-  matchedEndpoints
-    .filter((match) => !match.matched)
-    .map((match) => ({
-      method: match.frontendRequest.method,
-      url: match.frontendRequest.url,
-    })),
-);
+  console.log(
+    "UNMATCHED REQUESTS:",
+    matchedEndpoints
+      .filter((match) => !match.matched)
+      .map((match) => ({
+        method: match.frontendRequest.method,
+        url: match.frontendRequest.url,
+      })),
+  );
   // Step 3: Create execution flows
   const executionFlows = matchedEndpoints.map((match) => {
     if (!match.matched) {

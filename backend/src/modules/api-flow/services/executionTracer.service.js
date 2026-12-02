@@ -9,7 +9,8 @@ function createExecutionFlow(
 ) {
   const handlers = route.handlers || [];
   const routeFileRecord = importExportMap.find(
-    (record) => record.filePath === route.sourceFile,
+    (record) =>
+      normalizePath(record.filePath) === normalizePath(route.sourceFile),
   );
   const middlewares = middlewareDetails.filter((middleware) => {
     if (!handlers.slice(0, -1).includes(middleware.name)) {
@@ -39,10 +40,6 @@ function createExecutionFlow(
   const controllerImport = route.controllerImports?.find(
     (item) => item.name === controller,
   );
-
-  // const routeFileRecord = importExportMap.find(
-  //   (record) => record.filePath === route.sourceFile,
-  // );
 
   const importedController = routeFileRecord?.imports
     .flatMap((item) =>
@@ -109,7 +106,9 @@ function matchControllerServices(
 ) {
   return controllerCalls.map((controllerCall) => {
     const controllerFileRecord = importExportMap.find(
-      (record) => record.filePath === controllerCall.controllerSourceFile,
+      (record) =>
+        normalizePath(record.filePath) ===
+        normalizePath(controllerCall.controllerSourceFile),
     );
 
     const importedService = controllerFileRecord?.imports

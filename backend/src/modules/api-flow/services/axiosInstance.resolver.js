@@ -50,7 +50,28 @@ function resolveBaseURL(
       return environmentVariables[variableName] ?? null;
     }
   }
+  if (value.type === "TemplateLiteral") {
+    let result = "";
 
+    for (let index = 0; index < value.quasis.length; index++) {
+      result +=
+        value.quasis[index].value.cooked ?? value.quasis[index].value.raw;
+
+      if (index < value.expressions.length) {
+        const expressionValue = resolveBaseURL(
+          value.expressions[index],
+          environmentVariables,
+          dependencies,
+          importExportMap,
+          filePath,
+        );
+
+        result += expressionValue ?? "";
+      }
+    }
+
+    return result;
+  }
   // String concatenation
   if (value.type === "BinaryExpression" && value.operator === "+") {
     const left = resolveBaseURL(
@@ -106,6 +127,28 @@ function resolveBaseURL(
 
   return null;
 }
+function getAxiosImportNames(filePath, importExportMap) {
+  const fileRecord = importExportMap.find(
+    (record) => record.filePath === filePath,
+  );
+
+  if (!fileRecord) return new Set();
+
+  return new Set(
+    fileRecord.imports
+      .filter((item) => item.source === "axios")
+      .flatMap((item) =>
+        item.specifiers
+          .filter(
+            (specifier) =>
+              specifier.type === "default" ||
+              specifier.type === "namespace" ||
+              (specifier.type === "named" && specifier.imported === "default"),
+          )
+          .map((specifier) => specifier.local),
+      ),
+  );
+}
 function extractAxiosInstances(
   sourceCode,
   filePath,
@@ -113,6 +156,13 @@ function extractAxiosInstances(
   dependencies = [],
   importExportMap = [],
 ) {
+  console.log("VITE_API_BASE_URL:", environmentVariables.VITE_API_BASE_URL);
+
+  console.log(
+    "AVAILABLE ENV VARIABLE NAMES:",
+    Object.keys(environmentVariables),
+  );
+  const axiosImportNames = getAxiosImportNames(filePath, importExportMap);
   const ast = parse(sourceCode, {
     sourceType: "unambiguous",
     plugins: ["jsx", "typescript"],
@@ -128,7 +178,7 @@ function extractAxiosInstances(
       node.init?.type === "CallExpression" &&
       node.init.callee?.type === "MemberExpression" &&
       node.init.callee.object?.type === "Identifier" &&
-      node.init.callee.object.name === "axios" &&
+      axiosImportNames.has(node.init.callee.object.name) &&
       node.init.callee.property?.name === "create"
     ) {
       const config = node.init.arguments[0];

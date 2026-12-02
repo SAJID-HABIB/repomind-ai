@@ -97,6 +97,37 @@ function extractServiceDetails(sourceCode, filePath, extension) {
       serviceDetails.push(currentFunction);
       enteredFunction = true;
     }
+    if (node.type === "ObjectMethod" && !currentFunction) {
+      currentFunction = {
+        className: currentClass,
+        functionName: node.key?.name,
+        sourceFile: filePath,
+        line: node.loc?.start.line,
+        databaseCalls: [],
+      };
+
+      serviceDetails.push(currentFunction);
+      enteredFunction = true;
+    }
+
+    if (
+      node.type === "ObjectProperty" &&
+      ["ArrowFunctionExpression", "FunctionExpression"].includes(
+        node.value?.type,
+      ) &&
+      !currentFunction
+    ) {
+      currentFunction = {
+        className: currentClass,
+        functionName: node.key?.name,
+        sourceFile: filePath,
+        line: node.loc?.start.line,
+        databaseCalls: [],
+      };
+
+      serviceDetails.push(currentFunction);
+      enteredFunction = true;
+    }
     if (
       node.type === "CallExpression" &&
       node.callee.type === "MemberExpression" &&

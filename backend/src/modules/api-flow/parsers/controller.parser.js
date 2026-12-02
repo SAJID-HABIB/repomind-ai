@@ -1,6 +1,13 @@
 import { parse } from "@babel/parser";
 
 function extractControllerCalls(sourceCode, filePath, extension) {
+  function getRootIdentifier(node) {
+    while (node?.type === "MemberExpression") {
+      node = node.object;
+    }
+
+    return node?.type === "Identifier" ? node.name : null;
+  }
   const plugins = [];
 
   if ([".ts", ".tsx"].includes(extension)) {
@@ -18,7 +25,21 @@ function extractControllerCalls(sourceCode, filePath, extension) {
 
   const serviceCalls = [];
   const controllers = [];
-  const importedModules = [];
+
+  const importedModules = ast.program.body
+    .filter((node) => node.type === "ImportDeclaration")
+    .flatMap((node) =>
+      node.specifiers.map((specifier) => ({
+        name: specifier.local.name,
+        importedName:
+          specifier.type === "ImportSpecifier"
+            ? specifier.imported.name
+            : "default",
+        type: specifier.type,
+        source: node.source.value,
+      })),
+    );
+
   const visited = new WeakSet();
   let currentController = null;
 
@@ -70,20 +91,6 @@ function extractControllerCalls(sourceCode, filePath, extension) {
       });
       enteredController = true;
     }
-
-    if (node.type === "ImportDeclaration") {
-      node.specifiers.forEach((specifier) => {
-        importedModules.push({
-          name: specifier.local.name,
-          importedName:
-            specifier.type === "ImportSpecifier"
-              ? specifier.imported.name
-              : "default",
-          type: specifier.type,
-          source: node.source.value,
-        });
-      });
-    }
     if (node.type === "CallExpression") {
       let serviceImport = null;
       let method = null;
@@ -91,26 +98,23 @@ function extractControllerCalls(sourceCode, filePath, extension) {
 
       if (
         node.callee.type === "MemberExpression" &&
-        node.callee.object.type === "Identifier" &&
         node.callee.property.type === "Identifier"
       ) {
-        object = node.callee.object.name;
+        object = getRootIdentifier(node.callee.object);
         method = node.callee.property.name;
 
-        serviceImport = importedModules.find(
-          (module) =>
-            module.name === object &&
-            module.source.toLowerCase().includes("service"),
-        );
+        if (object) {
+          serviceImport = importedModules.find(
+            (module) => module.name === object,
+          );
+        }
       }
 
       if (node.callee.type === "Identifier") {
         method = node.callee.name;
 
         serviceImport = importedModules.find(
-          (module) =>
-            module.name === method &&
-            module.source.toLowerCase().includes("service"),
+          (module) => module.name === method,
         );
       }
 
