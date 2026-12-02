@@ -6,7 +6,9 @@ import {
   getMemberExpressionPath,
 } from "../parsers/environment.parser.js";
 function findImportedVariable(variableName, filePath, importExportMap) {
-  const currentFile = importExportMap.find((file) => file.filePath === filePath);
+  const currentFile = importExportMap.find(
+    (file) => file.filePath === filePath,
+  );
 
   if (!currentFile) return null;
 
@@ -49,6 +51,31 @@ function resolveBaseURL(
     }
   }
 
+  // String concatenation
+  if (value.type === "BinaryExpression" && value.operator === "+") {
+    const left = resolveBaseURL(
+      value.left,
+      environmentVariables,
+      dependencies,
+      importExportMap,
+      filePath,
+    );
+
+    const right = resolveBaseURL(
+      value.right,
+      environmentVariables,
+      dependencies,
+      importExportMap,
+      filePath,
+    );
+
+    if (left !== null && right !== null) {
+      return left + right;
+    }
+
+    return null;
+  }
+
   // Imported variable
   if (value.type === "Identifier") {
     const importedVariable = findImportedVariable(
@@ -84,7 +111,7 @@ function extractAxiosInstances(
   filePath,
   environmentVariables = {},
   dependencies = [],
-   importExportMap = [],
+  importExportMap = [],
 ) {
   const ast = parse(sourceCode, {
     sourceType: "unambiguous",
@@ -141,6 +168,64 @@ function extractAxiosInstances(
   return instances;
 }
 
+function findExportedAxiosInstance(
+  filePath,
+  exportName,
+  selectedFiles,
+  importExportMap,
+  environmentVariables,
+  dependencies,
+  visited = new Set(),
+) {
+  const key = `${filePath}:${exportName}`;
+
+  if (visited.has(key)) return null;
+
+  visited.add(key);
+
+  const fileRecord = importExportMap.find((item) => item.filePath === filePath);
+
+  if (!fileRecord) return null;
+
+  const matchingExport = fileRecord.exports.find(
+    (item) => item.type === "named" && item.exported === exportName,
+  );
+
+  if (!matchingExport) return null;
+
+  // Follow re-export to its original file
+  if (matchingExport.source && matchingExport.resolvedPath) {
+    return findExportedAxiosInstance(
+      matchingExport.resolvedPath,
+      matchingExport.local,
+      selectedFiles,
+      importExportMap,
+      environmentVariables,
+      dependencies,
+      visited,
+    );
+  }
+
+  // Find Axios instance in the original file
+  const sourceFile = selectedFiles.find((item) => item.path === filePath);
+
+  if (!sourceFile) return null;
+
+  const instances = extractAxiosInstances(
+    sourceFile.content,
+    filePath,
+    environmentVariables,
+    dependencies,
+    importExportMap,
+  );
+
+  return (
+    instances.find(
+      (instance) => instance.instanceName === matchingExport.local,
+    ) || null
+  );
+}
+
 function resolveImportedAxiosInstances(selectedFiles, importExportMap) {
   const importedInstances = [];
   const environmentVariables = extractEnvironmentVariables(selectedFiles);
@@ -161,25 +246,22 @@ function resolveImportedAxiosInstances(selectedFiles, importExportMap) {
 
           if (!sourceFileRecord) continue;
 
-          const axiosInstances = extractAxiosInstances(
-            selectedFiles.find((item) => item.path === resolvedExport.filePath)
-              ?.content || "",
-            resolvedExport.filePath,
-            environmentVariables,
-            dependencies,
-            importExportMap,
-          );
+          for (const exported of sourceFileRecord.exports) {
+            if (exported.type !== "named") continue;
 
-          for (const instance of axiosInstances) {
-            const matchingExport = sourceFileRecord.exports.find(
-              (item) =>
-                item.type === "named" && item.local === instance.instanceName,
+            const instance = findExportedAxiosInstance(
+              resolvedExport.filePath,
+              exported.exported,
+              selectedFiles,
+              importExportMap,
+              environmentVariables,
+              dependencies,
             );
 
-            if (!matchingExport) continue;
+            if (!instance) continue;
 
             importedInstances.push({
-              instanceName: `${specifier.local}.${matchingExport.exported}`,
+              instanceName: `${specifier.local}.${exported.exported}`,
               originalInstanceName: instance.instanceName,
               baseURL: instance.baseURL,
               sourceFile: instance.sourceFile,

@@ -24,23 +24,25 @@ const selectedFiles = [
     `,
   },
   {
+    path: "src/services/index.js",
+    content: `
+      export { api } from "../api.js";
+    `,
+  },
+  {
     path: "src/components/User.js",
     content: `
-      import { api } from "../api.js";
+      import * as apiModule from "../services/index.js";
 
-      api.get("/users");
+      apiModule.api.get("/users");
     `,
   },
 ];
-
 // Step 2: Build import-export map
 const importExportMap = buildImportExportMap(selectedFiles);
 
 // Step 3: Resolve imported Axios instances
-const result = resolveImportedAxiosInstances(
-  selectedFiles,
-  importExportMap,
-);
+const result = resolveImportedAxiosInstances(selectedFiles, importExportMap);
 
 console.log("\n========== NAMED AXIOS INSTANCES ==========\n");
 

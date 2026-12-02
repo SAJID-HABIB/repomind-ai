@@ -70,19 +70,15 @@ function extractUrl(argument, sourceCode, visited = new Set()) {
       });
       console.log("VARIABLE VALUE RAW:", JSON.stringify(variableValue));
 
-console.log("PARSED AST BODY:", variableAst.program?.body);
+      console.log("PARSED AST BODY:", variableAst.program?.body);
 
-console.log("FIRST BODY NODE:", variableAst.program?.body?.[0]);
+      console.log("FIRST BODY NODE:", variableAst.program?.body?.[0]);
 
       const variableExpression = parseExpression(variableValue);
 
       console.log("VARIABLE EXPRESSION:", variableExpression);
 
-      const resolvedUrl = extractUrl(
-        variableExpression,
-        sourceCode,
-        visited,
-      );
+      const resolvedUrl = extractUrl(variableExpression, sourceCode, visited);
 
       console.log("FINAL RESOLVED URL:", resolvedUrl);
 
@@ -273,10 +269,25 @@ function extractFrontendRequests(
       node.type === "CallExpression" &&
       node.callee?.type === "MemberExpression"
     ) {
-      const objectName =
-        node.callee.object?.type === "Identifier"
-          ? node.callee.object.name
-          : null;
+      function getObjectName(object) {
+        if (object.type === "Identifier") {
+          return object.name;
+        }
+
+        if (object.type === "MemberExpression") {
+          const parentName = getObjectName(object.object);
+
+          const propertyName = object.computed
+            ? object.property.value
+            : object.property.name;
+
+          return parentName ? `${parentName}.${propertyName}` : null;
+        }
+
+        return null;
+      }
+
+      const objectName = getObjectName(node.callee.object);
 
       const methodName = node.callee.computed
         ? node.callee.property?.value
