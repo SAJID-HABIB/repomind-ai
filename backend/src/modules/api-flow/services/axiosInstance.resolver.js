@@ -156,12 +156,6 @@ function extractAxiosInstances(
   dependencies = [],
   importExportMap = [],
 ) {
-  console.log("VITE_API_BASE_URL:", environmentVariables.VITE_API_BASE_URL);
-
-  console.log(
-    "AVAILABLE ENV VARIABLE NAMES:",
-    Object.keys(environmentVariables),
-  );
   const axiosImportNames = getAxiosImportNames(filePath, importExportMap);
   const ast = parse(sourceCode, {
     sourceType: "unambiguous",
@@ -283,10 +277,6 @@ function resolveImportedAxiosInstances(selectedFiles, importExportMap) {
   const dependencies = extractVariableDependencies(selectedFiles);
   for (const file of importExportMap) {
     for (const imported of file.imports) {
-      console.log("Current file:", file.filePath);
-      console.log("Imported module:", imported.source);
-      console.log("Resolved path:", imported.resolvedPath);
-
       for (const specifier of imported.specifiers) {
         const resolvedExport = specifier.resolvedExport;
         if (resolvedExport?.type === "namespace") {

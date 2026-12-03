@@ -17,10 +17,6 @@ async function analyzeApiFlow(selectedFiles) {
     selectedFiles,
     importExportMap,
   );
-  console.log(
-    "RESOLVED AXIOS INSTANCES:",
-    JSON.stringify(importedAxiosInstances, null, 2),
-  );
   const frontendRequests = [];
   const backendRoutes = [];
   const mountRoutes = [];
@@ -29,7 +25,6 @@ async function analyzeApiFlow(selectedFiles) {
   const serviceDetails = [];
   const middlewareDetails = [];
   const controllerDeclarations = [];
-
   // Step 1: Process all selected files
   for (const file of selectedFiles) {
     const extension = "." + file.path.split(".").pop();
@@ -37,6 +32,8 @@ async function analyzeApiFlow(selectedFiles) {
 
     mountRoutes.push(...mountResult.mountRoutes);
     importedRouters.push(...mountResult.importedRouters);
+    if (file.path.includes("admin.api.js")) {
+    }
 
     if (file.path.startsWith("frontend/")) {
       const requests = extractFrontendRequests(
@@ -45,7 +42,6 @@ async function analyzeApiFlow(selectedFiles) {
         extension,
         importedAxiosInstances,
       );
-
       frontendRequests.push(...requests);
     }
     if (file.path.startsWith("backend/")) {
@@ -76,6 +72,7 @@ async function analyzeApiFlow(selectedFiles) {
     middlewareDetails.push(...middlewares);
     serviceDetails.push(...services);
   }
+
   // Step 2: Match frontend requests with backend routes
   const mountedBackendRoutes = [];
   const mountedRouteSources = new Set();
@@ -114,39 +111,9 @@ async function analyzeApiFlow(selectedFiles) {
 
   const finalBackendRoutes = [...mountedBackendRoutes, ...unmountedRoutes];
 
-  // Final routes after applying mount prefixes
-  console.log(
-    "FINAL BACKEND ROUTES:",
-    JSON.stringify(
-      finalBackendRoutes.map((route) => ({
-        method: route.method,
-        path: route.path,
-        sourceFile: route.sourceFile,
-      })),
-      null,
-      2,
-    ),
-  );
-
   // Match frontend requests with final backend routes
   const matchedEndpoints = matchEndpoints(frontendRequests, finalBackendRoutes);
-  // Debug: Matching Results
-  console.log("MATCHING RESULTS:", {
-    totalRequests: frontendRequests.length,
-    totalRoutes: backendRoutes.length,
-    totalMatched: matchedEndpoints.filter((match) => match.matched).length,
-    totalUnmatched: matchedEndpoints.filter((match) => !match.matched).length,
-  });
 
-  console.log(
-    "UNMATCHED REQUESTS:",
-    matchedEndpoints
-      .filter((match) => !match.matched)
-      .map((match) => ({
-        method: match.frontendRequest.method,
-        url: match.frontendRequest.url,
-      })),
-  );
   // Step 3: Create execution flows
   const executionFlows = matchedEndpoints.map((match) => {
     if (!match.matched) {

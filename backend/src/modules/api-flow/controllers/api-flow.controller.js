@@ -1,6 +1,5 @@
 import { analyzeApiFlow } from "../services/api-flow.service.js";
 const analyzeApiFlowController = async (req, res, next) => {
-     console.log("🔥 API FLOW CONTROLLER STARTED");
     try {
         const {selectedFiles} = req.body;
         const result = await analyzeApiFlow(selectedFiles);

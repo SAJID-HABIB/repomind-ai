@@ -74,7 +74,6 @@ function parseFile(file) {
       plugins,
     });
   } catch (error) {
-    console.log("Parsing error:", error.message);
     return null;
   }
 }

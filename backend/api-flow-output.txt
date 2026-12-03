@@ -8,9 +8,4 @@
 [33m[nodemon] watching extensions: js,mjs,cjs,json[39m
 [32m[nodemon] starting `node src/server.js`[39m
 RepoMind AI server running at http://localhost:6001
-[32m[nodemon] restarting due to changes...[39m
-[32m[nodemon] starting `node src/server.js`[39m
-RepoMind AI server running at http://localhost:6001
-[32m[nodemon] restarting due to changes...[39m
-[32m[nodemon] starting `node src/server.js`[39m
-RepoMind AI server running at http://localhost:6001
+[32m[nodemon] clean exit - waiting for changes before restart[39m

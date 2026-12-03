@@ -4,12 +4,6 @@ function extractUrl(argument, sourceCode, visited = new Set()) {
     return null;
   }
 
-  console.log("URL ARGUMENT:", {
-    type: argument.type,
-    name: argument.name,
-    value: argument.value,
-  });
-
   if (argument.type === "StringLiteral") {
     return argument.value;
   }
@@ -45,9 +39,6 @@ function extractUrl(argument, sourceCode, visited = new Set()) {
 
   if (argument.type === "Identifier") {
     const variableName = argument.name;
-
-    console.log("Resolving URL variable:", variableName);
-
     if (visited.has(variableName)) {
       return null;
     }
@@ -60,27 +51,16 @@ function extractUrl(argument, sourceCode, visited = new Set()) {
 
     const match = sourceCode.match(variableRegex);
 
-    console.log("Variable declaration found:", match?.[1]);
-
     if (match) {
       const variableValue = match[1].trim();
 
       const variableAst = parse(variableValue, {
         sourceType: "unambiguous",
       });
-      console.log("VARIABLE VALUE RAW:", JSON.stringify(variableValue));
-
-      console.log("PARSED AST BODY:", variableAst.program?.body);
-
-      console.log("FIRST BODY NODE:", variableAst.program?.body?.[0]);
 
       const variableExpression = parseExpression(variableValue);
 
-      console.log("VARIABLE EXPRESSION:", variableExpression);
-
       const resolvedUrl = extractUrl(variableExpression, sourceCode, visited);
-
-      console.log("FINAL RESOLVED URL:", resolvedUrl);
 
       return resolvedUrl;
     }
@@ -97,7 +77,6 @@ function extractFrontendRequests(
   extension,
   importedAxiosInstances = [],
 ) {
-  console.log("FRONTEND REQUEST PARSER RUNNING:", filePath);
   const plugins = [];
   if ([".ts", ".tsx"].includes(extension)) {
     plugins.push("typescript");
@@ -196,30 +175,10 @@ function extractFrontendRequests(
   const importedInstanceMap = new Map();
 
   for (const instance of importedAxiosInstances) {
-  if (instance.importedIn === filePath) {
-    importedInstanceMap.set(instance.instanceName, instance);
-
-    console.log("AXIOS INSTANCE MATCHED:", {
-      currentFile: filePath,
-      instance,
-    });
+    if (instance.importedIn === filePath) {
+      importedInstanceMap.set(instance.instanceName, instance);
+    }
   }
-}
- console.log("CURRENT FILE PATH:", filePath);
-
-console.log(
-  "ALL IMPORTED AXIOS INSTANCES:",
-  importedAxiosInstances.map((instance) => ({
-    instanceName: instance.instanceName,
-    importedIn: instance.importedIn,
-    sourceFile: instance.sourceFile,
-  })),
-);
-
-console.log(
-  "MATCHED AXIOS INSTANCES:",
-  [...importedInstanceMap.entries()],
-);
   const apiImports = ast.program.body
     .filter(
       (node) =>
@@ -239,11 +198,6 @@ console.log(
       })),
     }));
 
-  if (apiImports.length > 0) {
-    console.log("API IMPORTS:", filePath, JSON.stringify(apiImports, null, 2));
-  }
-
-  // console.log("DETECTED AXIOS INSTANCES:", [...axiosInstances]);
   const visited = new WeakSet();
   function visit(node) {
     if (!node || typeof node !== "object") {
@@ -277,8 +231,6 @@ console.log(
       requests.push({
         method,
         url: (() => {
-          console.log("FETCH SOURCE FILE:", filePath);
-          console.log("FETCH ARGUMENT:", node.arguments[0]);
           return extractUrl(node.arguments[0], sourceCode);
         })(),
         requestType: "fetch",
@@ -326,12 +278,6 @@ console.log(
 
         if (isAxios) {
           const requestUrl = extractUrl(node.arguments[0], sourceCode);
-console.log("AXIOS REQUEST DEBUG:", {
-  filePath,
-  method,
-  argumentType: node.arguments[0]?.type,
-  requestUrl,
-});
           const axiosInstance =
             axiosInstances.get(objectName) ||
             importedInstanceMap.get(objectName);
@@ -339,7 +285,7 @@ console.log("AXIOS REQUEST DEBUG:", {
 
           let finalUrl = requestUrl;
 
-          if (baseURL && requestUrl && !/^https?:\/\//i.test(requestUrl)) {
+          if (baseURL && !/^https?:\/\//i.test(requestUrl || "")) {
             finalUrl = `${baseURL.replace(/\/+$/, "")}/${requestUrl.replace(/^\/+/, "")}`;
           }
 

@@ -14,7 +14,6 @@ function App() {
   const [isSideBarOpen, setIsSideBarOpen] = useState(false);
   const { selectedFiles, selectedFolderName, handleFolderChange } =
     useProjectFiles();
-    console.log("App selectedFiles:", selectedFiles.length);
   const [expandedFile, setExpandedFile] = useState(null);
   const [currentPage, setCurrentPage] = useState(1);
   const [searchQuery, setSearchQuery] = useState("");
@@ -32,7 +31,6 @@ function App() {
     setCurrentPage,
     setExpandedFile,
   });
-  console.log("App sourceFiles:", sourceFiles.length);
 
   const filesPerPage = 5;
   const files = analysisResult?.files || [];
