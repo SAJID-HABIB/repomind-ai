@@ -1,16 +1,14 @@
-import { Activity, CheckCircle2, AlertCircle, Server } from "lucide-react";
+import {
+  Activity,
+  CheckCircle2,
+  AlertCircle,
+  Server,
+  Database,
+} from "lucide-react";
 import { Fragment, useState } from "react";
 import { analyzeApiFlow } from "../modules/api-flow/api/apiFlow.api.js";
 
 function ApiTracing({ sourceFiles = [] }) {
-  console.table(
-    sourceFiles.map((file) => ({
-      path: file.path,
-      hasContent: Boolean(file.content),
-      contentLength: file.content?.length || 0,
-    })),
-  );
-
   const [isAnalyzing, setIsAnalyzing] = useState(false);
   const [analysisError, setAnalysisError] = useState("");
   const [analysisResult, setAnalysisResult] = useState(null);
@@ -419,9 +417,13 @@ function ApiTracing({ sourceFiles = [] }) {
                               <button
                                 onClick={() => {
                                   console.log(
-                                    "Complete Execution Flow:",
-                                    flow.frontendRequest,
-                                    flow.executionFlow,
+                                    "Database Calls:",
+                                    flow.executionFlow?.map((execution) =>
+                                      execution.services?.map((service) => ({
+                                        serviceName: service.method,
+                                        databaseCalls: service.databaseCalls,
+                                      })),
+                                    ),
                                   );
                                   setExpandedRequest(
                                     expandedRequest === index ? null : index,
@@ -591,6 +593,15 @@ function ApiTracing({ sourceFiles = [] }) {
                                             <h5 className="font-semibold text-white">
                                               Frontend Request
                                             </h5>
+                                           <span
+  className={`mt-2 inline-flex items-center gap-1 rounded-full px-2 py-1 text-xs font-medium ${
+    flow.frontendRequest
+      ? "bg-green-500/10 text-green-400"
+      : "bg-red-500/10 text-red-400"
+  }`}
+>
+  {flow.frontendRequest ? "✓ Detected" : "✕ Not Found"}
+</span>
                                           </div>
 
                                           <CheckCircle2
@@ -675,6 +686,14 @@ function ApiTracing({ sourceFiles = [] }) {
 
                                                 <p className="mt-1 break-all text-xs text-slate-300">
                                                   {execution.route?.sourceFile}
+                                                </p>
+                                                <p className="mt-2 text-xs text-slate-500">
+                                                  Line Number
+                                                </p>
+
+                                                <p className="mt-1 text-xs text-slate-300">
+                                                  {execution.route?.line ??
+                                                    "N/A"}
                                                 </p>
                                                 <p className="mt-2 text-xs text-slate-500">
                                                   Route Details (Debug)
@@ -900,6 +919,224 @@ function ApiTracing({ sourceFiles = [] }) {
                                               </div>
                                             ),
                                           )}
+                                        </div>
+                                      </div>
+
+                                      {/* Database Calls Stage */}
+                                      <div className="relative min-w-0 rounded-xl border border-orange-500/20 bg-slate-800/70 p-4 transition duration-300 hover:border-orange-500/40 sm:p-5">
+                                        {/* Card Header */}
+                                        <div className="flex items-center gap-3">
+                                          <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-orange-500/10 text-orange-400">
+                                            <Database size={20} />
+                                          </div>
+
+                                          <div>
+                                            <p className="text-xs font-medium text-orange-400">
+                                              STEP 06
+                                            </p>
+
+                                            <h5 className="font-semibold text-white">
+                                              Database Calls
+                                            </h5>
+                                          </div>
+                                        </div>
+
+                                        {/* Database Details */}
+                                        <div className="mt-4 space-y-4 border-t border-slate-700 pt-4">
+                                          {flow.executionFlow?.map(
+                                            (execution, executionIndex) => (
+                                              <div key={executionIndex}>
+                                                <p className="text-xs text-slate-500">
+                                                  Route {executionIndex + 1}{" "}
+                                                  Database Operations
+                                                </p>
+
+                                                {execution.services?.length >
+                                                0 ? (
+                                                  execution.services.map(
+                                                    (service, serviceIndex) => (
+                                                      <div
+                                                        key={serviceIndex}
+                                                        className="mt-3"
+                                                      >
+                                                        {service.databaseCalls
+                                                          ?.length > 0 ? (
+                                                          service.databaseCalls.map(
+                                                            (
+                                                              databaseCall,
+                                                              callIndex,
+                                                            ) => (
+                                                              <div
+                                                                key={callIndex}
+                                                                className="mt-2 rounded-lg border border-orange-500/20 bg-slate-900/50 p-3"
+                                                              >
+                                                                <p className="text-sm font-semibold text-orange-400">
+                                                                  {databaseCall.model ||
+                                                                    "Unknown Model"}
+                                                                </p>
+                                                                <p className="mt-1 text-xs text-slate-400">
+                                                                  Service
+                                                                  Database
+                                                                  Calls:{" "}
+                                                                  {
+                                                                    service
+                                                                      .databaseCalls
+                                                                      .length
+                                                                  }
+                                                                </p>
+                                                                <p className="mt-2 text-xs text-slate-500">
+                                                                  Service Name
+                                                                </p>
+
+                                                                <p className="mt-1 text-sm font-medium text-white">
+                                                                  {service
+                                                                    .service
+                                                                    ?.functionName ||
+                                                                    service.method ||
+                                                                    "Unknown Service"}
+                                                                </p>
+                                                                <p className="mt-2 text-xs text-slate-500">
+                                                                  Database
+                                                                  Operation
+                                                                </p>
+
+                                                                <p className="mt-1 text-sm font-medium text-white">
+                                                                  {databaseCall.method ||
+                                                                    "Unknown"}
+                                                                </p>
+
+                                                                <p className="mt-2 text-xs text-slate-500">
+                                                                  Source File
+                                                                </p>
+
+                                                                <p className="mt-1 break-all text-xs text-slate-300">
+                                                                  {service
+                                                                    .service
+                                                                    ?.sourceFile ||
+                                                                    service.sourceFile ||
+                                                                    "Unknown"}
+                                                                </p>
+
+                                                                <p className="mt-2 text-xs text-slate-500">
+                                                                  Line Number
+                                                                </p>
+
+                                                                <p className="mt-1 text-xs text-slate-300">
+                                                                  {databaseCall.line ??
+                                                                    "N/A"}
+                                                                </p>
+                                                              </div>
+                                                            ),
+                                                          )
+                                                        ) : (
+                                                          <p className="mt-2 text-xs text-slate-500">
+                                                            No database calls
+                                                            found for this
+                                                            service.
+                                                          </p>
+                                                        )}
+                                                      </div>
+                                                    ),
+                                                  )
+                                                ) : (
+                                                  <p className="mt-2 text-xs text-slate-500">
+                                                    No services found for this
+                                                    route.
+                                                  </p>
+                                                )}
+                                              </div>
+                                            ),
+                                          )}
+                                        </div>
+                                      </div>
+                                    </div>
+                                    {/* Database Summary Card */}
+                                    <div className="mt-6 rounded-xl border border-orange-500/20 bg-slate-800/70 p-5">
+                                      <div className="mb-4">
+                                        <h4 className="text-lg font-semibold text-white">
+                                          Database Summary
+                                        </h4>
+                                        <p className="mt-1 text-sm text-slate-400">
+                                          Overview of database activity in this
+                                          execution flow.
+                                        </p>
+                                      </div>
+
+                                      <div className="grid grid-cols-1 gap-4 sm:grid-cols-3">
+                                        <div className="rounded-lg bg-slate-900/60 p-4">
+                                          <p className="text-sm text-slate-400">
+                                            Total Calls
+                                          </p>
+                                          <p className="mt-2 text-2xl font-bold text-orange-400">
+                                            {flow.executionFlow?.reduce(
+                                              (total, execution) =>
+                                                total +
+                                                (
+                                                  execution.services || []
+                                                ).reduce(
+                                                  (serviceTotal, service) =>
+                                                    serviceTotal +
+                                                    (service.databaseCalls
+                                                      ?.length || 0),
+                                                  0,
+                                                ),
+                                              0,
+                                            )}
+                                          </p>
+                                        </div>
+
+                                        <div className="rounded-lg bg-slate-900/60 p-4">
+                                          <p className="text-sm text-slate-400">
+                                            Unique Models
+                                          </p>
+                                          <p className="mt-2 text-2xl font-bold text-white">
+                                            {
+                                              new Set(
+                                                (
+                                                  flow.executionFlow || []
+                                                ).flatMap((execution) =>
+                                                  (
+                                                    execution.services || []
+                                                  ).flatMap((service) =>
+                                                    (
+                                                      service.databaseCalls ||
+                                                      []
+                                                    )
+                                                      .map((call) => call.model)
+                                                      .filter(Boolean),
+                                                  ),
+                                                ),
+                                              ).size
+                                            }
+                                          </p>
+                                        </div>
+
+                                        <div className="rounded-lg bg-slate-900/60 p-4">
+                                          <p className="text-sm text-slate-400">
+                                            Operations
+                                          </p>
+                                          <p className="mt-2 break-words text-sm font-medium text-white">
+                                            {[
+                                              ...new Set(
+                                                (
+                                                  flow.executionFlow || []
+                                                ).flatMap((execution) =>
+                                                  (
+                                                    execution.services || []
+                                                  ).flatMap((service) =>
+                                                    (
+                                                      service.databaseCalls ||
+                                                      []
+                                                    )
+                                                      .map(
+                                                        (call) => call.method,
+                                                      )
+                                                      .filter(Boolean),
+                                                  ),
+                                                ),
+                                              ),
+                                            ].join(", ") || "None"}
+                                          </p>
                                         </div>
                                       </div>
                                     </div>
