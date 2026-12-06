@@ -40,7 +40,18 @@ function ApiTracing({ sourceFiles = [] }) {
   const unmatchedRequests =
     analysisResult?.executionFlows?.filter((flow) => !flow.matched) || [];
   const apiRequests = analysisResult?.executionFlows || [];
-
+console.log("API Execution Flows:", apiRequests);
+console.log(
+  "DELETE Requests:",
+  JSON.stringify(
+    apiRequests.filter(
+      (item) =>
+        item.frontendRequest?.method?.toUpperCase() === "DELETE"
+    ),
+    null,
+    2
+  )
+);
   const filteredRequests = apiRequests.filter((flow) => {
     const request = flow.frontendRequest;
 
@@ -429,7 +440,7 @@ function ApiTracing({ sourceFiles = [] }) {
                                     expandedRequest === index ? null : index,
                                   );
                                 }}
-                                className="rounded-lg border border-slate-700 bg-slate-800 px-3 w-25 py-1.5 text-xs font-medium text-slate-300 transition hover:border-blue-500 hover:text-blue-400"
+                                className="min-w-[110px] whitespace-nowrap rounded-lg border border-slate-700 bg-slate-800 px-3 py-2 text-xs font-medium text-slate-300 transition hover:border-blue-500 hover:text-blue-400"
                               >
                                 {expandedRequest === index
                                   ? "Hide Details"
@@ -593,15 +604,17 @@ function ApiTracing({ sourceFiles = [] }) {
                                             <h5 className="font-semibold text-white">
                                               Frontend Request
                                             </h5>
-                                           <span
-  className={`mt-2 inline-flex items-center gap-1 rounded-full px-2 py-1 text-xs font-medium ${
-    flow.frontendRequest
-      ? "bg-green-500/10 text-green-400"
-      : "bg-red-500/10 text-red-400"
-  }`}
->
-  {flow.frontendRequest ? "✓ Detected" : "✕ Not Found"}
-</span>
+                                            <span
+                                              className={`mt-2 inline-flex items-center gap-1 rounded-full px-2 py-1 text-xs font-medium ${
+                                                flow.frontendRequest
+                                                  ? "bg-green-500/10 text-green-400"
+                                                  : "bg-red-500/10 text-red-400"
+                                              }`}
+                                            >
+                                              {flow.frontendRequest
+                                                ? "✓ Detected"
+                                                : "✕ Not Found"}
+                                            </span>
                                           </div>
 
                                           <CheckCircle2
