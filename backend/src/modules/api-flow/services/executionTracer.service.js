@@ -94,6 +94,7 @@ function createExecutionFlow(
     controller,
     controllerFound,
     controllerSourceFile: matchedController?.sourceFile || null,
+    controllerLine: matchedController?.line ?? null,
     services: controllerServices,
     middlewares,
   };

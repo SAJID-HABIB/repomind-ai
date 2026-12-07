@@ -40,18 +40,6 @@ function ApiTracing({ sourceFiles = [] }) {
   const unmatchedRequests =
     analysisResult?.executionFlows?.filter((flow) => !flow.matched) || [];
   const apiRequests = analysisResult?.executionFlows || [];
-console.log("API Execution Flows:", apiRequests);
-console.log(
-  "DELETE Requests:",
-  JSON.stringify(
-    apiRequests.filter(
-      (item) =>
-        item.frontendRequest?.method?.toUpperCase() === "DELETE"
-    ),
-    null,
-    2
-  )
-);
   const filteredRequests = apiRequests.filter((flow) => {
     const request = flow.frontendRequest;
 
@@ -776,6 +764,14 @@ console.log(
                                                                 "N/A"}
                                                             </p>
                                                           )}
+                                                          {typeof middleware ===
+                                                            "object" && (
+                                                            <p className="mt-1 break-all text-xs text-slate-500">
+                                                              Source:{" "}
+                                                              {middleware.sourceFile ||
+                                                                "N/A"}
+                                                            </p>
+                                                          )}
                                                         </span>
                                                       ),
                                                     )}
@@ -851,7 +847,7 @@ console.log(
                                                 </p>
 
                                                 <p className="mt-1 text-xs text-slate-300">
-                                                  {execution.route?.line ??
+                                                  {execution.controllerLine ??
                                                     "N/A"}
                                                 </p>
                                               </div>

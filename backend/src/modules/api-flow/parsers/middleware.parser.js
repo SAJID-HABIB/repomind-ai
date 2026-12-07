@@ -73,6 +73,7 @@ function extractMiddlewareDetails(sourceCode, filePath, extension) {
           return "other";
         }),
         sourceFile: filePath,
+        sourceFile: filePath,
         line: node.loc?.start.line,
       });
     }

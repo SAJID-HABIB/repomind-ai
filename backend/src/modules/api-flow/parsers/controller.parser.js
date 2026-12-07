@@ -60,6 +60,7 @@ function extractControllerCalls(sourceCode, filePath, extension) {
       controllers.push({
         name: node.id?.name,
         sourceFile: filePath,
+        line: node.loc?.start.line,
       });
       enteredController = true;
     } else if (
@@ -69,7 +70,11 @@ function extractControllerCalls(sourceCode, filePath, extension) {
       )
     ) {
       currentController = node.id?.name;
-      controllers.push({ name: node.id?.name, sourceFile: filePath });
+      controllers.push({
+        name: node.id?.name,
+        sourceFile: filePath,
+        line: node.init?.loc?.start.line,
+      });
       enteredController = true;
     } else if (
       node.type === "ObjectProperty" &&
@@ -81,6 +86,7 @@ function extractControllerCalls(sourceCode, filePath, extension) {
       controllers.push({
         name: node.key?.name,
         sourceFile: filePath,
+        line: node.loc?.start.line,
       });
       enteredController = true;
     } else if (node.type === "ObjectMethod") {
@@ -88,6 +94,7 @@ function extractControllerCalls(sourceCode, filePath, extension) {
       controllers.push({
         name: node.key?.name,
         sourceFile: filePath,
+        line: node.loc?.start.line,
       });
       enteredController = true;
     }

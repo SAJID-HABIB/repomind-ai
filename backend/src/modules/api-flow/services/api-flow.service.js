@@ -48,7 +48,9 @@ async function analyzeApiFlow(selectedFiles) {
       const routes = extractBackendRoutes(file.content, file.path, extension);
       backendRoutes.push(...routes);
     }
-
+    if ([".js", ".jsx", ".ts", ".tsx"].includes(extension)) {
+      
+    
     const controllerResult = extractControllerCalls(
       file.content,
       file.path,
@@ -61,7 +63,13 @@ async function analyzeApiFlow(selectedFiles) {
     ) {
       controllerDeclarations.push(...controllerResult.controllers);
     }
-
+    if (file.path.includes("api-flow.controller.js")) {
+  console.log(
+    "CONTROLLER DECLARATIONS:",
+    controllerResult.controllers
+  );
+}
+  }
     const services = extractServiceDetails(file.content, file.path, extension);
     const middlewares = extractMiddlewareDetails(
       file.content,
