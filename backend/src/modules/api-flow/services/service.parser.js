@@ -33,7 +33,7 @@ function extractServiceDetails(sourceCode, filePath, extension) {
     "countDocuments",
     "aggregate",
   ];
-
+  const modelIdentifiers = new Set();
   const visited = new WeakSet();
   let currentFunction = null;
   let currentClass = null;
@@ -45,6 +45,16 @@ function extractServiceDetails(sourceCode, filePath, extension) {
       return;
     }
     visited.add(node);
+    if (
+      node.type === "ImportDeclaration" &&
+      /(^|\/)models?(\/|$)|\.model\.[a-z0-9]+$/i.test(node.source.value)
+    ) {
+      node.specifiers.forEach((specifier) => {
+        if (specifier.local?.name) {
+          modelIdentifiers.add(specifier.local.name);
+        }
+      });
+    }
     let previousFunction = currentFunction;
     let enteredFunction = false;
     const previousClass = currentClass;
@@ -76,7 +86,7 @@ function extractServiceDetails(sourceCode, filePath, extension) {
         className: currentClass,
         functionName: node.id?.name,
         sourceFile: filePath,
-        line: node.loc?.start.line,
+        line: node.init?.loc?.start.line,
         databaseCalls: [],
       };
       serviceDetails.push(currentFunction);
@@ -134,6 +144,7 @@ function extractServiceDetails(sourceCode, filePath, extension) {
       node.callee.object.type === "Identifier" &&
       node.callee.property.type === "Identifier" &&
       databaseMethods.includes(node.callee.property.name) &&
+      modelIdentifiers.has(node.callee.object.name) &&
       currentFunction
     ) {
       currentFunction.databaseCalls.push({

@@ -1,11 +1,5 @@
-class UserService {
-  async getAllUsers() {
-    const fetchUsers = async () => {
-      return await User.find({});
-    };
+import User from "../models/user.model.js";
 
-    return await fetchUsers();
-  }
+export async function getAllData() {
+  return await User.find({});
 }
-
-export default UserService;
