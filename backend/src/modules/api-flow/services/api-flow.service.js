@@ -27,49 +27,50 @@ async function analyzeApiFlow(selectedFiles) {
   const controllerDeclarations = [];
   // Step 1: Process all selected files
   for (const file of selectedFiles) {
+    console.log("API FLOW FILE PATH:", file.path);
     const extension = "." + file.path.split(".").pop();
+    const isSupportedSourceFile = [".js", ".jsx", ".ts", ".tsx"].includes(
+      extension,
+    );
     const mountResult = extractMountRoutes(file.content, file.path, extension);
 
     mountRoutes.push(...mountResult.mountRoutes);
     importedRouters.push(...mountResult.importedRouters);
-    if (file.path.includes("admin.api.js")) {
+    if (isSupportedSourceFile) {
+      // Frontend request detection
+      try {
+        const requests = extractFrontendRequests(
+          file.content,
+          file.path,
+          extension,
+          importedAxiosInstances,
+        );
+
+        frontendRequests.push(...requests);
+      } catch (error) {
+        console.warn(`Frontend parsing skipped: ${file.path}`, error.message);
+      }
+
+      // Backend route detection
+      try {
+        const routes = extractBackendRoutes(file.content, file.path, extension);
+
+        backendRoutes.push(...routes);
+      } catch (error) {
+        console.warn(`Backend parsing skipped: ${file.path}`, error.message);
+      }
     }
 
-    if (file.path.startsWith("frontend/")) {
-      const requests = extractFrontendRequests(
+    if (isSupportedSourceFile) {
+      const controllerResult = extractControllerCalls(
         file.content,
         file.path,
         extension,
-        importedAxiosInstances,
       );
-      frontendRequests.push(...requests);
-    }
-    if (file.path.startsWith("backend/")) {
-      const routes = extractBackendRoutes(file.content, file.path, extension);
-      backendRoutes.push(...routes);
-    }
-    if ([".js", ".jsx", ".ts", ".tsx"].includes(extension)) {
-      
-    
-    const controllerResult = extractControllerCalls(
-      file.content,
-      file.path,
-      extension,
-    );
-    controllerCalls.push(...controllerResult.serviceCalls);
-    if (
-      file.path.includes("/controllers/") ||
-      file.path.includes("/controller/")
-    ) {
+
+      controllerCalls.push(...controllerResult.serviceCalls);
       controllerDeclarations.push(...controllerResult.controllers);
     }
-    if (file.path.includes("api-flow.controller.js")) {
-  console.log(
-    "CONTROLLER DECLARATIONS:",
-    controllerResult.controllers
-  );
-}
-  }
     const services = extractServiceDetails(file.content, file.path, extension);
     const middlewares = extractMiddlewareDetails(
       file.content,

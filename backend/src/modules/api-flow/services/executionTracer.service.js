@@ -37,7 +37,7 @@ function createExecutionFlow(
     );
   });
   const controller = handlers.at(-1) || null;
-  const controllerImport = route.controllerImports?.find(
+  const controllerImport = route.handlerImports?.find(
     (item) => item.name === controller,
   );
 

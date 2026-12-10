@@ -97,7 +97,7 @@ function extractBackendRoutes(sourceCode, filePath, extension) {
         .filter(Boolean);
 
       if (routePath !== null) {
-        const controllerImports = node.arguments
+        const handlerImports = node.arguments
           .slice(1)
           .map((argument) => {
             if (
@@ -131,7 +131,7 @@ function extractBackendRoutes(sourceCode, filePath, extension) {
           method: node.callee.property.name.toUpperCase(),
           path: routePath,
           handlers,
-          controllerImports,
+          handlerImports,
           sourceFile: filePath,
           line: node.loc?.start.line,
         });

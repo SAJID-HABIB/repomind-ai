@@ -11,7 +11,7 @@ function Navbar({ onMenuClick }) {
 }
 
 const fetchData = async (url) => {
-  const response = await fetch(url);
+  const response = await fetch("/api/users");
   return await response.json();
 };
 

@@ -114,7 +114,23 @@ function resolveExport(filePath, exportName, fileRecords, visited = new Set()) {
         visited,
       );
     }
+    const importedBinding = fileRecord.imports
+      .flatMap((item) =>
+        item.specifiers.map((specifier) => ({
+          ...specifier,
+          resolvedPath: item.resolvedPath,
+        })),
+      )
+      .find((specifier) => specifier.local === matchingExport.local);
 
+    if (importedBinding?.resolvedPath) {
+      return resolveExport(
+        importedBinding.resolvedPath,
+        importedBinding.imported,
+        fileRecords,
+        visited,
+      );
+    }
     return {
       filePath,
       type: matchingExport.type,
@@ -154,7 +170,6 @@ function resolveExport(filePath, exportName, fileRecords, visited = new Set()) {
   if (uniqueExports.length !== 1) {
     return null;
   }
-
   return uniqueExports[0];
 }
 function buildImportExportMap(selectedFiles) {
