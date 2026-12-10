@@ -44,7 +44,7 @@ function ApiTracing({ sourceFiles = [] }) {
     const request = flow.frontendRequest;
 
     const matchesSearch =
-      request.url.toLowerCase().includes(searchQuery.toLowerCase()) ||
+      (request.url || "").toLowerCase().includes(searchQuery.toLowerCase()) ||
       (request.sourceFile || "")
         .toLowerCase()
         .includes(searchQuery.toLowerCase());
@@ -339,9 +339,9 @@ function ApiTracing({ sourceFiles = [] }) {
                 </div>
               </div>
 
-              <div className="overflow-x-auto">
+              <div className="w-full min-w-0 overflow-x-hidden rounded-lg">
                 <table className="w-full text-left text-sm">
-                  <thead className="bg-slate-800/70 text-left text-xs uppercase tracking-wider">
+                  <thead className="hidden bg-slate-800/70 text-left text-xs uppercase tracking-wider md:table-header-group">
                     <tr>
                       {/* Method */}
                       <th className="px-5 py-4 font-bold text-blue-400">
@@ -370,12 +370,17 @@ function ApiTracing({ sourceFiles = [] }) {
                     </tr>
                   </thead>
 
-                  <tbody className="divide-y divide-slate-800/80 border-t border-slate-800">
+                  <tbody className="block divide-y divide-slate-800/80 border-t border-slate-800 md:table-row-group">
                     {filteredRequests.length > 0 ? (
                       currentRequests.map((flow, index) => (
                         <Fragment key={index}>
-                          <tr className="transition duration-200 hover:bg-slate-800/60">
-                            <td className="whitespace-nowrap px-5 py-4">
+                          <tr className="block border-b border-slate-800 p-3 transition duration-200 hover:bg-slate-800/60 md:table-row md:border-0 md:p-0">
+                            <td className="block px-2 py-3 md:table-cell md:whitespace-nowrap md:px-5 md:py-4">
+                              {/* Mobile Label */}
+                              <p className="mb-2 text-xs font-semibold uppercase text-blue-400 md:hidden">
+                                Method
+                              </p>
+
                               <span
                                 className={`inline-flex min-w-20 items-center justify-center rounded-lg border px-3 py-1.5 text-xs font-bold tracking-wide ${
                                   flow.frontendRequest.method === "GET"
@@ -391,15 +396,33 @@ function ApiTracing({ sourceFiles = [] }) {
                               </span>
                             </td>
 
-                            <td className="min-w-48 px-5 py-4 font-medium text-white">
-                              {flow.frontendRequest.url}
+                            <td className="block px-2 py-3 font-medium text-white md:table-cell md:min-w-48 md:px-5 md:py-4">
+                              {/* Mobile Label */}
+                              <p className="mb-2 text-xs font-semibold uppercase text-purple-400 md:hidden">
+                                Endpoint
+                              </p>
+
+                              <p className="break-all text-sm leading-relaxed">
+                                {flow.frontendRequest.url}
+                              </p>
                             </td>
 
-                            <td className="min-w-48 px-5 py-4 text-slate-400">
-                              {flow.frontendRequest.sourceFile || "Unknown"}
+                            <td className="block px-2 py-3 text-slate-400 md:table-cell md:min-w-48 md:px-5 md:py-4">
+                              {/* Mobile Label */}
+                              <p className="mb-2 text-xs font-semibold uppercase text-cyan-400 md:hidden">
+                                Source File
+                              </p>
+
+                              <p className="break-all text-sm leading-relaxed">
+                                {flow.frontendRequest.sourceFile || "Unknown"}
+                              </p>
                             </td>
 
-                            <td className="whitespace-nowrap px-5 py-4">
+                            <td className="block px-2 py-3 md:table-cell md:whitespace-nowrap md:px-5 md:py-4">
+                              <p className="mb-2 text-xs font-semibold uppercase text-emerald-400 md:hidden">
+                                Status
+                              </p>
+
                               {flow.matched ? (
                                 <span className="rounded-full bg-emerald-500/10 px-3 py-1 text-xs font-medium text-emerald-400">
                                   ● Matched
@@ -412,7 +435,11 @@ function ApiTracing({ sourceFiles = [] }) {
                             </td>
 
                             {/* Details Button */}
-                            <td className="px-5 py-4 text-right">
+                            <td className="block px-2 py-3 text-left md:table-cell md:px-5 md:py-4 md:text-right">
+                              <p className="mb-2 text-xs font-semibold uppercase text-amber-400 md:hidden">
+                                Action
+                              </p>
+
                               <button
                                 onClick={() => {
                                   console.log(
@@ -437,9 +464,12 @@ function ApiTracing({ sourceFiles = [] }) {
                             </td>
                           </tr>
                           {expandedRequest === index && (
-                            <tr>
-                              <td colSpan="5" className="px-5 py-5">
-                                <div className="rounded-xl border border-slate-700 bg-slate-800/50 p-5">
+                            <tr className="block w-full md:table-row">
+                              <td
+                                colSpan="5"
+                                className="block w-full px-2 py-3 md:table-cell md:px-5 md:py-5"
+                              >
+                                <div className="min-w-0 rounded-xl border border-slate-700 bg-slate-800/50 p-3 sm:p-5">
                                   {/* Details Header */}
                                   <div className="flex flex-col gap-3 border-b border-slate-700 pb-5 sm:flex-row sm:items-center sm:justify-between">
                                     <div className="min-w-0">
@@ -539,27 +569,27 @@ function ApiTracing({ sourceFiles = [] }) {
                                         Origin of API request
                                       </p>
                                     </div>
-                                    {/* Backend Execution Flow Heading */}
-                                    <div className="mt-8 border-t border-slate-700 pt-6">
-                                      <div className="flex flex-wrap items-center gap-2">
-                                        <Activity
-                                          size={18}
-                                          className="text-blue-400"
-                                        />
-
-                                        <h4 className="text-base font-bold text-white">
-                                          Backend Execution Flow
-                                        </h4>
-                                      </div>
-
-                                      <p className="mt-1 text-xs text-slate-400 sm:text-sm">
-                                        Visual representation of the API request
-                                        execution.
-                                      </p>
-                                    </div>
                                   </div>
-                                  {/* Execution Flow Visualization */}
-                                  <div className="mt-6 rounded-xl border border-slate-700/80 bg-slate-900/60 p-4 sm:p-6">
+                                  {/* Backend Execution Flow Heading */}
+                                  <div className="mt-8 border-t border-slate-700 pt-6">
+                                    <div className="flex flex-wrap items-center gap-2">
+                                      <Activity
+                                        size={18}
+                                        className="text-blue-400"
+                                      />
+
+                                      <h4 className="text-base font-bold text-white">
+                                        Backend Execution Flow
+                                      </h4>
+                                    </div>
+
+                                    <p className="mt-1 text-xs text-slate-400 sm:text-sm">
+                                      Visual representation of the API request
+                                      execution.
+                                    </p>
+                                  </div>
+                                  {/* Execution Flow Visualizaftion */}
+                                  <div className="mt-6 w-full min-w-0 rounded-xl border border-slate-700/80 bg-slate-900/60 p-2 sm:p-6">
                                     {/* Flow Header */}
                                     <div className="mb-6 flex flex-wrap items-center justify-between gap-3">
                                       <div>
@@ -577,38 +607,42 @@ function ApiTracing({ sourceFiles = [] }) {
                                       </span>
                                     </div>
                                     {/* Execution Stages */}
-                                    <div className="relative grid grid-cols-1 gap-5 lg:grid-cols-2 xl:grid-cols-3">
+                                    <div className="relative grid w-full min-w-0 grid-cols-1 gap-4 lg:grid-cols-2 xl:grid-cols-3">
                                       {/* Frontend Request */}
-                                      <div className="relative min-w-0 rounded-xl border border-blue-500/20 bg-slate-800/70 p-4 transition duration-300 hover:border-blue-500/40 sm:p-5">
+                                      <div className="relative w-full min-w-0 rounded-xl border border-blue-500/20 bg-slate-800/70 p-3 transition duration-300 hover:border-blue-500/40 sm:p-5">
                                         <div className="flex items-center gap-3">
                                           <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-blue-500/10 text-blue-400">
                                             <Activity size={20} />
                                           </div>
 
-                                          <div className="min-w-0">
-                                            <p className="text-xs font-medium text-blue-400">
-                                              STEP 01
-                                            </p>
-                                            <h5 className="font-semibold text-white">
-                                              Frontend Request
-                                            </h5>
-                                            <span
-                                              className={`mt-2 inline-flex items-center gap-1 rounded-full px-2 py-1 text-xs font-medium ${
-                                                flow.frontendRequest
-                                                  ? "bg-green-500/10 text-green-400"
-                                                  : "bg-red-500/10 text-red-400"
-                                              }`}
-                                            >
-                                              {flow.frontendRequest
-                                                ? "✓ Detected"
-                                                : "✕ Not Found"}
-                                            </span>
-                                          </div>
+                                          <div className="flex min-w-0 flex-1 items-start gap-3">
+                                            <div className="min-w-0 flex-1">
+                                              <p className="text-xs font-medium text-blue-400">
+                                                STEP 01
+                                              </p>
 
-                                          <CheckCircle2
-                                            size={18}
-                                            className="ml-auto shrink-0 text-emerald-400"
-                                          />
+                                              <h5 className="break-words text-sm font-semibold leading-snug text-white sm:text-base">
+                                                Frontend Request
+                                              </h5>
+
+                                              <span
+                                                className={`mt-2 inline-flex w-fit max-w-full items-center gap-1 rounded-full px-2 py-1 text-xs font-medium ${
+                                                  flow.frontendRequest
+                                                    ? "bg-green-500/10 text-green-400"
+                                                    : "bg-red-500/10 text-red-400"
+                                                }`}
+                                              >
+                                                {flow.frontendRequest
+                                                  ? "✓ Detected"
+                                                  : "✕ Not Found"}
+                                              </span>
+                                            </div>
+
+                                            <CheckCircle2
+                                              size={18}
+                                              className="mt-1 shrink-0 text-emerald-400"
+                                            />
+                                          </div>
                                         </div>
 
                                         <div className="mt-4 space-y-2 border-t border-slate-700 pt-4">
@@ -640,7 +674,7 @@ function ApiTracing({ sourceFiles = [] }) {
                                       </div>
 
                                       {/* Backend Route */}
-                                      <div className="relative min-w-0 rounded-xl border border-emerald-500/20 bg-slate-800/70 p-4 transition duration-300 hover:border-emerald-500/40 sm:p-5">
+                                      <div className="relative w-full min-w-0 rounded-xl border border-emerald-500/20 bg-slate-800/70 p-3 transition duration-300 hover:border-emerald-500/40 sm:p-5">
                                         <div className="flex items-center gap-3">
                                           <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-emerald-500/10 text-emerald-400">
                                             <Server size={20} />
@@ -685,7 +719,7 @@ function ApiTracing({ sourceFiles = [] }) {
                                                   Route Source
                                                 </p>
 
-                                                <p className="mt-1 break-all text-xs text-slate-300">
+                                                <p className="mt-1 min-w-0 break-words text-xs leading-relaxed text-slate-300">
                                                   {execution.route?.sourceFile}
                                                 </p>
                                                 <p className="mt-2 text-xs text-slate-500">
@@ -713,7 +747,7 @@ function ApiTracing({ sourceFiles = [] }) {
                                         </div>
                                       </div>
                                       {/* Middleware Stage */}
-                                      <div className="relative min-w-0 rounded-xl border border-amber-500/20 bg-slate-800/70 p-4 transition duration-300 hover:border-amber-500/40 sm:p-5">
+                                      <div className="relative w-full min-w-0 rounded-xl border border-amber-500/20 bg-slate-800/70 p-3 transition duration-300 hover:border-amber-500/40 sm:p-5">
                                         <div className="flex items-center gap-3">
                                           <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-amber-500/10 text-amber-400">
                                             <Activity size={20} />
@@ -788,7 +822,7 @@ function ApiTracing({ sourceFiles = [] }) {
                                         </div>
                                       </div>
                                       {/* Controller Stage */}
-                                      <div className="relative min-w-0 rounded-xl border border-purple-500/20 bg-slate-800/70 p-4 transition duration-300 hover:border-purple-500/40 sm:p-5">
+                                      <div className="relative w-full min-w-0 rounded-xl border border-purple-500/20 bg-slate-800/70 p-3 transition duration-300 hover:border-purple-500/40 sm:p-5">
                                         {/* Card Header */}
                                         <div className="flex items-center gap-3">
                                           <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-purple-500/10 text-purple-400">
@@ -856,7 +890,7 @@ function ApiTracing({ sourceFiles = [] }) {
                                         </div>
                                       </div>
                                       {/* Services Stage */}
-                                      <div className="relative min-w-0 rounded-xl border border-cyan-500/20 bg-slate-800/70 p-4 transition duration-300 hover:border-cyan-500/40 sm:p-5">
+                                      <div className="relative w-full min-w-0 rounded-xl border border-cyan-500/20 bg-slate-800/70 p-3 transition duration-300 hover:border-cyan-500/40 sm:p-5">
                                         {/* Card Header */}
                                         <div className="flex items-center gap-3">
                                           <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-cyan-500/10 text-cyan-400">
@@ -932,7 +966,7 @@ function ApiTracing({ sourceFiles = [] }) {
                                       </div>
 
                                       {/* Database Calls Stage */}
-                                      <div className="relative min-w-0 rounded-xl border border-orange-500/20 bg-slate-800/70 p-4 transition duration-300 hover:border-orange-500/40 sm:p-5">
+                                      <div className="relative w-full min-w-0 rounded-xl border border-orange-500/20 bg-slate-800/70 p-3 transition duration-300 hover:border-orange-500/40 sm:p-5">
                                         {/* Card Header */}
                                         <div className="flex items-center gap-3">
                                           <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-orange-500/10 text-orange-400">
@@ -962,91 +996,109 @@ function ApiTracing({ sourceFiles = [] }) {
 
                                                 {execution.services?.length >
                                                 0 ? (
-                                                  execution.services.map(
-                                                    (service, serviceIndex) => (
-                                                      <div
-                                                        key={serviceIndex}
-                                                        className="mt-3"
-                                                      >
-                                                        {service.databaseCalls
-                                                          ?.length > 0 ? (
-                                                          service.databaseCalls.map(
-                                                            (
-                                                              databaseCall,
-                                                              callIndex,
-                                                            ) => (
-                                                              <div
-                                                                key={callIndex}
-                                                                className="mt-2 rounded-lg border border-orange-500/20 bg-slate-900/50 p-3"
-                                                              >
-                                                                <p className="text-sm font-semibold text-orange-400">
-                                                                  {databaseCall.model ||
-                                                                    "Unknown Model"}
-                                                                </p>
-                                                                <p className="mt-1 text-xs text-slate-400">
-                                                                  Service
-                                                                  Database
-                                                                  Calls:{" "}
-                                                                  {
-                                                                    service
-                                                                      .databaseCalls
-                                                                      .length
+                                                  <>
+                                                    {execution.services.map(
+                                                      (
+                                                        service,
+                                                        serviceIndex,
+                                                      ) => (
+                                                        <div
+                                                          key={serviceIndex}
+                                                          className="mt-3"
+                                                        >
+                                                          {service.databaseCalls
+                                                            ?.length > 0 ? (
+                                                            service.databaseCalls.map(
+                                                              (
+                                                                databaseCall,
+                                                                callIndex,
+                                                              ) => (
+                                                                <div
+                                                                  key={
+                                                                    callIndex
                                                                   }
-                                                                </p>
-                                                                <p className="mt-2 text-xs text-slate-500">
-                                                                  Service Name
-                                                                </p>
+                                                                  className="mt-2 rounded-lg border border-orange-500/20 bg-slate-900/50 p-3"
+                                                                >
+                                                                  <p className="text-sm font-semibold text-orange-400">
+                                                                    {databaseCall.model ||
+                                                                      "Unknown Model"}
+                                                                  </p>
+                                                                  <p className="mt-1 text-xs text-slate-400">
+                                                                    Service
+                                                                    Database
+                                                                    Calls:{" "}
+                                                                    {
+                                                                      service
+                                                                        .databaseCalls
+                                                                        .length
+                                                                    }
+                                                                  </p>
+                                                                  <p className="mt-2 text-xs text-slate-500">
+                                                                    Service Name
+                                                                  </p>
 
-                                                                <p className="mt-1 text-sm font-medium text-white">
-                                                                  {service
-                                                                    .service
-                                                                    ?.functionName ||
-                                                                    service.method ||
-                                                                    "Unknown Service"}
-                                                                </p>
-                                                                <p className="mt-2 text-xs text-slate-500">
-                                                                  Database
-                                                                  Operation
-                                                                </p>
+                                                                  <p className="mt-1 text-sm font-medium text-white">
+                                                                    {service
+                                                                      .service
+                                                                      ?.functionName ||
+                                                                      service.method ||
+                                                                      "Unknown Service"}
+                                                                  </p>
+                                                                  <p className="mt-2 text-xs text-slate-500">
+                                                                    Database
+                                                                    Operation
+                                                                  </p>
 
-                                                                <p className="mt-1 text-sm font-medium text-white">
-                                                                  {databaseCall.method ||
-                                                                    "Unknown"}
-                                                                </p>
+                                                                  <p className="mt-1 text-sm font-medium text-white">
+                                                                    {databaseCall.method ||
+                                                                      "Unknown"}
+                                                                  </p>
 
-                                                                <p className="mt-2 text-xs text-slate-500">
-                                                                  Source File
-                                                                </p>
+                                                                  <p className="mt-2 text-xs text-slate-500">
+                                                                    Source File
+                                                                  </p>
 
-                                                                <p className="mt-1 break-all text-xs text-slate-300">
-                                                                  {service
-                                                                    .service
-                                                                    ?.sourceFile ||
-                                                                    service.sourceFile ||
-                                                                    "Unknown"}
-                                                                </p>
+                                                                  <p className="mt-1 break-all text-xs text-slate-300">
+                                                                    {service
+                                                                      .service
+                                                                      ?.sourceFile ||
+                                                                      service.sourceFile ||
+                                                                      "Unknown"}
+                                                                  </p>
 
-                                                                <p className="mt-2 text-xs text-slate-500">
-                                                                  Line Number
-                                                                </p>
+                                                                  <p className="mt-2 text-xs text-slate-500">
+                                                                    Line Number
+                                                                  </p>
 
-                                                                <p className="mt-1 text-xs text-slate-300">
-                                                                  {databaseCall.line ??
-                                                                    "N/A"}
-                                                                </p>
-                                                              </div>
-                                                            ),
-                                                          )
-                                                        ) : (
-                                                          <p className="mt-2 text-xs text-slate-500">
-                                                            No database calls
-                                                            found for this
-                                                            service.
-                                                          </p>
-                                                        )}
-                                                      </div>
-                                                    ),
-                                                  )
+                                                                  <p className="mt-1 text-xs text-slate-300">
+                                                                    {databaseCall.line ??
+                                                                      "N/A"}
+                                                                  </p>
+                                                                </div>
+                                                              ),
+                                                            )
+                                                          ) : (
+                                                            <p className="mt-2 text-xs text-slate-500">
+                                                              No database calls
+                                                              found for this
+                                                              service.
+                                                            </p>
+                                                          )}
+                                                        </div>
+                                                      ),
+                                                    )}
+
+                                                    {!execution.services.some(
+                                                      (service) =>
+                                                        service.databaseCalls
+                                                          ?.length > 0,
+                                                    ) && (
+                                                      <p className="mt-2 text-xs text-slate-500">
+                                                        No database calls found
+                                                        for this route.
+                                                      </p>
+                                                    )}
+                                                  </>
                                                 ) : (
                                                   <p className="mt-2 text-xs text-slate-500">
                                                     No services found for this
