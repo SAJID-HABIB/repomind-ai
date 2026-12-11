@@ -1094,15 +1094,15 @@ function ApiTracing({ sourceFiles = [] }) {
                                                           ?.length > 0,
                                                     ) && (
                                                       <p className="mt-2 text-xs text-slate-500">
-                                                        No database calls found
-                                                        for this route.
+                                                        No database operations
+                                                        detected for this route.
                                                       </p>
                                                     )}
                                                   </>
                                                 ) : (
                                                   <p className="mt-2 text-xs text-slate-500">
-                                                    No services found for this
-                                                    route.
+                                                    No services detected for
+                                                    this route.
                                                   </p>
                                                 )}
                                               </div>
