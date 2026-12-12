@@ -12,6 +12,7 @@ import Dashboard from "./pages/Dashboard";
 import "./App.css";
 function App() {
   const [isSideBarOpen, setIsSideBarOpen] = useState(false);
+  const [isSidebarCollapsed, setIsSidebarCollapsed] = useState(false);
   const { selectedFiles, selectedFolderName, handleFolderChange } =
     useProjectFiles();
   const [expandedFile, setExpandedFile] = useState(null);
@@ -48,8 +49,15 @@ function App() {
   return (
     <div className="flex min-h-screen w-full bg-slate-950">
       {/* Desktop Sidebar */}
-      <div className="hidden md:block">
-        <Sidebar />
+      <div
+        className={`hidden md:block shrink-0 transition-all duration-300 ${
+          isSidebarCollapsed ? "w-20" : "w-64"
+        }`}
+      >
+        <Sidebar
+          isCollapsed={isSidebarCollapsed}
+          onToggle={() => setIsSidebarCollapsed(!isSidebarCollapsed)}
+        />
       </div>
 
       {/* Mobile Sidebar */}
