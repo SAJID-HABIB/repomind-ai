@@ -56,6 +56,7 @@ function useProjectAnalysis({
       const result = await analyzeSelectedFiles(filesWithContent);
       setAnalysisResult(result.data);
       setSourceFiles(filesWithContent);
+      return result.data;
     } catch (error) {
       setLocalScanError(
         error.message || "Something went wrong during scanning.",
@@ -80,6 +81,7 @@ function useProjectAnalysis({
       const result = await analyzeGitHubRepository(repositoryUrl.trim());
       setAnalysisResult(result.data);
       setSourceFiles(result.data.sourceFiles || []);
+      return result.data;
     } catch (error) {
       setGithubScanError(
         error.message ||

@@ -1,3 +1,9 @@
+import { useState } from "react";
+import AddRepositoryModal from "../modules/repository-manager/components/AddRepositoryModal";
+import useRepositories from "../modules/repository-manager/hooks/useRepositories";
+import RepositoryStats from "../modules/repository-manager/components/RepositoryStats";
+import RepositoryList from "../modules/repository-manager/components/RepositoryList";
+import RepositoryCard from "../modules/repository-manager/components/RepositoryCard";
 import AnalyzeLocalFolder from "../modules/analyzer/components/AnalyzeLocalFolder";
 import AnalyzeGitHubRepository from "../modules/analyzer/components/AnalyzeGitHubRepository";
 import FileAnalysisResults from "../modules/analyzer/components/FileAnalysisResults";
@@ -6,14 +12,14 @@ function Repositories({
   selectedFiles,
   selectedFolderName,
   handleFolderChange,
-  handleScanProject,
-  handleScanGitHubRepository,
+  handleScanProject: originalHandleScanProject,
+  handleScanGitHubRepository: originalHandleScanGitHubRepository,
   isLocalScanning,
   isGitHubScanning,
   localScanError,
   githubScanError,
   analysisResult,
-   circularDependencies = [],
+  circularDependencies = [],
   files,
   currentFiles,
   currentPage,
@@ -24,11 +30,112 @@ function Repositories({
   setSearchQuery,
   searchQuery,
 }) {
+  const { repositories, addRepository, updateRepository, removeRepository } =
+    useRepositories();
+  const [isAddRepositoryOpen, setIsAddRepositoryOpen] = useState(false);
+  const handleScanProject = async () => {
+    const isDuplicate = repositories.some(
+      (repository) =>
+        repository.source === "local" &&
+        repository.identifier === selectedFolderName,
+    );
+
+    if (isDuplicate) {
+      alert("This local repository has already been added.");
+      return;
+    }
+    const result = await originalHandleScanProject();
+
+    if (!result) return;
+
+    const newRepository = addRepository({
+      name: selectedFolderName || "Local Repository",
+      source: "local",
+      identifier: selectedFolderName,
+    });
+
+    updateRepository(newRepository.id, {
+      status: "analyzed",
+      totalFiles: result.files?.length || 0,
+      lastAnalyzed: new Date().toLocaleString(),
+      analysisResult: result,
+    });
+    setIsAddRepositoryOpen(false);
+  };
+  const handleScanGitHubRepository = async (repositoryUrl) => {
+    const normalizedUrl = repositoryUrl
+      .trim()
+      .replace(/\.git$/, "")
+      .replace(/\/$/, "");
+
+    const isDuplicate = repositories.some(
+      (repository) =>
+        repository.source === "github" &&
+        repository.identifier === normalizedUrl,
+    );
+
+    if (isDuplicate) {
+      alert("This GitHub repository has already been added.");
+      return;
+    }
+    const result = await originalHandleScanGitHubRepository(repositoryUrl);
+
+    if (!result) return;
+
+    const repositoryName = repositoryUrl
+      .split("/")
+      .filter(Boolean)
+      .pop()
+      .replace(/\.git$/, "");
+
+    const newRepository = addRepository({
+      name: repositoryName,
+      source: "github",
+      identifier: repositoryUrl
+        .trim()
+        .replace(/\.git$/, "")
+        .replace(/\/$/, ""),
+    });
+
+    updateRepository(newRepository.id, {
+      status: "analyzed",
+      totalFiles: result.files?.length || 0,
+      lastAnalyzed: new Date().toLocaleString(),
+      analysisResult: result,
+    });
+    setIsAddRepositoryOpen(false);
+  };
   return (
     <div className="space-y-6">
       <div>
         <h1 className="text-2xl font-bold text-white">Repositories</h1>
+        <button
+          type="button"
+          onClick={() => setIsAddRepositoryOpen(true)}
+          className="rounded-xl bg-blue-600 px-5 py-3 text-sm font-medium text-white hover:bg-blue-500"
+        >
+          + Add Repository
+        </button>
+        {isAddRepositoryOpen && (
+          <AddRepositoryModal
+            onClose={() => setIsAddRepositoryOpen(false)}
+            selectedFiles={selectedFiles}
+            selectedFolderName={selectedFolderName}
+            handleFolderChange={handleFolderChange}
+            handleScanProject={handleScanProject}
+            handleScanGitHubRepository={handleScanGitHubRepository}
+            isLocalScanning={isLocalScanning}
+            isGitHubScanning={isGitHubScanning}
+            localScanError={localScanError}
+            githubScanError={githubScanError}
+          />
+        )}
+        <RepositoryStats repositories={repositories} />
 
+        <RepositoryList
+          repositories={repositories}
+          onRemove={removeRepository}
+        />
         <p className="mt-2 text-sm text-slate-400">
           Scan a local project or analyze a GitHub repository.
         </p>
