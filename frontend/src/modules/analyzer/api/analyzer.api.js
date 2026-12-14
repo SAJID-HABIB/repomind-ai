@@ -1,5 +1,6 @@
+const API_URL = import.meta.env.VITE_API_URL;
 async function analyzeSelectedFiles(filesWithContent) {
-  const response = await fetch("http://localhost:6002/api/analyzer", {
+  const response = await fetch(`${API_UR}/api/analyzer`, {
     method: "POST",
     headers: {
       "Content-Type": "application/json",
@@ -15,7 +16,7 @@ async function analyzeSelectedFiles(filesWithContent) {
   return result;
 }
 async function analyzeGitHubRepository(repositoryUrl) {
-  const response = await fetch("http://localhost:6002/api/analyzer", {
+  const response = await fetch(`${API_UR}/api/analyzer`, {
     method: "POST",
     headers: {
       "Content-Type": "application/json",
