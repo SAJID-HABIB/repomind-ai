@@ -1,4 +1,4 @@
-function RepositoryCard({ repository, onRemove }) {
+function RepositoryCard({ repository, onRemove, onViewDetails }) {
   const isLocal = repository.source === "local";
 
   return (
