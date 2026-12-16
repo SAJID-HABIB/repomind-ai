@@ -1,6 +1,5 @@
 import RepositoryCard from "./RepositoryCard";
-
-function RepositoryList({ repositories, onRemove }) {
+function RepositoryList({ repositories, onRemove, onViewDetails }) {
   if (repositories.length === 0) {
     return (
       <div className="rounded-xl border border-dashed border-slate-700 p-10 text-center">
@@ -22,6 +21,7 @@ function RepositoryList({ repositories, onRemove }) {
           key={repository.id}
           repository={repository}
           onRemove={onRemove}
+          onViewDetails={onViewDetails}
         />
       ))}
     </div>

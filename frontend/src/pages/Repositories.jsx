@@ -1,4 +1,5 @@
 import { useState } from "react";
+import { useNavigate } from "react-router-dom";
 import AddRepositoryModal from "../modules/repository-manager/components/AddRepositoryModal";
 import useRepositories from "../modules/repository-manager/hooks/useRepositories";
 import RepositoryStats from "../modules/repository-manager/components/RepositoryStats";
@@ -30,9 +31,13 @@ function Repositories({
   setSearchQuery,
   searchQuery,
 }) {
+  const navigate = useNavigate();
   const { repositories, addRepository, updateRepository, removeRepository } =
     useRepositories();
   const [isAddRepositoryOpen, setIsAddRepositoryOpen] = useState(false);
+  const handleViewDetails = (repositoryId) => {
+  navigate(`/repositories/${repositoryId}`);
+};
   const handleScanProject = async () => {
     const isDuplicate = repositories.some(
       (repository) =>
@@ -135,6 +140,7 @@ function Repositories({
         <RepositoryList
           repositories={repositories}
           onRemove={removeRepository}
+          onViewDetails={handleViewDetails}
         />
         <p className="mt-2 text-sm text-slate-400">
           Scan a local project or analyze a GitHub repository.

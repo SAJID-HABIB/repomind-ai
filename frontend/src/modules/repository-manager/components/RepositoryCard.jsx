@@ -3,7 +3,6 @@ function RepositoryCard({ repository, onRemove, onViewDetails }) {
 
   return (
     <div className="rounded-xl border border-slate-800 bg-slate-900 p-5 transition hover:border-slate-700">
-
       {/* Repository Information */}
       <div className="flex items-start justify-between gap-4">
         <div>
@@ -39,7 +38,15 @@ function RepositoryCard({ repository, onRemove, onViewDetails }) {
       </div>
 
       {/* Actions */}
-      <div className="mt-5 flex justify-end border-t border-slate-800 pt-4">
+      <div className="mt-5 flex justify-between border-t border-slate-800 pt-4">
+        <button
+          type="button"
+          onClick={() => onViewDetails(repository.id)}
+          className="rounded-lg bg-blue-600 px-4 py-2 text-sm font-medium text-white transition hover:bg-blue-500"
+        >
+          View Details
+        </button>
+
         <button
           type="button"
           onClick={() => onRemove(repository.id)}
@@ -48,7 +55,6 @@ function RepositoryCard({ repository, onRemove, onViewDetails }) {
           Remove
         </button>
       </div>
-
     </div>
   );
 }

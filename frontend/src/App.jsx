@@ -2,6 +2,7 @@ import { useState } from "react";
 import { Routes, Route, Navigate } from "react-router-dom";
 import Sidebar from "./components/layout/Sidebar";
 import Navbar from "./components/layout/Navbar";
+import RepositoryDetails from "./modules/repository-manager/components/RepositoryDetails";
 import useProjectFiles from "./modules/analyzer/hooks/useProjectFiles";
 import useProjectAnalysis from "./modules/analyzer/hooks/useProjectAnalysis";
 import Repositories from "./pages/Repositories";
@@ -139,7 +140,10 @@ function App() {
                 />
               }
             />
-
+            <Route
+              path="/repositories/:repositoryId"
+              element={<RepositoryDetails />}
+            />
             <Route path="*" element={<Navigate to="/" replace />} />
           </Routes>
         </main>
