@@ -1,3 +1,4 @@
+import { useRepositoryContext } from "../modules/repository-manager/context/useRepositoryContext.js";
 import {
   Activity,
   CheckCircle2,
@@ -9,9 +10,11 @@ import { Fragment, useState } from "react";
 import { analyzeApiFlow } from "../modules/api-flow/api/apiFlow.api.js";
 
 function ApiTracing({ sourceFiles = [] }) {
+  const { selectedRepository, updateRepository } = useRepositoryContext();
+
   const [isAnalyzing, setIsAnalyzing] = useState(false);
   const [analysisError, setAnalysisError] = useState("");
-  const [analysisResult, setAnalysisResult] = useState(null);
+  const analysisResult = selectedRepository?.apiFlowResult || null;
   const [currentPage, setCurrentPage] = useState(1);
   const [searchQuery, setSearchQuery] = useState("");
   const [methodFilter, setMethodFilter] = useState("ALL");
@@ -19,17 +22,27 @@ function ApiTracing({ sourceFiles = [] }) {
   const [expandedRequest, setExpandedRequest] = useState(null);
 
   const handleAnalyzeApiFlow = async () => {
-    if (sourceFiles.length === 0) {
-      setAnalysisError("Please scan a repository first");
+    if (!selectedRepository) {
+      setAnalysisError("Please select a repository first.");
       return;
     }
+
+    if (sourceFiles.length === 0) {
+      setAnalysisError(
+        "Select a repository from Repository Manager. If it was added before source contents were saved, scan it again from Analyzer.",
+      );
+      return;
+    }
+
     setIsAnalyzing(true);
     setAnalysisError("");
-    setAnalysisResult(null);
+
     try {
       const result = await analyzeApiFlow(sourceFiles);
 
-      setAnalysisResult(result.data);
+      updateRepository(selectedRepository.id, {
+        apiFlowResult: result.data,
+      });
     } catch (error) {
       setAnalysisError(error.message || "API Flow analysis failed.");
     } finally {

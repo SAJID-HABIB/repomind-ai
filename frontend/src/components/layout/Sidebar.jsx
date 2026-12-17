@@ -2,6 +2,7 @@ import { NavLink } from "react-router-dom";
 import { useState } from "react";
 const navigationItems = [
   { name: "Dashboard", icon: "⌂", path: "/", title: "Dashboard" },
+  { name: "Analyzer", icon: "⌁", path: "/analyzer", title: "Analyzer" },
   {
     name: "Repositories",
     icon: "▤",
