@@ -10,6 +10,17 @@ const repositoryPath = path.resolve(
 console.log("RepoMind AI Agent Started");
 console.log("Watching repository:", repositoryPath);
 
+// Connect Agent to Backend
+const socket = io("http://localhost:6002");
+
+socket.on("connect", () => {
+  console.log("Connected to RepoMind AI backend:", socket.id);
+});
+
+socket.on("connect_error", (error) => {
+  console.error("Backend connection error:", error.message);
+});
+
 // Start watching repository files
 const watcher = chokidar.watch(repositoryPath, {
   ignored: /(^|[/\\])(\.git|node_modules)([/\\]|$)/,
@@ -20,30 +31,29 @@ const watcher = chokidar.watch(repositoryPath, {
 // Detect new files
 watcher.on("add", (filePath) => {
   console.log("File Added:", filePath);
+
+  socket.emit("repository:file-event", {
+    event: "add",
+    filePath: filePath,
+  });
 });
 
 // Detect modified files
 watcher.on("change", (filePath) => {
   console.log("File Changed:", filePath);
+
+  socket.emit("repository:file-event", {
+    event: "change",
+    filePath: filePath,
+  });
 });
 
 // Detect deleted files
 watcher.on("unlink", (filePath) => {
   console.log("File Deleted:", filePath);
-});
 
-// Handle errors
-watcher.on("error", (error) => {
-  console.error("Watcher Error:", error);
-});
-
-// Connect Agent to RepoMind AI backend
-const socket = io("http://localhost:6002");
-
-socket.on("connect", () => {
-  console.log("Connected to RepoMind AI backend:", socket.id);
-});
-
-socket.on("connect_error", (error) => {
-  console.error("Backend connection error:", error.message);
+  socket.emit("repository:file-event", {
+    event: "unlink",
+    filePath: filePath,
+  });
 });
