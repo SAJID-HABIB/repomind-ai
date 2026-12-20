@@ -1,0 +1,76 @@
+{
+  "repositoryId": "9a58fe9f51ac0ae8",
+  "rootPath": "/home/sajid-habib-chughtai/Documents/MAERN-WORKS/repomind-ai/backend/sample-project",
+  "totalFiles": 17,
+  "createdAt": "2026-12-20T18:12:58.602Z",
+  "files": {
+    "src/Admin.js": {
+      "hash": "941a98885292bbdd3eb714b7f0e9043f136aa68f1f1f81cfec2c9edc5b54484f",
+      "language": "JavaScript"
+    },
+    "src/Anonymous.js": {
+      "hash": "ae6e1c704f71f645c93324e15218087bf97db453f1718181e076466554c15bdb",
+      "language": "JavaScript"
+    },
+    "src/App.jsx": {
+      "hash": "f7de17e6e56f911d24d17318f4c17f7f10c59888db7a11f21c0adcb1ca450ec5",
+      "language": "JavaScript"
+    },
+    "src/ClassTest.js": {
+      "hash": "343f9b861a27c546c6ab2c1fa851a4a9c29c35cc8b0746901a7f9a8f34ff6dd4",
+      "language": "JavaScript"
+    },
+    "src/DependencyTest.jsx": {
+      "hash": "be33e4bbc22036ed8a83e773d2bb8ee2eeaf9af6dc7c75ac5e29c1dd5557139b",
+      "language": "JavaScript"
+    },
+    "src/IndexTest.jsx": {
+      "hash": "4056489bfb094a7110681349f09a789815250b865a26c40a17f19fa0c74c3fba",
+      "language": "JavaScript"
+    },
+    "src/Main.java": {
+      "hash": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "language": "Java"
+    },
+    "src/User.js": {
+      "hash": "2196714a825b2e292167efbd1738907a8c44e0103587a0cc3aa14c2e998aa5df",
+      "language": "JavaScript"
+    },
+    "src/app.py": {
+      "hash": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "language": "Python"
+    },
+    "src/components/Navbar/Navbar.jsx": {
+      "hash": "984544832b2b3d0cc6ba0a1900de4f93f6b1a3d5ca363c50656f91cb58aab816",
+      "language": "JavaScript"
+    },
+    "src/components/index.js": {
+      "hash": "d4cdf4b14e92d725e25e5a7ebadfbfca8ba702f4b2b8c322ea663ec4f8ccd0fa",
+      "language": "JavaScript"
+    },
+    "src/controller/admin.controller.js": {
+      "hash": "227c64ccb07cf0f9cdd4e0aeb431453ad9ceda40a213e3cb62bc523ae2a55188",
+      "language": "JavaScript"
+    },
+    "src/middleware/auth.middleware.js": {
+      "hash": "b800c60acd44ce74ffe06f4217c11b9c61023f1a1e7dc8254e444212eee6b559",
+      "language": "JavaScript"
+    },
+    "src/models/user.model.js": {
+      "hash": "c03ff2ea48fbb6606b193437e803b9e9923c8daad14961e7af3c277f128d22b5",
+      "language": "JavaScript"
+    },
+    "src/routes/user.routes.js": {
+      "hash": "ba1099c2467e38a4c0f37b9b2eed776bb01cc55101c7fa74dbf3e298418ac066",
+      "language": "JavaScript"
+    },
+    "src/services/user.service.js": {
+      "hash": "271389b6fc6e223ecfc812987048f3d7bcb2597caba91e5647d9352c33fca613",
+      "language": "JavaScript"
+    },
+    "src/utils/helper.js": {
+      "hash": "b8a4214827c31508b973db21b23599e84f494a0e06fda7f97684fbc0a3a03a3e",
+      "language": "JavaScript"
+    }
+  }
+}

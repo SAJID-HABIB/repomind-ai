@@ -1,3 +1,5 @@
+import { createRepositorySnapshot } from "../repository-snapshot/services/snapshot.service.js";
+import { detectRepositoryChanges } from "../change-detection/services/change-detection.service.js";
 import { analyzeRepository, analyzeSelectedFiles } from "./analyzer.service.js";
 import { validateAnalyzerRequest } from "./analyzer.validation.js";
 import { analyzeGitHubRepository } from "./services/githubRepository.service.js";
@@ -30,6 +32,26 @@ async function analyzeRepositoryController(req, res) {
       return res.status(200).json({
         success: true,
         message: "Selected project files analyzed successfully.",
+        data: result,
+      });
+    }
+
+    if (typeof repositoryPath === "string" && repositoryPath.trim() !== "") {
+      const result = await analyzeRepository(repositoryPath);
+
+      const { previousSnapshot, currentSnapshot } =
+        await createRepositorySnapshot(result);
+
+      const changes = previousSnapshot
+        ? detectRepositoryChanges(previousSnapshot, currentSnapshot)
+        : null;
+
+      result.dependencyGraph = buildDependencyGraph(result.files);
+      result.changes = changes;
+
+      return res.status(200).json({
+        success: true,
+        message: "Local repository scanned successfully.",
         data: result,
       });
     }

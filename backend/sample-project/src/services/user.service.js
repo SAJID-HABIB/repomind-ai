@@ -6,4 +6,3 @@ export async function getAllData() {
 export function testRealTime() {
   console.log("RepoMind AI real-time update!");
 }
-// hello sajid chughtai

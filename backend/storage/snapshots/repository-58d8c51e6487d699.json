@@ -1,0 +1,16 @@
+{
+  "repositoryId": "58d8c51e6487d699",
+  "rootPath": "/home/sajid-habib-chughtai/Documents/MAERN-WORKS/repomind-ai/backend/change-detection-demo",
+  "totalFiles": 2,
+  "createdAt": "2026-12-20T18:55:13.750Z",
+  "files": {
+    "App.js": {
+      "hash": "91033348049d9343e46bda7e15dc7b659236ad4c90ccc31831460c298cbd350c",
+      "language": "JavaScript"
+    },
+    "New.js": {
+      "hash": "418b8316818f7baa8a202f522a59bed324f7fc041240ba73f8f41a4604e0ebef",
+      "language": "JavaScript"
+    }
+  }
+}

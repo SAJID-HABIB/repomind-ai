@@ -2,6 +2,7 @@ import { resolveLocalDependency } from "./dependency.service.js";
 function buildDependencyGraph(files) {
   const nodes = [];
   const edges = [];
+  const edgeSet = new Set();
   const filePath = new Set(files.map((file) => file.file));
   for (const file of files) {
     nodes.push({
@@ -24,10 +25,16 @@ function buildDependencyGraph(files) {
         continue;
       }
 
-      edges.push({
-        source: file.file,
-        target: dependency,
-      });
+      const edgeKey = `${file.file} -> ${dependency}`;
+
+      if (!edgeSet.has(edgeKey)) {
+        edgeSet.add(edgeKey);
+
+        edges.push({
+          source: file.file,
+          target: dependency,
+        });
+      }
     }
   }
   return {
@@ -57,17 +64,14 @@ function detectCircularDependencies(nodes, edges) {
         dfs(neighbor, [...path]);
       } else if (activePath.has(neighbor)) {
         const cycleStart = path.indexOf(neighbor);
-        cycles.push([
-          ...path.slice(cycleStart),
-          neighbor,
-        ])
+        cycles.push([...path.slice(cycleStart), neighbor]);
       }
     }
     activePath.delete(currentNode);
   }
   for (const node of nodes) {
     if (!visited.has(node.id, [])) {
-      dfs(node.id, [])
+      dfs(node.id, []);
     }
   }
   return cycles;
