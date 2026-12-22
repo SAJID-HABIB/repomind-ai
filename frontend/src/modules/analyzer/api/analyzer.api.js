@@ -1,5 +1,6 @@
-const API_URL = import.meta.env.VITE_API_URL;
-async function analyzeSelectedFiles(filesWithContent) {
+import API_URL from "../../../config/api";
+async function analyzeSelectedFiles(filesWithContent, repositoryName) {
+  console.log("Final Request URL:", `${API_URL}/api/analyzer`);
   const response = await fetch(`${API_URL}/api/analyzer`, {
     method: "POST",
     headers: {
@@ -7,6 +8,7 @@ async function analyzeSelectedFiles(filesWithContent) {
     },
     body: JSON.stringify({
       selectedFiles: filesWithContent,
+      repositoryName,
     }),
   });
   const result = await response.json();

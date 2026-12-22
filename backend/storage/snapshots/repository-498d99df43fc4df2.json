@@ -1,0 +1,13 @@
+{
+  "repositoryId": "498d99df43fc4df2",
+  "repositoryName": "Debug-Test",
+  "rootPath": null,
+  "totalFiles": 1,
+  "createdAt": "2026-12-22T18:42:33.970Z",
+  "files": {
+    "test.js": {
+      "hash": "9b43683f773c910708c72162d3b7587f77378ec075478136998a3a37b7517f3f",
+      "language": "JavaScript"
+    }
+  }
+}

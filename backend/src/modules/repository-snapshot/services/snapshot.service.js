@@ -1,4 +1,3 @@
-
 import { createHash } from "node:crypto";
 import { mkdir, readFile, writeFile } from "node:fs/promises";
 import path from "node:path";
@@ -13,19 +12,27 @@ const snapshotDirectory = path.resolve(
 );
 
 async function createRepositorySnapshot(analysisResult) {
-  const { rootPath, files } = analysisResult;
-
-  if (!rootPath || !Array.isArray(files)) {
+  const { rootPath, files, sourceFiles, repositoryName } = analysisResult;
+  if (!Array.isArray(files)) {
     throw new Error("Invalid repository analysis result.");
   }
 
-  const absoluteRootPath = path.resolve(rootPath);
+  const isBrowserSelection = Array.isArray(sourceFiles);
+
+  if (!rootPath && !isBrowserSelection) {
+    throw new Error("Repository source is missing.");
+  }
+
+  const absoluteRootPath = rootPath ? path.resolve(rootPath) : null;
+
+  const repositoryIdentity = absoluteRootPath
+    ? absoluteRootPath
+    : `browser:${repositoryName}`;
 
   const repositoryId = createHash("sha256")
-    .update(absoluteRootPath)
+    .update(repositoryIdentity)
     .digest("hex")
     .slice(0, 16);
-
   const snapshotFile = path.join(
     snapshotDirectory,
     `repository-${repositoryId}.json`,
@@ -44,28 +51,36 @@ async function createRepositorySnapshot(analysisResult) {
 
   const snapshotFiles = {};
 
+  const sourceFilesMap = new Map(
+    (sourceFiles || []).map((sourceFile) => [
+      sourceFile.path.replaceAll("\\", "/"),
+      sourceFile.content,
+    ]),
+  );
+
   for (const file of files) {
-    const absoluteFilePath = path.resolve(absoluteRootPath, file.file);
+    let normalizedPath;
+    let content;
 
-    const relativePath = path.relative(
-      absoluteRootPath,
-      absoluteFilePath,
-    );
+    if (absoluteRootPath) {
+      const absoluteFilePath = path.resolve(absoluteRootPath, file.file);
 
-    if (
-      relativePath.startsWith("..") ||
-      path.isAbsolute(relativePath)
-    ) {
-      throw new Error(`File outside repository: ${file.file}`);
+      const relativePath = path.relative(absoluteRootPath, absoluteFilePath);
+
+      if (relativePath.startsWith("..") || path.isAbsolute(relativePath)) {
+        throw new Error(`File outside repository: ${file.file}`);
+      }
+
+      normalizedPath = relativePath.split(path.sep).join("/");
+      content = await readFile(absoluteFilePath);
+    } else {
+      normalizedPath = file.file.replaceAll("\\", "/");
+      content = sourceFilesMap.get(normalizedPath);
+
+      if (typeof content !== "string") continue;
     }
 
-    const content = await readFile(absoluteFilePath);
-
-    const fileHash = createHash("sha256")
-      .update(content)
-      .digest("hex");
-
-    const normalizedPath = relativePath.split(path.sep).join("/");
+    const fileHash = createHash("sha256").update(content).digest("hex");
 
     snapshotFiles[normalizedPath] = {
       hash: fileHash,
@@ -75,6 +90,7 @@ async function createRepositorySnapshot(analysisResult) {
 
   const currentSnapshot = {
     repositoryId,
+    repositoryName,
     rootPath: absoluteRootPath,
     totalFiles: Object.keys(snapshotFiles).length,
     createdAt: new Date().toISOString(),

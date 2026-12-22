@@ -69,11 +69,12 @@ async function analyzeSelectedFiles(selectedFiles) {
   resolveClassInheritance(files);
   const { nodes, edges } = buildDependencyGraph(files);
 
-const circularDependencies = detectCircularDependencies(nodes, edges);
+  const circularDependencies = detectCircularDependencies(nodes, edges);
   return {
     totalFiles: files.length,
     languageCounts,
     files,
+    sourceFiles: selectedFiles,
     circularDependencies,
   };
 }

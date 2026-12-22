@@ -6,6 +6,7 @@ import filterSupportedFiles from "../utils/analyzer.utils.js";
 
 function useProjectAnalysis({
   selectedFiles,
+  selectedFolderName,
   setCurrentPage,
   setExpandedFile,
 }) {
@@ -53,7 +54,7 @@ function useProjectAnalysis({
           content: await file.text(),
         })),
       );
-      const result = await analyzeSelectedFiles(filesWithContent);
+      const result = await analyzeSelectedFiles(filesWithContent, selectedFolderName);
       setAnalysisResult(result.data);
       setSourceFiles(filesWithContent);
       return { analysisResult: result.data, sourceFiles: filesWithContent };

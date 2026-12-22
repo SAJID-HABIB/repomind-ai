@@ -1,0 +1,1185 @@
+{
+  "repositoryId": "e7e9a3f7b06cb959",
+  "repositoryName": "Residio",
+  "rootPath": null,
+  "totalFiles": 294,
+  "createdAt": "2026-12-22T19:57:56.783Z",
+  "files": {
+    "backend/server.js": {
+      "hash": "059d5fe0ac692c3be2c178a8ca8c580792371b7c60e6fef83b62449653d97746",
+      "language": "JavaScript"
+    },
+    "backend/scripts/createAdmin.js": {
+      "hash": "47afe8b2fd300c51ba7990e7a8885eb512365a9668ba2bd173688cdd619134ba",
+      "language": "JavaScript"
+    },
+    "backend/src/shared/media/uploadToCloudinary.js": {
+      "hash": "b9021cf5816f46bb0b9d85a3295e180a011ef4052e9c0b19e40dd508bdd7e394",
+      "language": "JavaScript"
+    },
+    "backend/src/shared/media/upload.middleware.js": {
+      "hash": "14a1e1575bdcd3373fbb17f31e60616e5f8292b3051104b9b68fe2d4cc7a3912",
+      "language": "JavaScript"
+    },
+    "backend/src/shared/media/cloudinary.service.js": {
+      "hash": "318a1770db63486e74362280521838c483839b7976611bd56464b91df08a1b00",
+      "language": "JavaScript"
+    },
+    "backend/src/shared/middlewares/error.middleware.js": {
+      "hash": "2681a821e10e0e17597eadf09c7414654ddce2e0dfff417e0b16bc88457fcd51",
+      "language": "JavaScript"
+    },
+    "backend/src/shared/services/email.service.js": {
+      "hash": "7e20de513ad3068d51b0ac993440419b7403d00d76749f74bd83fe967ddcb0d6",
+      "language": "JavaScript"
+    },
+    "backend/src/routes/emailRoutes.js": {
+      "hash": "f8c307c78da0f3f5356f74bdf5819de06449d2b444cd92c348e24b73807923df",
+      "language": "JavaScript"
+    },
+    "backend/src/tests/test.js": {
+      "hash": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "language": "JavaScript"
+    },
+    "backend/src/middlewares/authmiddleware.js": {
+      "hash": "9be1249e144958b058bf6fe70013b41604e1aaff298aa263391a9c069944a9c6",
+      "language": "JavaScript"
+    },
+    "backend/src/modules/auth/routes/auth.routes.js": {
+      "hash": "f55f69fa4c01f70b13f3d3a50dc810ecebfabde5337ee41667ef1f6d722252d7",
+      "language": "JavaScript"
+    },
+    "backend/src/modules/auth/models/UserSchema.js": {
+      "hash": "14952e280b58dc920e7aa4bfdcaddec60e062fb01a8d142a50d82b34b8c9af42",
+      "language": "JavaScript"
+    },
+    "backend/src/modules/auth/models/User.js": {
+      "hash": "fddc1f1c5a9dec901dfa93960fd82085ec77053024b6bae9baba4d35a3d27dc4",
+      "language": "JavaScript"
+    },
+    "backend/src/modules/auth/tests/test.js": {
+      "hash": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "language": "JavaScript"
+    },
+    "backend/src/modules/auth/middlewares/protect.middleware.js": {
+      "hash": "b124d23dded4e83ab1158b199ca2a5ecd91597e2f4de06357b635b2a6485465c",
+      "language": "JavaScript"
+    },
+    "backend/src/modules/auth/constants/auth.constants.js": {
+      "hash": "c9521a755a220ad49a4ef751a26b7e79a6dc83590b79f9abcd0a9335b81ba4eb",
+      "language": "JavaScript"
+    },
+    "backend/src/modules/auth/constants/disposableEmails.js": {
+      "hash": "05934314de766142130663254a7e4c60361218c87c39dff65d9365b8645e8e1d",
+      "language": "JavaScript"
+    },
+    "backend/src/modules/auth/validations/verifyOtp.validation.js": {
+      "hash": "53624196a2fa5e3845ca5fc02363658513b10efb6fd38d5661a45a5810a73390",
+      "language": "JavaScript"
+    },
+    "backend/src/modules/auth/validations/login.validation.js": {
+      "hash": "f0b49409ce54e1f9d80fe9cf6418d52b421922fba9b10420fc0ef7ca89c9e898",
+      "language": "JavaScript"
+    },
+    "backend/src/modules/auth/validations/resendOtp.validation.js": {
+      "hash": "9fafec5b8affb64b19e05514927b01007a73849951c651013eb8bfca6bdb912a",
+      "language": "JavaScript"
+    },
+    "backend/src/modules/auth/validations/resetPassword.validation.js": {
+      "hash": "da5da5d4436ecb750e02442180c5252b0be6b5e27206c4655d62ddf00af88366",
+      "language": "JavaScript"
+    },
+    "backend/src/modules/auth/validations/register.validation.js": {
+      "hash": "7ac79522cd3333015e30dc505b0c97ee7c77aadb1176764f46d261c51e17b4fd",
+      "language": "JavaScript"
+    },
+    "backend/src/modules/auth/validations/emaivalidation.js": {
+      "hash": "78507abd31b04055f7f2505a7ea0a801728e979865e8697f7cfca0c4146bde91",
+      "language": "JavaScript"
+    },
+    "backend/src/modules/auth/validations/forgotPassword.validation.js": {
+      "hash": "6a1305ad1abe92e93971e92714f1f142f864035bf084f0d2b0a415dfb438d6e6",
+      "language": "JavaScript"
+    },
+    "backend/src/modules/auth/validations/validation.middleware.js": {
+      "hash": "75ba8d598c48bfd5647a7271a707c813a464df03d692b951d5087690dfea481f",
+      "language": "JavaScript"
+    },
+    "backend/src/modules/auth/validations/verifyResetOtp.validation.js": {
+      "hash": "79ad5a4c05c043be1df9ff9d78736cedea0d7a27b272073cf8f8abb86ff12d06",
+      "language": "JavaScript"
+    },
+    "backend/src/modules/auth/utils/sendEmail.js": {
+      "hash": "c8130fc2b62ffdcfe04a37ed6991e92815e0a5b161a4f82f6f0a396f2dbd3f16",
+      "language": "JavaScript"
+    },
+    "backend/src/modules/auth/utils/hashOTP.js": {
+      "hash": "ccba43d937eb182604b2a1b172b4f1df54f39a21afd4f25b144cc5771291c3d2",
+      "language": "JavaScript"
+    },
+    "backend/src/modules/auth/utils/otp.js": {
+      "hash": "098502ade2c9717e46048e94bd9cefae956ef3566b9fa823870afe21839eb010",
+      "language": "JavaScript"
+    },
+    "backend/src/modules/auth/utils/token.js": {
+      "hash": "5af001bacfcb980277714178ac3b271d225180f5414ef42d979d46821117711c",
+      "language": "JavaScript"
+    },
+    "backend/src/modules/auth/templates/otp.template.js": {
+      "hash": "d7e4470cf8b0363f71251e2555952fcc919152adad66d4dbec1bb8f264b59ca0",
+      "language": "JavaScript"
+    },
+    "backend/src/modules/auth/dto/dto.js": {
+      "hash": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "language": "JavaScript"
+    },
+    "backend/src/modules/auth/services/auth.Verification.js": {
+      "hash": "bac12534f17b4a7abcf7a88c8cb00713f3305c015a11a76c16a0d62f94840d3a",
+      "language": "JavaScript"
+    },
+    "backend/src/modules/auth/services/auth.service.js": {
+      "hash": "eaeb8b9e44677fbe3b501436af9ebfd5d6027f142f18b8b200792cfe4aab8410",
+      "language": "JavaScript"
+    },
+    "backend/src/modules/auth/controllers/auth.controller.js": {
+      "hash": "d5547a253541f7c0b7057c12cfc619219bb9217b7dd70ff9b051583416eeca0b",
+      "language": "JavaScript"
+    },
+    "backend/src/modules/auth/controllers/auth.generateToken.js": {
+      "hash": "32f4a579216bf1f0152059e667e3ef9b559aa11e470f8576fe331c1d7dce9b34",
+      "language": "JavaScript"
+    },
+    "backend/src/modules/auth/controllers/auth.Verification.js": {
+      "hash": "4559ac06a9d640be04c967d94b7083a646ecc1fc4d3c969890063a3a388667ac",
+      "language": "JavaScript"
+    },
+    "backend/src/modules/auth/controllers/auth.API.js": {
+      "hash": "7188fbd7245db88432926952159d681a6bb829f3e8926c6bdd78b0a93436cd35",
+      "language": "JavaScript"
+    },
+    "backend/src/modules/auth/repositories/auth.repository.js": {
+      "hash": "2b565888173d8fd51efd9535381d44ac9e5c18b350de1a6576e995b1adfbbbac",
+      "language": "JavaScript"
+    },
+    "backend/src/modules/findHostel/index.js": {
+      "hash": "b79761565fec163cd4a864eb20f2edc31e5b2bd562705f2a1e4ae71755d3d0e4",
+      "language": "JavaScript"
+    },
+    "backend/src/modules/findHostel/routes/find.routes.js": {
+      "hash": "6fb634174d89c8f6e674e0bd01c7af7818ca0ee0d3c8630c2ee2cbd0640931f7",
+      "language": "JavaScript"
+    },
+    "backend/src/modules/findHostel/middlewares/find.middleware.js": {
+      "hash": "b0ad939a1eab0e83f627b99d3b8b32d37058f4a7cef667cbff983fb5084daee1",
+      "language": "JavaScript"
+    },
+    "backend/src/modules/findHostel/constants/find.constants.js": {
+      "hash": "f9acae0fa55bf67b8bad1187b364b98a87288070eb5effa78924fd551c4ca598",
+      "language": "JavaScript"
+    },
+    "backend/src/modules/findHostel/validations/find.validation.js": {
+      "hash": "286e15b1d35bea30a9942d9b33df41f62f2f7ef9082fd7ec2aa41cb3fdc4e797",
+      "language": "JavaScript"
+    },
+    "backend/src/modules/findHostel/services/find.service.js": {
+      "hash": "f91ade1ba79f551174772398ae6acf749a5d8083f2b9aafbc2974590de7d2d82",
+      "language": "JavaScript"
+    },
+    "backend/src/modules/findHostel/controllers/find.controller.js": {
+      "hash": "9bc0ad3a6f7cd7970ebfea0f79ea3c410a7131993b43c7b195a1f243eb980d20",
+      "language": "JavaScript"
+    },
+    "backend/src/modules/profile/routes/profile.routes.js": {
+      "hash": "0b0ec7a7614ad7768e6fd91badded161baeba2aecfd6f80d4e0ecc2f215ecef6",
+      "language": "JavaScript"
+    },
+    "backend/src/modules/profile/middlewares/profileUpload.middleware.js": {
+      "hash": "757e4c2684e84a8c50111e0e6ecee9ba6df19c492f6c09b5aa59e92e4623aba3",
+      "language": "JavaScript"
+    },
+    "backend/src/modules/profile/constants/profile.constants.js": {
+      "hash": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "language": "JavaScript"
+    },
+    "backend/src/modules/profile/validations/updateProfile.validation.js": {
+      "hash": "d06d580f9201597feca59cf5aea9c93dde0b9b16ede4e562baa3f9a1fd7ab9c9",
+      "language": "JavaScript"
+    },
+    "backend/src/modules/profile/validations/validation.middleware.js": {
+      "hash": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "language": "JavaScript"
+    },
+    "backend/src/modules/profile/dto/profile.dto.js": {
+      "hash": "2f5e54081d1e9a2e5361cb2b3f3b28813256abcf9f0cdfc1b2c3892adc7ade31",
+      "language": "JavaScript"
+    },
+    "backend/src/modules/profile/services/profile.service.js": {
+      "hash": "feb9173498119b5e1e14b68e54e22f3891bfa22ebe0fc3c0cd0a041acbd28700",
+      "language": "JavaScript"
+    },
+    "backend/src/modules/profile/controllers/profile.controller.js": {
+      "hash": "297c7ec0f27a0087f1aad43350557717d83549ccc0afae94df353ace8fd8d88b",
+      "language": "JavaScript"
+    },
+    "backend/src/modules/profile/repositories/profile.repository.js": {
+      "hash": "c9a25a5a4c2f8b3c18846ee0a6b4d501a2cdbc1776b7fea3d56b273eb393a3fd",
+      "language": "JavaScript"
+    },
+    "backend/src/modules/reviews/index.js": {
+      "hash": "4c242d0cc41f2fc74078920e4f8b4832c9e6e440bc40bb06b20f40a2ac7710b3",
+      "language": "JavaScript"
+    },
+    "backend/src/modules/reviews/routes/review.routes.js": {
+      "hash": "9f9c37e28e79e971ffd9cc8e545084aa0251779a897792636137cacd5ba1e3a1",
+      "language": "JavaScript"
+    },
+    "backend/src/modules/reviews/models/review.model.js": {
+      "hash": "af268f686162467cd34c8d016d9241fed3011e35b6468a7c545eb022afbe58f8",
+      "language": "JavaScript"
+    },
+    "backend/src/modules/reviews/middleware/review.validation.middleware.js": {
+      "hash": "8e50c33ee75d638c65f9b5f90dd0ddffcc7df2b5f7c2a5b6edcb34090ff99d75",
+      "language": "JavaScript"
+    },
+    "backend/src/modules/reviews/constants/review.constants.js": {
+      "hash": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "language": "JavaScript"
+    },
+    "backend/src/modules/reviews/validation/review.validation.js": {
+      "hash": "86411514cd3dba90e2bdb8cc0a48e74f310c3c34889d24676cf3a6160f56cd56",
+      "language": "JavaScript"
+    },
+    "backend/src/modules/reviews/services/review.service.js": {
+      "hash": "80b40f0e7512a9fa340a97d5118d72a2a2604e8e1f20ff5ee0ce22d070f5e8b5",
+      "language": "JavaScript"
+    },
+    "backend/src/modules/reviews/controllers/review.controller.js": {
+      "hash": "5951680c7a63d498b8fb052a744f7b5204ed69d0ae394066ee2be419ed35be96",
+      "language": "JavaScript"
+    },
+    "backend/src/modules/reviews/repositories/review.repository.js": {
+      "hash": "aacc12b915589f7de7fa8ab69d60e4212b3e13eb9a1df5da20a3bb2a0ece48bc",
+      "language": "JavaScript"
+    },
+    "backend/src/modules/chat/routes/conversation.routes.js": {
+      "hash": "6ede10a6345ce99a2ca547b735f468d6fee4e188eb7119e567a9fb4a61c78d00",
+      "language": "JavaScript"
+    },
+    "backend/src/modules/chat/routes/message.routes.js": {
+      "hash": "6512543d477eed0f94cd53a1f0929216785f88250b3ecabebd39b7535205a5f4",
+      "language": "JavaScript"
+    },
+    "backend/src/modules/chat/socket/socket.server.js": {
+      "hash": "0157f71ee72c3645f0ce1c3548ee6ff475459a97d8f2cac934b12dbb7eb93396",
+      "language": "JavaScript"
+    },
+    "backend/src/modules/chat/socket/socket.events.js": {
+      "hash": "7cf3aa7d3b91019503a51a9ab5b5a8b3fd31468014b38a212e29f8878194aac8",
+      "language": "JavaScript"
+    },
+    "backend/src/modules/chat/models/Message.js": {
+      "hash": "d2179f09cf1c22c0bbc7e53a487bdf29de73a6b0423c99e9f603ee501e66b356",
+      "language": "JavaScript"
+    },
+    "backend/src/modules/chat/models/Conversation.js": {
+      "hash": "58f28ea8f23090cad834cc66d5cbb7652a34decd4e8f06195dde8883a40677cf",
+      "language": "JavaScript"
+    },
+    "backend/src/modules/chat/validations/message.validation.js": {
+      "hash": "0e5dc18cabe6534f667896122470fc2b65ed7733f0ed6bbd4fd7322d4be7f2f7",
+      "language": "JavaScript"
+    },
+    "backend/src/modules/chat/validations/conversation.validation.js": {
+      "hash": "519482b3725b7cf49588e5a2fc9ad9be0232f4163eb27fac67af98f5c6bdbdcf",
+      "language": "JavaScript"
+    },
+    "backend/src/modules/chat/validations/messageQuery.validation.js": {
+      "hash": "3cc4537679a3b8aee6278a43c73b7b7df61b323cf4726c9917e7f50361401a67",
+      "language": "JavaScript"
+    },
+    "backend/src/modules/chat/services/conversation.service.js": {
+      "hash": "252e03718faf03fd8474daecbdc7bef18ae57139a68a7b3a6901d9fd2c3a8134",
+      "language": "JavaScript"
+    },
+    "backend/src/modules/chat/services/message.service.js": {
+      "hash": "25dc71e61a42513b1c57dc0ad85218a81f08466c1838ed643367dcc517642aef",
+      "language": "JavaScript"
+    },
+    "backend/src/modules/chat/controllers/conversation.controller.js": {
+      "hash": "63ab4b571f0ef192c1f3102719511e865ed6db0b9b149e21a932007d1945dab8",
+      "language": "JavaScript"
+    },
+    "backend/src/modules/chat/controllers/message.controller.js": {
+      "hash": "d8f3cf874dd615f7d6bcc8cb55cd4103babcb99ab876a010aa8558e3beda3b7a",
+      "language": "JavaScript"
+    },
+    "backend/src/modules/ownerVerification/routes/ownerVerification.routes.js": {
+      "hash": "40d31a4d378a32aebba97557e19ac992881929c410d78ef6877a0dcea89a6bf3",
+      "language": "JavaScript"
+    },
+    "backend/src/modules/ownerVerification/models/OwnerVerification.js": {
+      "hash": "5da63ce532fb12bcdf46e3f3c46e02e629d24005ab8e6807d7b8c32646ceeb71",
+      "language": "JavaScript"
+    },
+    "backend/src/modules/ownerVerification/models/OwnerProfile.js": {
+      "hash": "2d4b5fa6560fcf670cf5fff5b6fd40a7854616fed1e99e3acb88500df4e42c82",
+      "language": "JavaScript"
+    },
+    "backend/src/modules/ownerVerification/validations/ownerVerification.validation.js": {
+      "hash": "39e5f2e5e61dc086b19e4a83fdf31ba6102ac5b0694529bab9db07c48216470e",
+      "language": "JavaScript"
+    },
+    "backend/src/modules/ownerVerification/services/ownerVerification.service.js": {
+      "hash": "f7cef1b18b2e834521b13d52ad6ebd7f54f1f5dee3e7f4cf79b68a327c109c04",
+      "language": "JavaScript"
+    },
+    "backend/src/modules/ownerVerification/controllers/ownerVerification.controller.js": {
+      "hash": "bc63b856b7d43066129b2807d2c49467383eeee459eeac48bacc6a955e3b24e2",
+      "language": "JavaScript"
+    },
+    "backend/src/modules/ownerVerification/repositories/ownerVerification.repository.js": {
+      "hash": "c456083ea2208c9dc380ad1bb11af79b258b03af4ef2ed7b741d1740687bbb40",
+      "language": "JavaScript"
+    },
+    "backend/src/modules/ownerDashboard/routes/hostel.routes.js": {
+      "hash": "4cd6205f0103b75fba2711399940a61ad631c72a5411ce2ad1077ca01d834219",
+      "language": "JavaScript"
+    },
+    "backend/src/modules/ownerDashboard/models/hostel.model.js": {
+      "hash": "0efeb3a97a2b0e54f4725b5e16938465cacb9b1a5cec3c1ecf43097ea5365616",
+      "language": "JavaScript"
+    },
+    "backend/src/modules/ownerDashboard/middleware/auth.middleware.js": {
+      "hash": "77f265d4db2e7b398b9ff11f676f5e3175445f0fa757b34b3935380b8978ae3b",
+      "language": "JavaScript"
+    },
+    "backend/src/modules/ownerDashboard/middleware/upload.middleware.js": {
+      "hash": "10a8e4b0efe0dc66ab877f70452aeaacee6cf7618e34be462ef517991d8e4edf",
+      "language": "JavaScript"
+    },
+    "backend/src/modules/ownerDashboard/services/hostel.service.js": {
+      "hash": "6b2626e61ea7eb731e3b1290edf66e4bf685097a2bcf3d764658496c79a3b8f6",
+      "language": "JavaScript"
+    },
+    "backend/src/modules/ownerDashboard/controllers/hostel.controller.js": {
+      "hash": "bab8786ed5bc6bcd37fdb0d7fe1ec8517bc1ce84b6538c4229f9c56b44a5fc89",
+      "language": "JavaScript"
+    },
+    "backend/src/modules/ownerDashboard/repositories/hostel.repository.js": {
+      "hash": "c53b90e63d309c60b702fe3a21d847d1bc822b5add516edb0e63121f5d8154c0",
+      "language": "JavaScript"
+    },
+    "backend/src/modules/admin/routes/admin.routes.js": {
+      "hash": "d75c85e50b5a70f69347781ea31a350ddf7d367167ac9b986e7123624ae2ac6d",
+      "language": "JavaScript"
+    },
+    "backend/src/modules/admin/middlewares/adminProtect.middleware.js": {
+      "hash": "8c5161417b9131d6c5e1bbc64364d587f76a36ab6295a8941896da3c27b97fdd",
+      "language": "JavaScript"
+    },
+    "backend/src/modules/admin/middlewares/admin.middleware.js": {
+      "hash": "44d84fe7408b8cbebc53eeb60805585dddbe360d6be412da1a6a93aadc3e3188",
+      "language": "JavaScript"
+    },
+    "backend/src/modules/admin/validations/admin.validation.js": {
+      "hash": "8a409c9836c15c4f987620a89e7e6ccee2c9d3d6df59fb40469e62f98a0700a4",
+      "language": "JavaScript"
+    },
+    "backend/src/modules/admin/dto/admin.dto.js": {
+      "hash": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "language": "JavaScript"
+    },
+    "backend/src/modules/admin/services/admin.service.js": {
+      "hash": "bb0b762ef22d842ab8b0a9708a3e63bbca59da346949004e700437fdae25ab46",
+      "language": "JavaScript"
+    },
+    "backend/src/modules/admin/controllers/admin.controller.js": {
+      "hash": "084899776e692195c54f04927289eeb3a6042b31598376acb134b7a34f5c5381",
+      "language": "JavaScript"
+    },
+    "backend/src/modules/admin/repositories/admin.repository.js": {
+      "hash": "2aa18bd7d9c1a75b0b2f74a6eb9f425e3e8d987adc3dd7be6e7c78430d4e8098",
+      "language": "JavaScript"
+    },
+    "backend/src/config/db.js": {
+      "hash": "4acc5da7b472f0365c55284f1b3332edebbcb379bcb47f59437eb934c4064391",
+      "language": "JavaScript"
+    },
+    "backend/src/config/database.js": {
+      "hash": "cfb8db3d4f049c12a327f3bc86859fd6def1d9ca9737f9ee5780a5ae9e29886e",
+      "language": "JavaScript"
+    },
+    "backend/src/config/env.js": {
+      "hash": "2d1582cbe9a722ad57e83d33e28a143398de6c95f2c54a448c3cf7ba4cc4ebf8",
+      "language": "JavaScript"
+    },
+    "backend/src/config/cloudinary.js": {
+      "hash": "7a4d3c97196fc950e03e70f41e12649375c1b79a4fd8194023ab5c2f8d883879",
+      "language": "JavaScript"
+    },
+    "frontend/eslint.config.js": {
+      "hash": "0197d9a843aaae267303c4d1ab1a43afad1afacc7646cdf6cf94a5af6b815fb8",
+      "language": "JavaScript"
+    },
+    "frontend/vite.config.js": {
+      "hash": "1d84522ea22e779039a8b2e03f15ab67d98e6df1ac95d390b84ae50844a90506",
+      "language": "JavaScript"
+    },
+    "frontend/tailwind.config.cjs": {
+      "hash": "cec07daeea16c3fb6c8a2fd5a73e46c08fc7dce13abbf6b403a27dd6d125a325",
+      "language": "JavaScript"
+    },
+    "frontend/postcss.config.js": {
+      "hash": "190c877db466995bf1482f4a16abd06e04a89ede3119341e2a86ff96e1737b27",
+      "language": "JavaScript"
+    },
+    "frontend/src/App.jsx": {
+      "hash": "909a053c6130de6db863b0a82f8c7538c24e7104ca423f7e4cd195bd4dc03793",
+      "language": "JavaScript"
+    },
+    "frontend/src/main.jsx": {
+      "hash": "2a1d949b5b48d994fac6e67814ec0518f6c48bfa9ff9102dee83a249a1f9291d",
+      "language": "JavaScript"
+    },
+    "frontend/src/context/AuthContext.jsx": {
+      "hash": "a258191c6e6986b65d087c4ea1e821843a50bced2ea4e0b693eace90fc4ddcb0",
+      "language": "JavaScript"
+    },
+    "frontend/src/context/AdminAuthContext.jsx": {
+      "hash": "94512955ea3fd96446490adb393001e50d672947950913b1c31fcdd39b5eb8a8",
+      "language": "JavaScript"
+    },
+    "frontend/src/routes/AdminProtectedRoute.jsx": {
+      "hash": "75edc42cfee992bb280fc780a3d768939c9da9e5c3fde4dd9194441ab3143b2b",
+      "language": "JavaScript"
+    },
+    "frontend/src/routes/paths.js": {
+      "hash": "45abaf722d37778ca1f3af1fd948f58e9e753032e4b0c4824c7d4265dec0cb74",
+      "language": "JavaScript"
+    },
+    "frontend/src/routes/routes.jsx": {
+      "hash": "18c54957e96931e2ee322efea710f51cd8dbf30528666fc4d95a8f23907d4249",
+      "language": "JavaScript"
+    },
+    "frontend/src/routes/PublicRoute.jsx": {
+      "hash": "b5120d29aef3fcf3c7bf94eaf1138c5ba26171e967b40757cbdcb317254bded7",
+      "language": "JavaScript"
+    },
+    "frontend/src/routes/ProtectedRoute.jsx": {
+      "hash": "6e66b551d7cd50446c258ebc505571d1229bb9c3207de612ead00f45fe59cbb3",
+      "language": "JavaScript"
+    },
+    "frontend/src/hooks/useAuth.js": {
+      "hash": "dc6257d184bab1eec0d25cc0ad419a3d0914b107b8b0c7480a79184df93c9d81",
+      "language": "JavaScript"
+    },
+    "frontend/src/modules/auth/pages/VerifyResetOtp.jsx": {
+      "hash": "809b4118c7cf86ea305b96f8774d365884f5338582a78d66d4016cfdb9c15e2f",
+      "language": "JavaScript"
+    },
+    "frontend/src/modules/auth/pages/ForgotPassword.jsx": {
+      "hash": "00340eddd4245741bd2f59e33d4e33c1f6faef75159a09ee2c1a07987e3820f0",
+      "language": "JavaScript"
+    },
+    "frontend/src/modules/auth/pages/Register.jsx": {
+      "hash": "84efa2c34630146ee6f714dad0c1e72072c3ea990935482a324a3d74c452b6e2",
+      "language": "JavaScript"
+    },
+    "frontend/src/modules/auth/pages/Login.jsx": {
+      "hash": "e88bcd821d5350dbc7ea75ec6e8979fb2ad136c5f847ec230f05cac6bfcacd54",
+      "language": "JavaScript"
+    },
+    "frontend/src/modules/auth/pages/VerifyOtp.jsx": {
+      "hash": "70c45fb9014bffa8988163170ccb82a6dc16945804fe7b8d9f2a625e58675e65",
+      "language": "JavaScript"
+    },
+    "frontend/src/modules/auth/pages/ResetPassword.jsx": {
+      "hash": "444483137bc4f15350146e874646ac13409a47c015638c89460dafe23e6874cb",
+      "language": "JavaScript"
+    },
+    "frontend/src/modules/auth/constants/constant.jsx": {
+      "hash": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "language": "JavaScript"
+    },
+    "frontend/src/modules/auth/api/auth.api.js": {
+      "hash": "1c5c385d700399c34d2d1212d1933d3b013da9c3237be77a383e77ecd9a3808f",
+      "language": "JavaScript"
+    },
+    "frontend/src/modules/auth/validation/signup.validation.js": {
+      "hash": "4d026c206d21afddeee7f51110234907ab7e60d13944f7515ffa74f518e8dab6",
+      "language": "JavaScript"
+    },
+    "frontend/src/modules/auth/validation/resetPassword.validation.js": {
+      "hash": "e37e91be351ef0fb9f254d54d417c28fd9336b1a87fc6adaba4f8270221aa3dc",
+      "language": "JavaScript"
+    },
+    "frontend/src/modules/auth/validation/forgotPassword.validation.js": {
+      "hash": "1a2492d6169c631b1f9164799745231d0501f091cb6a55eebca98ac4f47fc985",
+      "language": "JavaScript"
+    },
+    "frontend/src/modules/auth/components/VerifyOtpForm.jsx": {
+      "hash": "7f7507660409d6def2b9cd78c5f4e92270d9d461b75e52d5044e680a148e6c49",
+      "language": "JavaScript"
+    },
+    "frontend/src/modules/auth/components/RegisterForm.jsx": {
+      "hash": "7fc482dcf4fc0bb7c29f3a9ee6a3b9136d98cbf1b00163aca7b880489c8bc657",
+      "language": "JavaScript"
+    },
+    "frontend/src/modules/auth/components/ResetPasswordForm.jsx": {
+      "hash": "741fb652ff9cac14def86736216bb9d02861a0df1d65c6640a1dd20307c95c96",
+      "language": "JavaScript"
+    },
+    "frontend/src/modules/auth/components/ForgotPasswordForm.jsx": {
+      "hash": "b194c5a7fa71ff072eda43be108d34b269f66f3687d42c1dccb89860ef4fbb1f",
+      "language": "JavaScript"
+    },
+    "frontend/src/modules/auth/components/VerifyResetOtpForm.jsx": {
+      "hash": "7c532ce6a342ba26a0a6fd1a7ce930678dd04d156f181ed969718283321bce2b",
+      "language": "JavaScript"
+    },
+    "frontend/src/modules/auth/components/LoginForm.jsx": {
+      "hash": "998747f6d405017721a7d8c4258373e637a08ed6d539c2de9781f28b0971785d",
+      "language": "JavaScript"
+    },
+    "frontend/src/modules/auth/services/auth.service.js": {
+      "hash": "f2671011759b35ffaa99dea2f9fbe0337432432b32a4103a9745f6369f8bcb8e",
+      "language": "JavaScript"
+    },
+    "frontend/src/modules/findHostel/pages/FindHostelPage.jsx": {
+      "hash": "6a872219ea429242b76f2d7d34142faffb83b433559e1655276e7e079c642d0c",
+      "language": "JavaScript"
+    },
+    "frontend/src/modules/findHostel/pages/HostelDetailPage.jsx": {
+      "hash": "9d1760dc458476a6d4b3adc904f65b29f9e4fdbc5fde24ced16c29f7e23ef828",
+      "language": "JavaScript"
+    },
+    "frontend/src/modules/findHostel/hooks/useFindHostel.js": {
+      "hash": "76e0e73bc238a7b41aaaf48b99d46e1e2804b380373a9875dbfb8a33df1c65de",
+      "language": "JavaScript"
+    },
+    "frontend/src/modules/findHostel/constants/find.constants.js": {
+      "hash": "96d82dc1db345d817e0867d8d15b791b44b6147fa993874e89a6979d35eb66db",
+      "language": "JavaScript"
+    },
+    "frontend/src/modules/findHostel/api/find.api.js": {
+      "hash": "127c9adaeeedd4461d20f7f562899846cd2e7e4eb3fa50dcc5eb6f341f35ef18",
+      "language": "JavaScript"
+    },
+    "frontend/src/modules/findHostel/components/FindHostelCard.jsx": {
+      "hash": "8d7f356cfe62e0cda50647cf18ddda868179e801cc8fe1318190a0d7c4996064",
+      "language": "JavaScript"
+    },
+    "frontend/src/modules/findHostel/components/FindHostelPagination.jsx": {
+      "hash": "2eee8b249113524f08e4265875f4a8e5a6180776e799127c3c6a20dc6984cdb9",
+      "language": "JavaScript"
+    },
+    "frontend/src/modules/findHostel/components/ActiveFilterChips.jsx": {
+      "hash": "9b4bb22ea0c959e87e950b1090d5b93b4348145e5615cbe846b30521b378a059",
+      "language": "JavaScript"
+    },
+    "frontend/src/modules/findHostel/components/FindSearchBar.jsx": {
+      "hash": "ab96a6c257ad2cab85d5686f9e44490d03ad9647d2e1d662f8d6d251b992e186",
+      "language": "JavaScript"
+    },
+    "frontend/src/modules/findHostel/components/FindHostelFilters.jsx": {
+      "hash": "6a55335e5043032c683c6cefcb46ac2aa5663d2722b34bb302d535a3ac3cd4d3",
+      "language": "JavaScript"
+    },
+    "frontend/src/modules/findHostel/components/FindHostelSkeleton.jsx": {
+      "hash": "08201582705b7c863edd128a60c0db268fab9226c88ae9dbc1470426a093c76a",
+      "language": "JavaScript"
+    },
+    "frontend/src/modules/profile/Profile.jsx": {
+      "hash": "493a9fa3363209a16e527125b8b600937fd16c67a7a263399d08333f092f3d49",
+      "language": "JavaScript"
+    },
+    "frontend/src/modules/profile/pages/ProfilePage.jsx": {
+      "hash": "6817a02bbff3b627579741968e1d327f23e196d682467d6f414992a5f5303153",
+      "language": "JavaScript"
+    },
+    "frontend/src/modules/profile/hooks/useProfile.js": {
+      "hash": "43daf8e40960c42f5176c05a39df83fc007bed84ac697c5e6711e5f32d994d91",
+      "language": "JavaScript"
+    },
+    "frontend/src/modules/profile/constants/sidebarLinks.js": {
+      "hash": "196f16a502cb6bfb475a120adf744e3299e1d278ebdba1ad32ade03565fe462e",
+      "language": "JavaScript"
+    },
+    "frontend/src/modules/profile/constants/stats.js": {
+      "hash": "3471563b3e8b5971a578f407a1d3d5c684042c57a8ebf10fb55de5d4a7b4382a",
+      "language": "JavaScript"
+    },
+    "frontend/src/modules/profile/api/profile.api.js": {
+      "hash": "d85f02fbfb0613931e45d1d1b8932f331d5a548acde6102ad81cff41df8e505d",
+      "language": "JavaScript"
+    },
+    "frontend/src/modules/profile/validation/profile.validation.js": {
+      "hash": "90e938cf557dcd93bae52d35db4f91b2fc211f017dae43d21949c42a9531c2a2",
+      "language": "JavaScript"
+    },
+    "frontend/src/modules/profile/utils/imageHelpers.js": {
+      "hash": "24f2fae6f449d7b0cde9052fc12f142ccea1bb194b8580c993446e0b368d5bc5",
+      "language": "JavaScript"
+    },
+    "frontend/src/modules/profile/utils/formatDate.js": {
+      "hash": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "language": "JavaScript"
+    },
+    "frontend/src/modules/profile/utils/formatPhone.js": {
+      "hash": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "language": "JavaScript"
+    },
+    "frontend/src/modules/profile/components/StatsGrid.jsx": {
+      "hash": "f9569801740baaa59f02c2b24cb4266f3bb24e65fc8e13185534c7416b8d6cc2",
+      "language": "JavaScript"
+    },
+    "frontend/src/modules/profile/components/ProfileSkeleton.jsx": {
+      "hash": "e91be8ad11b2a8aeaffcda6c462340fd43ab9fe116b6e731a4e909de21840218",
+      "language": "JavaScript"
+    },
+    "frontend/src/modules/profile/components/Navbar.jsx": {
+      "hash": "bf0464d8f4acf237b76a68a315b5ecc86c681e77f43cd976bed787c894065e8f",
+      "language": "JavaScript"
+    },
+    "frontend/src/modules/profile/components/Sidebar.jsx": {
+      "hash": "6c49b7b02f23fb8fc1750306bba756675215cb88c72a7172b8f955b4c195e0e0",
+      "language": "JavaScript"
+    },
+    "frontend/src/modules/profile/components/EditProfileModal.jsx": {
+      "hash": "091f0b23cb6d5ee0b81f12e151831dd05f9c6304fe02c66b326021c8d0f2fb3f",
+      "language": "JavaScript"
+    },
+    "frontend/src/modules/profile/components/SwitchToSellerModal.jsx": {
+      "hash": "326833e85c6040e73605334a622a57eef24eba06958b551d09e1d15e18ce4aae",
+      "language": "JavaScript"
+    },
+    "frontend/src/modules/profile/components/OwnerApplicationStatus.jsx": {
+      "hash": "907f2e881735045d3299ee7e35b5c202ab73a25c40c96e45f2f7a42c574abf5d",
+      "language": "JavaScript"
+    },
+    "frontend/src/modules/profile/components/FormField.jsx": {
+      "hash": "5c0911d1c697a220086db58b65b7da2c82ee1a893ac4b36643f894a4cb13427e",
+      "language": "JavaScript"
+    },
+    "frontend/src/modules/profile/components/StatCard.jsx": {
+      "hash": "e6f6c54677cbc8bd37977217622935dc1cec471ced1e135154c4122d2b00c3c4",
+      "language": "JavaScript"
+    },
+    "frontend/src/modules/profile/components/AvatarUpload.jsx": {
+      "hash": "e867cc6b22d3645cbfd8b5526945c778dd3895700df61b5ade8d4f004c8224e4",
+      "language": "JavaScript"
+    },
+    "frontend/src/modules/profile/components/ProfileHeroCard.jsx": {
+      "hash": "73b5192448a37b5d7d132e4f86eb2ae753a1332530b9d00503652fec7a664623",
+      "language": "JavaScript"
+    },
+    "frontend/src/modules/profile/components/PropertyPromoBanner.jsx": {
+      "hash": "f315d08e6a98f589bcb986f5a2650d349240d6f8235301c08104adc106661129",
+      "language": "JavaScript"
+    },
+    "frontend/src/modules/profile/components/AccountBadge.jsx": {
+      "hash": "b411b554fc135128bb9db8a95083f7dc21b3ebb74a4e3da3f7d84e06ba2b3006",
+      "language": "JavaScript"
+    },
+    "frontend/src/modules/profile/components/SwitchAccountCTA.jsx": {
+      "hash": "2d3b4f6125346021706c83ec99d33cf477309d077a8e16f3a69f537a5983f844",
+      "language": "JavaScript"
+    },
+    "frontend/src/modules/profile/components/SidebarItem.jsx": {
+      "hash": "6d98bba570690e38337b2e37328e1fbb16f0be4cec2fa60025d45008969c91e6",
+      "language": "JavaScript"
+    },
+    "frontend/src/modules/profile/components/VerifiedChip.jsx": {
+      "hash": "204133916d7891cd6ddd3c5849ec6530db965c2a00f710494171cc3b11c88438",
+      "language": "JavaScript"
+    },
+    "frontend/src/modules/profile/services/profile.service.js": {
+      "hash": "a35784fafd1ad00f929cefbf536d787040045ec7d3e36e1466d9f6f34a03d72c",
+      "language": "JavaScript"
+    },
+    "frontend/src/modules/reviews/pages/OwnerReviewsPage.jsx": {
+      "hash": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "language": "JavaScript"
+    },
+    "frontend/src/modules/reviews/pages/HostelReviews.jsx": {
+      "hash": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "language": "JavaScript"
+    },
+    "frontend/src/modules/reviews/pages/ReviewsPage.jsx": {
+      "hash": "486449ad82143ffd69f2aa52dd07edbf7b2fd15feb45ad2cbe61fede0cdc3401",
+      "language": "JavaScript"
+    },
+    "frontend/src/modules/reviews/hooks/useReviews.js": {
+      "hash": "f16ee20206507aa988a77bfe0ef771692b7f00df9350d48dbc1cf3f6d8950077",
+      "language": "JavaScript"
+    },
+    "frontend/src/modules/reviews/constants/review.constants.js": {
+      "hash": "9bc84db9f73d1c79639e99a69dea996016b38177566db5fa7ed8aa75e90c5b34",
+      "language": "JavaScript"
+    },
+    "frontend/src/modules/reviews/api/review.api.js": {
+      "hash": "8f39b1ec58fd3583aca6b4b40b3615af4be7dbebf5669db796860657ec98400e",
+      "language": "JavaScript"
+    },
+    "frontend/src/modules/reviews/validation/review.validation.js": {
+      "hash": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "language": "JavaScript"
+    },
+    "frontend/src/modules/reviews/components/RatingSummary.jsx": {
+      "hash": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "language": "JavaScript"
+    },
+    "frontend/src/modules/reviews/components/ReviewCard.jsx": {
+      "hash": "a29a7dd633460917218c152f3ebcc92e28478e030a6bc0d1849349d0cafbcc3c",
+      "language": "JavaScript"
+    },
+    "frontend/src/modules/reviews/components/ReviewSummary.jsx": {
+      "hash": "1ad511c82fafddb15b8449f3d85000eb06d1b459f1b225819e2b248c015f9431",
+      "language": "JavaScript"
+    },
+    "frontend/src/modules/reviews/components/StarRating.jsx": {
+      "hash": "1ac03c43fae79a1b2f34d03ea5b50cba2ecfd3e7a69889ddbf8d59a469006649",
+      "language": "JavaScript"
+    },
+    "frontend/src/modules/reviews/components/ReviewForm.jsx": {
+      "hash": "95c93b0895373a971714528d0aee5bb74aafb2064cb447babc888773c13f47f7",
+      "language": "JavaScript"
+    },
+    "frontend/src/modules/reviews/components/ReviewList.jsx": {
+      "hash": "d96db10e6bf8fc9f378751fcc3644712c1bce727edee4fdd91bf07ce5dd7a18f",
+      "language": "JavaScript"
+    },
+    "frontend/src/modules/reviews/services/review.service.js": {
+      "hash": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "language": "JavaScript"
+    },
+    "frontend/src/modules/chat/socket/chatSocket.listeners.js": {
+      "hash": "36c5b033abcbaf5577cfd608ab1e5913018bf96bc641b87a069186155edecd17",
+      "language": "JavaScript"
+    },
+    "frontend/src/modules/chat/socket/chatSocket.service.js": {
+      "hash": "e29889bd2a5b8f783268e3d741cb70e777b543181a8b6817efa7b98dc02f35ee",
+      "language": "JavaScript"
+    },
+    "frontend/src/modules/chat/socket/socket.js": {
+      "hash": "8ffb5353373bf3036cfd2c53127483bffdfb4010008afb0f3aab3b642a5ab25c",
+      "language": "JavaScript"
+    },
+    "frontend/src/modules/chat/pages/ChatPage.jsx": {
+      "hash": "d2ff98ba407ea24a56171c07482a480e5ae55c0c5ffe4dff088be25ee9aa4990",
+      "language": "JavaScript"
+    },
+    "frontend/src/modules/chat/api/chat.api.js": {
+      "hash": "ae58e3ef4e96eefd085ad158757494cf64834ea66f4e4ea8950dec4c4ef1b921",
+      "language": "JavaScript"
+    },
+    "frontend/src/modules/chat/services/chat.service.js": {
+      "hash": "f59cc583ce7e691473bbe2a26015a591c73ceea4c9eec65a5fc5632cf92a8ef5",
+      "language": "JavaScript"
+    },
+    "frontend/src/modules/landing/pages/About.jsx": {
+      "hash": "8af8044647667746aa49966b6bdbb0c34f6ac1f9f190ab33a5631b4902cef8a0",
+      "language": "JavaScript"
+    },
+    "frontend/src/modules/landing/pages/HowItWorks.jsx": {
+      "hash": "a5d36e1bb1d462d635678acd25eb0dab6c97311fc1cf22e32bd1807232755e95",
+      "language": "JavaScript"
+    },
+    "frontend/src/modules/landing/pages/FindHostels.jsx": {
+      "hash": "3a121fc551e842c7476fe93930b32530afc8ab625b5056f7da63f3fbf80dde17",
+      "language": "JavaScript"
+    },
+    "frontend/src/modules/landing/pages/Landing.jsx": {
+      "hash": "35f5ad89863f41f508da0a5aea4fd221af5689207d6201472d30417d5df52fbf",
+      "language": "JavaScript"
+    },
+    "frontend/src/modules/landing/pages/HostelDetails.jsx": {
+      "hash": "18d8a4161fcc5cedfdb06986764232b5eea838d92db73474eefcb68cf859c8e5",
+      "language": "JavaScript"
+    },
+    "frontend/src/modules/landing/pages/PGs.jsx": {
+      "hash": "fc57066d647787b201b292cecfda62263b47585117f56ebcac897f9757048c82",
+      "language": "JavaScript"
+    },
+    "frontend/src/modules/landing/pages/Contact.jsx": {
+      "hash": "4f2fa786fd049f5f3ec11f437457883f41d39063e09536dbacf6bb5cfb6ff60d",
+      "language": "JavaScript"
+    },
+    "frontend/src/modules/landing/data/navLinks.js": {
+      "hash": "0973b8762b467bebccf1383cd4f326e0d485d625d7b0600c281bcff9a1ccb787",
+      "language": "JavaScript"
+    },
+    "frontend/src/modules/landing/data/testimonials.js": {
+      "hash": "e46a675716d69f93200deb4988501a9f68e0c1f21bdfae5a163f61d6d7accfa5",
+      "language": "JavaScript"
+    },
+    "frontend/src/modules/landing/data/steps.js": {
+      "hash": "ef39dad334427817c21ef26935161eecf9bff8cdb57942478f76581e8c751e47",
+      "language": "JavaScript"
+    },
+    "frontend/src/modules/landing/data/footerLinks.js": {
+      "hash": "69ba9cf615e7898d38b8dc9a4ff5c3eafe4e001582468d65f10bfc85d629b6d5",
+      "language": "JavaScript"
+    },
+    "frontend/src/modules/landing/data/stays.js": {
+      "hash": "5627d73d05796268622292812a9978e82dea3a13382e11e15f3802608b1e37a5",
+      "language": "JavaScript"
+    },
+    "frontend/src/modules/landing/data/hostelDetailsDummy.js": {
+      "hash": "18b7ff18a14ebbe277392e012f467d0528cebad006a07a5208b39d98c8b32927",
+      "language": "JavaScript"
+    },
+    "frontend/src/modules/landing/data/features.js": {
+      "hash": "0347dd70452c9398c705a01ea6666d4bee73bc1ca88cffeac7647df54919c5f6",
+      "language": "JavaScript"
+    },
+    "frontend/src/modules/landing/api/hostel.api.js": {
+      "hash": "ee1c284ff94ae6842c8ea39ce1af78fb78d3505b69bc3e4a5a8796bf6dde70d6",
+      "language": "JavaScript"
+    },
+    "frontend/src/modules/landing/utils/mapHostelToStayCard.js": {
+      "hash": "3ff5168b719209ed8d34665e16bf33cea045816c02a2166be7f28f12407fab65",
+      "language": "JavaScript"
+    },
+    "frontend/src/modules/landing/components/AmenitiesSection.jsx": {
+      "hash": "bd52ed405953f0c91a610d860e7cb6ce691f110b52191bcb31b9222108bf3eba",
+      "language": "JavaScript"
+    },
+    "frontend/src/modules/landing/components/Navbar.jsx": {
+      "hash": "49e453ea7b5eee2841a09734e851cf58db12f0acae566d63ffca5b6462586591",
+      "language": "JavaScript"
+    },
+    "frontend/src/modules/landing/components/NavLink.jsx": {
+      "hash": "6bcac114892cbd5bea4f923896042214f2245b59178cfcd710a1709c80a14b2d",
+      "language": "JavaScript"
+    },
+    "frontend/src/modules/landing/components/StepConnector.jsx": {
+      "hash": "8db34657cb42bc7f0d8057fb51ed5edd57bac7e291ad09bb02f77ec0ad6df407",
+      "language": "JavaScript"
+    },
+    "frontend/src/modules/landing/components/PopularStays.jsx": {
+      "hash": "cee6f97b04ffdc6f0b7493ab91bfdb17e99ce425f1dad7942ca23d042eedfab3",
+      "language": "JavaScript"
+    },
+    "frontend/src/modules/landing/components/IconChip.jsx": {
+      "hash": "5ed67ff1d503c98f510b5ce1dc4f6259011ea4fb8ac886c9162a94be67c76fdc",
+      "language": "JavaScript"
+    },
+    "frontend/src/modules/landing/components/HostelInfo.jsx": {
+      "hash": "9ab9501e1d89f056cb1d3c4611545762eebcaf830ea0319284e4fc15e9af75ba",
+      "language": "JavaScript"
+    },
+    "frontend/src/modules/landing/components/WhyChooseResidio.jsx": {
+      "hash": "0dbbc5e83b93f1883864d1e627e76b88b24f185b384a507438128ceddedbf17a",
+      "language": "JavaScript"
+    },
+    "frontend/src/modules/landing/components/AboutHostel.jsx": {
+      "hash": "817b6b5f5e244c0abfc446c78bb9fceb9fc47f538e87784b8277133d5e952699",
+      "language": "JavaScript"
+    },
+    "frontend/src/modules/landing/components/Footer.jsx": {
+      "hash": "d7d4346e47d7ba3b3f9af0c8727e263695ae09a3054381a0f60f633badd1f771",
+      "language": "JavaScript"
+    },
+    "frontend/src/modules/landing/components/SearchWidget.jsx": {
+      "hash": "de792d91e24a21e056bf7ec8e14f75e1a6ce8fb08632dd3cba07b93f2e49b111",
+      "language": "JavaScript"
+    },
+    "frontend/src/modules/landing/components/HowItWorks.jsx": {
+      "hash": "7d82e463de51b6aa502992b315cdc54a97ff5bb48a251609c738f558b029613b",
+      "language": "JavaScript"
+    },
+    "frontend/src/modules/landing/components/HeroSection.jsx": {
+      "hash": "644cd65b7888442b28b19fe1c301804dbab0a85f33a2a94053a20820644ecfe9",
+      "language": "JavaScript"
+    },
+    "frontend/src/modules/landing/components/TestimonialCard.jsx": {
+      "hash": "e8c109b575ca900258785dce4f880a5a8eb007982f3806e3fa16e634f46b09bc",
+      "language": "JavaScript"
+    },
+    "frontend/src/modules/landing/components/StayCard.jsx": {
+      "hash": "77f2cd1630bd0c93e1f4181ffd6b949ad629838cd7768d1236b6c8082b07c573",
+      "language": "JavaScript"
+    },
+    "frontend/src/modules/landing/components/CTABanner.jsx": {
+      "hash": "00eb39265d5adcd917149f75f994e527762054dd81aac26d4e9735e7099126df",
+      "language": "JavaScript"
+    },
+    "frontend/src/modules/landing/components/RoomTypesTable.jsx": {
+      "hash": "04662aaa71b4b7997769551dc1215551e69032c5c20c0a9115405a22b549f7f1",
+      "language": "JavaScript"
+    },
+    "frontend/src/modules/landing/components/RatingStars.jsx": {
+      "hash": "cc1678f0e76328471097fc0561ff113ed2f9927b728105f76019c3fe58a7c063",
+      "language": "JavaScript"
+    },
+    "frontend/src/modules/landing/components/HostelGallery.jsx": {
+      "hash": "cf977083e14ddbe6089aa27694159861e85fc4e1557b6315cb98b2c80d0be7a4",
+      "language": "JavaScript"
+    },
+    "frontend/src/modules/landing/components/HouseRulesAndLocation.jsx": {
+      "hash": "3e931f2482fb874d4a41017c8782cdab78b148f9556062bceff7ba0426b7df53",
+      "language": "JavaScript"
+    },
+    "frontend/src/modules/landing/components/StatItem.jsx": {
+      "hash": "67fb40715b3810ccb4b4af1e66d7fe379d307c6131138bed78f0860422ff1867",
+      "language": "JavaScript"
+    },
+    "frontend/src/modules/landing/components/LocationSelector.jsx": {
+      "hash": "a3fc51518565fc5280607f0e4d6d9a1788a39e9f93809bd65825082c874f7063",
+      "language": "JavaScript"
+    },
+    "frontend/src/modules/landing/components/FeatureCard.jsx": {
+      "hash": "61ed6d258dd9434d937f1e0e8e039286aff3f3096143d44eca4ade02d60d9f88",
+      "language": "JavaScript"
+    },
+    "frontend/src/modules/landing/components/Badge.jsx": {
+      "hash": "c25267c8aab79a4a7fdd8150258258d5580e23051c81c057c4e3bb7dd1b4c4de",
+      "language": "JavaScript"
+    },
+    "frontend/src/modules/landing/components/StepCard.jsx": {
+      "hash": "765e54e6eccd7ce987e9c273c6fb9e10fd25cd88f6a2c28009403ca0370ee9a6",
+      "language": "JavaScript"
+    },
+    "frontend/src/modules/landing/components/OwnerCard.jsx": {
+      "hash": "cf4a8b159dd0e2ab30bcc324779209a707ae6180ff76cf123137c07ea47e6982",
+      "language": "JavaScript"
+    },
+    "frontend/src/modules/landing/components/Testimonials.jsx": {
+      "hash": "2a9ab61cc536e9c6f508bfd6e05197737c7963e91b4ae12d3940e02bc2fb6baf",
+      "language": "JavaScript"
+    },
+    "frontend/src/modules/landing/components/Button.jsx": {
+      "hash": "e4ee7864629d35efea3ae48cb0ddeb8485463c2abca91cf517286ee75e1968d0",
+      "language": "JavaScript"
+    },
+    "frontend/src/modules/landing/components/ReviewsSection.jsx": {
+      "hash": "526c061292a9d125ca975a8f1cf82a01af2971b6a658287cf9488f05584fb7cd",
+      "language": "JavaScript"
+    },
+    "frontend/src/modules/landing/components/ProfileDropdown.jsx": {
+      "hash": "a36fa64afad5045cfb9b096b928323d64bc0cbc570fba36959956a420eed89f8",
+      "language": "JavaScript"
+    },
+    "frontend/src/modules/landing/components/StickySidebar.jsx": {
+      "hash": "376428a95418f494a528082b0c7a3ffbe5372add811bfe8629feb51ccde191c8",
+      "language": "JavaScript"
+    },
+    "frontend/src/modules/ownerVerification/pages/OwnerVerificationPage.jsx": {
+      "hash": "9b0dd01c690d12d285afd40f30f3fb8c645abea937cc6fefd2b018f3da68d4c5",
+      "language": "JavaScript"
+    },
+    "frontend/src/modules/ownerVerification/hooks/useOwnerVerification.js": {
+      "hash": "82eecb64399906d96604d4eaad2b32d960ab2d1b336a0b44a69da45fb9658491",
+      "language": "JavaScript"
+    },
+    "frontend/src/modules/ownerVerification/api/ownerVerification.api.js": {
+      "hash": "1b42ace3c112ca8d1d997b937fc035b89e13f7876d877aca188c4a2c367be5ad",
+      "language": "JavaScript"
+    },
+    "frontend/src/modules/ownerVerification/validation/ownerVerification.schema.js": {
+      "hash": "8289c0ae3caf9e16b03cbdabcec1670da692dbf59d885e170b1d316299b24677",
+      "language": "JavaScript"
+    },
+    "frontend/src/modules/ownerVerification/components/StepFour.jsx": {
+      "hash": "3f5bbbdad7f355950d5fc4d16cc818ac1aa0d28393b63237eb9ea1721a0cb11d",
+      "language": "JavaScript"
+    },
+    "frontend/src/modules/ownerVerification/components/UploadCard.jsx": {
+      "hash": "bda4f691dd79eac761a660dd46e5499c16722066b92c3a3335bbbc5bfd33fc68",
+      "language": "JavaScript"
+    },
+    "frontend/src/modules/ownerVerification/components/StepThree.jsx": {
+      "hash": "cb0b1c04297f29396422147d950e78b493e5d6a6dcfe766d55201c59a303e188",
+      "language": "JavaScript"
+    },
+    "frontend/src/modules/ownerVerification/components/StepOne.jsx": {
+      "hash": "57ad8ab439979ac2396ed2d73d9693454c97ae772b4d6d951cb015f6878dcb56",
+      "language": "JavaScript"
+    },
+    "frontend/src/modules/ownerVerification/components/VerificationSuccess.jsx": {
+      "hash": "c4c5108c45da22a77ff93e6c86e14f8af30e63d180f9c373dc46e0f42574a48f",
+      "language": "JavaScript"
+    },
+    "frontend/src/modules/ownerVerification/components/VerificationStepper.jsx": {
+      "hash": "b4edf9a8843da49efebc6f414638d9fa50fa7dc77b48f253c7dc6c5112785d45",
+      "language": "JavaScript"
+    },
+    "frontend/src/modules/ownerVerification/components/StepTwo.jsx": {
+      "hash": "77817700c2862c120364e1938eb847b9642cfdb78ed39fd584a4e0c15ed70a15",
+      "language": "JavaScript"
+    },
+    "frontend/src/modules/ownerVerification/components/PendingVerificationCard.jsx": {
+      "hash": "fc8dc748444aab5c0619f9a5ed5ee16c55b8a1b402de80762b4c8fca54787490",
+      "language": "JavaScript"
+    },
+    "frontend/src/modules/ownerVerification/components/WelcomeScreen.jsx": {
+      "hash": "e9f45eb1ddc0f48bf79ec74d751d17607cc8249ac1e1efbf8b680ff574792434",
+      "language": "JavaScript"
+    },
+    "frontend/src/modules/ownerVerification/services/ownerVerification.service.js": {
+      "hash": "6322380093863bd1b06cc33f125e6cf1e84e8c1e75e1ca468bba1b8f9ebf6dc3",
+      "language": "JavaScript"
+    },
+    "frontend/src/modules/ownerDashboard/context/AuthContext.jsx": {
+      "hash": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "language": "JavaScript"
+    },
+    "frontend/src/modules/ownerDashboard/pages/AddProperty.jsx": {
+      "hash": "690a27a195f13fa59d9f579797f63443666130cea0f11875a1d23ff8712ba3b0",
+      "language": "JavaScript"
+    },
+    "frontend/src/modules/ownerDashboard/pages/ownerDashboard.jsx": {
+      "hash": "471ef9cadefdbc28ac9511b8f9af997aba47318a75210e2d817fb38bbf6f39f3",
+      "language": "JavaScript"
+    },
+    "frontend/src/modules/ownerDashboard/pages/MyProperties.jsx": {
+      "hash": "788fd29959e15857745170fccbeae60cc923380ab27f0757b0762b8fe56e8563",
+      "language": "JavaScript"
+    },
+    "frontend/src/modules/ownerDashboard/api/hostel.api.js": {
+      "hash": "06307e330c7ec410d79c50a4e0bb8645163126d5ecf094ebdbbbc79d7b3c4e78",
+      "language": "JavaScript"
+    },
+    "frontend/src/modules/ownerDashboard/components/hostel/HostelTable.jsx": {
+      "hash": "c385f98d5ed47482a05847ecb8c03c7e67a16a9c5665db9a6f5e2abab7701200",
+      "language": "JavaScript"
+    },
+    "frontend/src/modules/ownerDashboard/components/hostel/HostelForm.jsx": {
+      "hash": "96236a5568855c342fb2a9b6d83688a81411e49df71636914ae00a2328dd5ee6",
+      "language": "JavaScript"
+    },
+    "frontend/src/modules/ownerDashboard/components/hostel/HostelDetailsModal.jsx": {
+      "hash": "454647ad40f6660ecc0912341f7efa674506e4202b3f66fff26cbec08677bc34",
+      "language": "JavaScript"
+    },
+    "frontend/src/modules/ownerDashboard/components/hostel/ThreeDotMenu.jsx": {
+      "hash": "31b3c3efe2ab2e98627dd3447dcf9f43600c2b7e5a05663b1ad0650f94aa815e",
+      "language": "JavaScript"
+    },
+    "frontend/src/modules/ownerDashboard/components/hostel/HostelCard.jsx": {
+      "hash": "cddd44813e9f2b1f20282a1d32b688e3aaa852156e9b80b543f0f8132a6b7b25",
+      "language": "JavaScript"
+    },
+    "frontend/src/modules/ownerDashboard/components/layout/OwnerLayout.jsx": {
+      "hash": "6fbec13a40e3f279621cee015cba29e74a8246e59b8453f73ded5ece4eb18bf0",
+      "language": "JavaScript"
+    },
+    "frontend/src/modules/ownerDashboard/components/layout/OwnerSidebar.jsx": {
+      "hash": "08ec4d2c9ecb3a4f09ab18c6ccfa3a53f5f350f9dbd8f8fbcef00106febfb579",
+      "language": "JavaScript"
+    },
+    "frontend/src/modules/ownerDashboard/components/layout/OwnerStatsCards.jsx": {
+      "hash": "7da9464205deb5d1323cced281d43195d236f319181bae834cea03217b08ad8c",
+      "language": "JavaScript"
+    },
+    "frontend/src/modules/ownerDashboard/components/layout/OwnerProfileHeader.jsx": {
+      "hash": "9a214e75fe87c68668f7591455b2662d601968ae397772fe2de44dd255291a31",
+      "language": "JavaScript"
+    },
+    "frontend/src/modules/admin/pages/OwnerVerifications.jsx": {
+      "hash": "e821b9d70f6360d749e677098a007517e8b6fb6ea559c9def773f2d8692b1a08",
+      "language": "JavaScript"
+    },
+    "frontend/src/modules/admin/pages/OwnerVerificationDetails.jsx": {
+      "hash": "d5b8beea2b898208438f292db785b4c2d8b406a2f514923fb43819b1c5c31158",
+      "language": "JavaScript"
+    },
+    "frontend/src/modules/admin/pages/AdminLogin.jsx": {
+      "hash": "c39786a87b809d62affe67b1800f0226ca8c5a22f689dff020a7503e83a12f76",
+      "language": "JavaScript"
+    },
+    "frontend/src/modules/admin/pages/AdminDashboard.jsx": {
+      "hash": "90fff628fa59501539fd5f97a6c6633545c0eb5002152090220626bbc4d7a3b2",
+      "language": "JavaScript"
+    },
+    "frontend/src/modules/admin/hooks/useAdminDashboard.js": {
+      "hash": "5d7267077222abc492da42e1eb7bfcea6f9a1a431b8527d118d188988804629e",
+      "language": "JavaScript"
+    },
+    "frontend/src/modules/admin/hooks/useOwnerVerifications.js": {
+      "hash": "57fe198be9ce690fc2043921664c399c38e61ab25c92c4c6e718922b1c736053",
+      "language": "JavaScript"
+    },
+    "frontend/src/modules/admin/constants/adminNavLinks.js": {
+      "hash": "a3850f669781642f3fb0bc74c77ad0509fcf6927497936a9d2da51e23098bcc0",
+      "language": "JavaScript"
+    },
+    "frontend/src/modules/admin/api/admin.api.js": {
+      "hash": "f885afb63b4cab6fc6475a3744f81692ae3e2dce44da44d17311e10048a28ef6",
+      "language": "JavaScript"
+    },
+    "frontend/src/modules/admin/validation/admin.validation.js": {
+      "hash": "3757d4374faa63db857171443b0c213f4bf3eaf6086113218356c1373fe6b005",
+      "language": "JavaScript"
+    },
+    "frontend/src/modules/admin/components/VerificationTable.jsx": {
+      "hash": "4e4cd99a6140a686b7663229463aa245f28b1c561a39669a3a100c98ca259834",
+      "language": "JavaScript"
+    },
+    "frontend/src/modules/admin/components/VerificationDetails.jsx": {
+      "hash": "8c1762a25ca706c89d2d303a6c3959ff45835d24f417edd1385528c93d7f353f",
+      "language": "JavaScript"
+    },
+    "frontend/src/modules/admin/components/AdminHeader.jsx": {
+      "hash": "1b0b815a4280bb0bf70c49003673e1fd1c048edfdad3d8a0d17a74649673d7a0",
+      "language": "JavaScript"
+    },
+    "frontend/src/modules/admin/components/AdminSidebar.jsx": {
+      "hash": "19d0e3b1717d4a666b44fc92d25f78db08eb47ee565da24e522f04ddba43f880",
+      "language": "JavaScript"
+    },
+    "frontend/src/modules/admin/components/AdminProfileMenu.jsx": {
+      "hash": "be72a74bb53011c878fd58834c0a3b31d82b0c19bb7dd560c4af19902b037028",
+      "language": "JavaScript"
+    },
+    "frontend/src/modules/admin/components/AdminLoginForm.jsx": {
+      "hash": "bf812e67f33654c660571e2e4e982f2694eb579cd08d9851e8842e826f29df0f",
+      "language": "JavaScript"
+    },
+    "frontend/src/modules/admin/components/DashboardStatCard.jsx": {
+      "hash": "b5d1aa95fa70b015979df02d253a5b5f628ee46334680fa2adf9489f4cdf19e1",
+      "language": "JavaScript"
+    },
+    "frontend/src/modules/admin/components/VerificationTableRow.jsx": {
+      "hash": "992f13e4d49437af3e13373b66b413a2b46b6c567da844d4e9ab1dfbca414ff9",
+      "language": "JavaScript"
+    },
+    "frontend/src/modules/admin/components/AdminLoading.jsx": {
+      "hash": "7dfa14f55566e1f646841451308942f821efb3c260626c6eaf9fb3b4281e084d",
+      "language": "JavaScript"
+    },
+    "frontend/src/modules/admin/components/ApproveVerificationModal.jsx": {
+      "hash": "ffa47278382dc55ccef3eeca314d962a7c61cd9fc3f1eccae67d0ca510fb4372",
+      "language": "JavaScript"
+    },
+    "frontend/src/modules/admin/components/RejectVerificationModal.jsx": {
+      "hash": "ab65e3b985c4abf50470505431c757e39e26b76feb07f8ad09509b8fdf9e8647",
+      "language": "JavaScript"
+    },
+    "frontend/src/modules/admin/components/AdminLayout.jsx": {
+      "hash": "823ceee9627a50b14fa9053554eb9ed99faea83ce5427f9d16e60a12b3232aee",
+      "language": "JavaScript"
+    },
+    "frontend/src/modules/admin/services/admin.service.js": {
+      "hash": "5cdefa136529d423d07466242fddcf20b4d6a037fb8624c64b76b521abdf9d77",
+      "language": "JavaScript"
+    },
+    "frontend/src/utils/utils.jsx": {
+      "hash": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "language": "JavaScript"
+    },
+    "frontend/src/components/common/Avatar.jsx": {
+      "hash": "6e906aa94c4ba6556b19b762ecdd158bf09f5549b7646138e21bf4ca52ae767d",
+      "language": "JavaScript"
+    },
+    "frontend/src/services/api.js": {
+      "hash": "97c7d04094d6143fa577ceb4f1cf30e0be6ad7f934f0c09d0df8a8b3e821ec1f",
+      "language": "JavaScript"
+    },
+    "frontend/src/store/store.jsx": {
+      "hash": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "language": "JavaScript"
+    }
+  }
+}

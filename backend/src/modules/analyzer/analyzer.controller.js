@@ -7,7 +7,8 @@ import { buildDependencyGraph } from "./services/dependencyGraph.service.js";
 
 async function analyzeRepositoryController(req, res) {
   try {
-    const { repositoryPath, selectedFiles, repositoryUrl } = req.body ?? {};
+    const { repositoryPath, selectedFiles, repositoryUrl, repositoryName } =
+      req.body ?? {};
     const validation = validateAnalyzerRequest(req.body);
     if (!validation.valid) {
       return res.status(400).json({
@@ -27,6 +28,16 @@ async function analyzeRepositoryController(req, res) {
 
     if (Array.isArray(selectedFiles)) {
       const result = await analyzeSelectedFiles(selectedFiles);
+      result.repositoryName = repositoryName;
+      const { previousSnapshot, currentSnapshot } =
+        await createRepositorySnapshot(result);
+
+      const changes = previousSnapshot
+        ? detectRepositoryChanges(previousSnapshot, currentSnapshot)
+        : null;
+
+      result.snapshot = currentSnapshot;
+      result.changes = changes;
       result.dependencyGraph = buildDependencyGraph(result.files);
 
       return res.status(200).json({
