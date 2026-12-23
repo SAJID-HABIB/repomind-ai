@@ -27,7 +27,6 @@ async function analyzeApiFlow(selectedFiles) {
   const controllerDeclarations = [];
   // Step 1: Process all selected files
   for (const file of selectedFiles) {
-    console.log("API FLOW FILE PATH:", file.path);
     const extension = "." + file.path.split(".").pop();
     const isSupportedSourceFile = [".js", ".jsx", ".ts", ".tsx"].includes(
       extension,

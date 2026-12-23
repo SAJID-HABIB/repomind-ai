@@ -1,8 +1,9 @@
 {
   "repositoryId": "7580c0684ab5f0ec",
+  "repositoryName": "repomind-ai",
   "rootPath": null,
-  "totalFiles": 108,
-  "createdAt": "2026-12-21T19:28:14.321Z",
+  "totalFiles": 109,
+  "createdAt": "2026-12-23T18:07:52.103Z",
   "files": {
     "backend/test-real-changes.js": {
       "hash": "be91787435d1cb7168913a7c22cdedeb1a4ea03afb1a14174e64f26b4fcba136",
@@ -217,7 +218,7 @@
       "language": "JavaScript"
     },
     "backend/src/modules/repository-snapshot/services/snapshot.service.js": {
-      "hash": "6f29c07df067f533e645e5fdb8d73b37583566c0f3f7b9a97ded2999db47d9ae",
+      "hash": "007826aea77d33773578268b49fa2ed2aa4fec530b134f708313f1b1897367a7",
       "language": "JavaScript"
     },
     "backend/src/modules/analyzer/analyzer.routes.js": {
@@ -285,7 +286,7 @@
       "language": "JavaScript"
     },
     "frontend/vite.config.js": {
-      "hash": "f5402ce64053611dad23cfbbc81a6451fb691427c6047e9ad22c37fdeff0eb89",
+      "hash": "5bd60ab138d81532b59e5de2a50dcac6175fbe0ffa9b63a4d60ebda531139c75",
       "language": "JavaScript"
     },
     "frontend/src/App.jsx": {
@@ -309,7 +310,7 @@
       "language": "JavaScript"
     },
     "frontend/src/pages/Analyzer.jsx": {
-      "hash": "afa5d65f99bd858efa50086ade365f4fad57b7f756cfca4dcccc346fd6918a0f",
+      "hash": "85a384abcfd495097c60fa6f5d6e062aa2b6e300688e3ed2a56c80585632b902",
       "language": "JavaScript"
     },
     "frontend/src/pages/CodeGraph.jsx": {
@@ -333,7 +334,7 @@
       "language": "JavaScript"
     },
     "frontend/src/modules/repository-snapshot/components/SnapshotDetails.jsx": {
-      "hash": "0027ed0836f6611aa77ba5d015aa01291a98a1e3f2f38f81b99a25b5c1cfe166",
+      "hash": "37ba30dfbabea6b20c4ca546bc14f9ec42fff846fc4f392be4be8f82ad511cb3",
       "language": "JavaScript"
     },
     "frontend/src/modules/analyzer/hooks/useProjectFiles.js": {
@@ -345,7 +346,7 @@
       "language": "JavaScript"
     },
     "frontend/src/modules/analyzer/api/analyzer.api.js": {
-      "hash": "5fab3d567a8eff92198fca87174e9bea38e749543c588d7038120fa9e9cf85d9",
+      "hash": "c64f4ebc218073787ae870739f7519071801f732bae0e039703cc2af300dc7cd",
       "language": "JavaScript"
     },
     "frontend/src/modules/analyzer/utils/analyzer.utils.js": {
@@ -410,6 +411,10 @@
     },
     "frontend/src/modules/repository-manager/services/repository.service.js": {
       "hash": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "language": "JavaScript"
+    },
+    "frontend/src/config/api.js": {
+      "hash": "528243d741d4e92cc5980fe454bae981875c50d21a114a83e325db3b4c60481f",
       "language": "JavaScript"
     },
     "frontend/src/components/layout/Navbar.jsx": {

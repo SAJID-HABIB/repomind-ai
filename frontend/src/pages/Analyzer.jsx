@@ -40,6 +40,9 @@ function Analyzer() {
   const saveRepository = (repositoryData, scanOutput) => {
     const { analysisResult, sourceFiles } = scanOutput;
 
+const optimizedAnalysisResult = { ...analysisResult };
+delete optimizedAnalysisResult.sourceFiles;
+
     const existingRepository = repositories.find(
       (repository) =>
         repository.source === repositoryData.source &&
@@ -52,7 +55,7 @@ function Analyzer() {
       status: "analyzed",
       totalFiles: analysisResult.files?.length || 0,
       lastAnalyzed: new Date().toLocaleString(),
-      analysisResult,
+      analysisResult: optimizedAnalysisResult,
       sourceFiles,
     });
 

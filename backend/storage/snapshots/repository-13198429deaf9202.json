@@ -1,0 +1,113 @@
+{
+  "repositoryId": "13198429deaf9202",
+  "repositoryName": "Portfolio",
+  "rootPath": null,
+  "totalFiles": 26,
+  "createdAt": "2026-12-23T18:51:51.537Z",
+  "files": {
+    "backend/api/index.js": {
+      "hash": "91ed07505c394d4b4f249472514362ed006eff7d2452f176bede9daefb9a2011",
+      "language": "JavaScript"
+    },
+    "backend/src/app.js": {
+      "hash": "b87491b395a177849c56c801b2397c3fb0ab4853fda52feab897aeaa8f481ddc",
+      "language": "JavaScript"
+    },
+    "backend/src/server.js": {
+      "hash": "134ec26ca64183e6c74a2f7b3e00d833bc63a9bb5eefb41ef0ef59b4cf2e3efa",
+      "language": "JavaScript"
+    },
+    "backend/src/modules/contact/contact.validation.js": {
+      "hash": "8e1b6769bf4d0b522cf49baecac1262a8442107df3781550f4e16644392db289",
+      "language": "JavaScript"
+    },
+    "backend/src/modules/contact/contact.model.js": {
+      "hash": "cb1e5ca594134c48f8e1dde70096ada8a9d5ad575905f8536ba52b1aa09b41ad",
+      "language": "JavaScript"
+    },
+    "backend/src/modules/contact/contact.service.js": {
+      "hash": "379d584633e281782faeb25cb137f0151344d019dcaa02c42c789c08ce90559e",
+      "language": "JavaScript"
+    },
+    "backend/src/modules/contact/contact.controller.js": {
+      "hash": "9e6a531871a0cf34e4cc54fd009d24bb89623fa114fd63d8e1d5a0257c7bd807",
+      "language": "JavaScript"
+    },
+    "backend/src/modules/contact/contact.route.js": {
+      "hash": "055f7b7c25e1aaf1b9aa57642dace139e2ce79db5362f31352d74b7ea67f0b8a",
+      "language": "JavaScript"
+    },
+    "backend/src/config/database.js": {
+      "hash": "50ddb1fc95a12b5f95489023cb610961db6c778c287203542405571ca94fc2a3",
+      "language": "JavaScript"
+    },
+    "backend/src/services/email.service.js": {
+      "hash": "79d99168f8299f82206cb1609de623b96779fde7d3d06378dbff08d98cc95b6f",
+      "language": "JavaScript"
+    },
+    "backend/src/services/testEmail.js": {
+      "hash": "65feb5cde1e405e4d04f69132de7acdca43493e145453c82469f19df85c642ef",
+      "language": "JavaScript"
+    },
+    "frontend/eslint.config.js": {
+      "hash": "0197d9a843aaae267303c4d1ab1a43afad1afacc7646cdf6cf94a5af6b815fb8",
+      "language": "JavaScript"
+    },
+    "frontend/vite.config.js": {
+      "hash": "452d6ad51bad0b9cf677289ae9c82b2f4015469bfb3cf75357776ab2a33f1944",
+      "language": "JavaScript"
+    },
+    "frontend/src/App.jsx": {
+      "hash": "2ac5e331a643a7c2d9179e25c7f0eb5fb4f68d12469f3972f0cf4d70bb482b4b",
+      "language": "JavaScript"
+    },
+    "frontend/src/main.jsx": {
+      "hash": "4b4b864dbe45253425d0c925337180ec07e204295179f80f59551216f466f618",
+      "language": "JavaScript"
+    },
+    "frontend/src/modules/landing/pages/LandingPage.jsx": {
+      "hash": "9781962e38788c1a42967e9cf0605358df7bbfa234b3017c945ec7db847b60e0",
+      "language": "JavaScript"
+    },
+    "frontend/src/modules/landing/constants/projects.jsx": {
+      "hash": "72831fb2ccd9c70f714eea45f277bfa8fb5530fbd3d88590c97bd80693f7342d",
+      "language": "JavaScript"
+    },
+    "frontend/src/modules/landing/api/contactApi.js": {
+      "hash": "64a6fa5f7f83e9237b8b459d54142d3e49cc2ebef68bf22fccf14d04331057ee",
+      "language": "JavaScript"
+    },
+    "frontend/src/modules/landing/components/Navbar.jsx": {
+      "hash": "0b66c1d1553b9ac6a72fc623448a47608b36255e5687b399def52fad9acbd160",
+      "language": "JavaScript"
+    },
+    "frontend/src/modules/landing/components/AboutSection.jsx": {
+      "hash": "5102844452ccb57cbe661d44e391ddda31206bc191e6456cacae62f53796df2a",
+      "language": "JavaScript"
+    },
+    "frontend/src/modules/landing/components/SkillsSection.jsx": {
+      "hash": "cabc0487bfeedaa240d1229c1666b4bae154baa0f0f73b311f1aaab663a19796",
+      "language": "JavaScript"
+    },
+    "frontend/src/modules/landing/components/HeroSection.jsx": {
+      "hash": "466bf0f8e1f041e902a5a590acf11a42ca62e08763b820a064d11d6315dd0844",
+      "language": "JavaScript"
+    },
+    "frontend/src/modules/landing/components/ExperienceSection.jsx": {
+      "hash": "8de8a8093e734189a5023100e5aba607cf155165adb20165ff32ed62b5fe6cf7",
+      "language": "JavaScript"
+    },
+    "frontend/src/modules/landing/components/ContactSection.jsx": {
+      "hash": "20f17399eba6ebdc302cafab11de28d98b4476468ec538ed7b1f27cd119ef1b7",
+      "language": "JavaScript"
+    },
+    "frontend/src/modules/landing/components/ProjectCard.jsx": {
+      "hash": "4eee6255d3e6bec1c62cc6f8593f231d1f26ab0c50e182d2f2352b011ec9a68a",
+      "language": "JavaScript"
+    },
+    "frontend/src/modules/landing/components/ProjectsSection.jsx": {
+      "hash": "362decedbcfa9462cb8fa1594a980dd562f0a504defdfa4782e4d65cbbad50b3",
+      "language": "JavaScript"
+    }
+  }
+}

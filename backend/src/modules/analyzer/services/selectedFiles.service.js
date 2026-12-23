@@ -14,6 +14,35 @@ async function analyzeSelectedFiles(selectedFiles) {
   if (!Array.isArray(selectedFiles) || selectedFiles.length === 0) {
     throw new Error("No files were provided for analysis.");
   }
+  const MAX_FILES = 500;
+  const MAX_FILE_SIZE = 1024 * 1024;
+  const MAX_TOTAL_SIZE = 8 * 1024 * 1024;
+
+  if (selectedFiles.length > MAX_FILES) {
+    throw new Error("Maximum 500 source files are allowed.");
+  }
+
+  let totalSize = 0;
+
+  for (const file of selectedFiles) {
+    if (typeof file?.content !== "string") {
+      continue;
+    }
+
+    const fileSize = Buffer.byteLength(file.content, "utf8");
+
+    if (fileSize > MAX_FILE_SIZE) {
+      throw new Error(
+        `File exceeds the 1 MB limit: ${file.path || "Unknown file"}`,
+      );
+    }
+
+    totalSize += fileSize;
+
+    if (totalSize > MAX_TOTAL_SIZE) {
+      throw new Error("Selected source files exceed the 8 MB limit.");
+    }
+  }
   const files = [];
   const languageCounts = {};
   for (const selectedFile of selectedFiles) {

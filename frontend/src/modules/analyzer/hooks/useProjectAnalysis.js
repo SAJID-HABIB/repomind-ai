@@ -14,8 +14,6 @@ function useProjectAnalysis({
   const [isGitHubScanning, setIsGitHubScanning] = useState(false);
   const [localScanError, setLocalScanError] = useState("");
   const [githubScanError, setGithubScanError] = useState("");
-  const [analysisResult, setAnalysisResult] = useState(null);
-  const [sourceFiles, setSourceFiles] = useState([]);
 
   const handleScanProject = async () => {
     if (selectedFiles.length === 0) {
@@ -25,13 +23,26 @@ function useProjectAnalysis({
 
     setIsLocalScanning(true);
     setLocalScanError("");
-    setAnalysisResult(null);
-    setSourceFiles([]);
     setCurrentPage(1);
     setExpandedFile(null);
 
     try {
       const filesToAnalyze = filterSupportedFiles(selectedFiles);
+      const MAX_FILES = 500;
+      const MAX_FILE_SIZE = 1024 * 1024;
+      const MAX_TOTAL_SIZE = 8 * 1024 * 1024;
+
+      if (filesToAnalyze.length > MAX_FILES) {
+        throw new Error("Maximum 500 source files are allowed.");
+      }
+
+      const oversizedFile = filesToAnalyze.find(
+        (file) => file.size > MAX_FILE_SIZE,
+      );
+
+      if (oversizedFile) {
+        throw new Error(`File exceeds the 1 MB limit: ${oversizedFile.name}`);
+      }
 
       if (filesToAnalyze.length === 0) {
         throw new Error("No supported source code files were found.");
@@ -42,7 +53,7 @@ function useProjectAnalysis({
         0,
       );
 
-      if (totalSize > 8 * 1024 * 1024) {
+      if (totalSize > MAX_TOTAL_SIZE) {
         throw new Error(
           "Selected source files exceed the 8 MB limit. Please select a smaller project.",
         );
@@ -54,9 +65,10 @@ function useProjectAnalysis({
           content: await file.text(),
         })),
       );
-      const result = await analyzeSelectedFiles(filesWithContent, selectedFolderName);
-      setAnalysisResult(result.data);
-      setSourceFiles(filesWithContent);
+      const result = await analyzeSelectedFiles(
+        filesWithContent,
+        selectedFolderName,
+      );
       return { analysisResult: result.data, sourceFiles: filesWithContent };
     } catch (error) {
       setLocalScanError(
@@ -74,15 +86,11 @@ function useProjectAnalysis({
     }
     setIsGitHubScanning(true);
     setGithubScanError("");
-    setAnalysisResult(null);
-    setSourceFiles([]);
     setCurrentPage(1);
     setExpandedFile(null);
     try {
       const result = await analyzeGitHubRepository(repositoryUrl.trim());
-      setAnalysisResult(result.data);
       const githubSourceFiles = result.data.sourceFiles || [];
-      setSourceFiles(githubSourceFiles);
       return { analysisResult: result.data, sourceFiles: githubSourceFiles };
     } catch (error) {
       setGithubScanError(
@@ -99,8 +107,6 @@ function useProjectAnalysis({
     isGitHubScanning,
     localScanError,
     githubScanError,
-    analysisResult,
-    sourceFiles,
     handleScanProject,
     handleScanGitHubRepository,
   };

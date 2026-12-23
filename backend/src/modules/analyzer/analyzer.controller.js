@@ -18,7 +18,6 @@ async function analyzeRepositoryController(req, res) {
     }
     if (typeof repositoryUrl === "string" && repositoryUrl.trim() !== "") {
       const result = await analyzeGitHubRepository(repositoryUrl);
-      result.dependencyGraph = buildDependencyGraph(result.files);
       return res.status(200).json({
         success: true,
         message: "Repository scanned successfully.",
