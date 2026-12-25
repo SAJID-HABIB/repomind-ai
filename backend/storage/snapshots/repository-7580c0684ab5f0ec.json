@@ -2,8 +2,8 @@
   "repositoryId": "7580c0684ab5f0ec",
   "repositoryName": "repomind-ai",
   "rootPath": null,
-  "totalFiles": 109,
-  "createdAt": "2026-12-23T18:07:52.103Z",
+  "totalFiles": 114,
+  "createdAt": "2026-12-25T20:31:41.029Z",
   "files": {
     "backend/test-real-changes.js": {
       "hash": "be91787435d1cb7168913a7c22cdedeb1a4ea03afb1a14174e64f26b4fcba136",
@@ -146,11 +146,15 @@
       "language": "JavaScript"
     },
     "backend/src/app.js": {
-      "hash": "392ac279e4697d29644e71db02416d28b20871a6ad89f3426f2d945aefd995e3",
+      "hash": "4b2fda18163dbc9928377ab170effcca4571e50cd2254465b770b321422f2347",
       "language": "JavaScript"
     },
     "backend/src/server.js": {
       "hash": "2a75c0ca6afe7b8383d87b0ab2b21d5887b9009a5a6400d402441d69461ae2c9",
+      "language": "JavaScript"
+    },
+    "backend/src/modules/change-detection/services/repository-watcher.service.js": {
+      "hash": "7d2fc1c093995eb8345694be59ff57cce9a28b0f743e0007210e6e0c715052be",
       "language": "JavaScript"
     },
     "backend/src/modules/change-detection/services/change-detection.service.js": {
@@ -170,7 +174,7 @@
       "language": "JavaScript"
     },
     "backend/src/modules/api-flow/services/api-flow.service.js": {
-      "hash": "76903ad10edf81c153ae11d27adb07615a8b64b36722c26f0f7470b41c173ccb",
+      "hash": "644b722dec6d7130bdc94ce0f0fb1fc00d65bbf898fcb0bb8190b10010cea98e",
       "language": "JavaScript"
     },
     "backend/src/modules/api-flow/services/executionTracer.service.js": {
@@ -226,7 +230,7 @@
       "language": "JavaScript"
     },
     "backend/src/modules/analyzer/analyzer.controller.js": {
-      "hash": "8db5e497b67b0f1870899c77f9cb105e1fdff564ae43714de661a5d7365c4035",
+      "hash": "5ee317d45526ad7ff5ac42ea4fb08558fbcf5d80002074180fecba9ad8f0b07c",
       "language": "JavaScript"
     },
     "backend/src/modules/analyzer/analyzer.validation.js": {
@@ -258,7 +262,7 @@
       "language": "JavaScript"
     },
     "backend/src/modules/analyzer/services/selectedFiles.service.js": {
-      "hash": "bab47267f715a1a537bfaa734f666bc436010535287ae53178385e714ddbeecf",
+      "hash": "4d0e1545ac5af50c3e1c7b7c832c56705e29755c3e693b533d8f1dcef35f552e",
       "language": "JavaScript"
     },
     "backend/src/modules/analyzer/services/dependencyGraph.service.js": {
@@ -267,6 +271,18 @@
     },
     "backend/src/modules/analyzer/parsers/javascript.parser.js": {
       "hash": "8b4a5a7470cef919f46470b5c0661e587ebb8904afbc088b4455e4810ae466e6",
+      "language": "JavaScript"
+    },
+    "backend/src/modules/change-impact/service/changeImpact.service.js": {
+      "hash": "a62eb39fd89bdc8f5641d08152af03ae7ed4e81f5f2767545fe5951e989de8ae",
+      "language": "JavaScript"
+    },
+    "backend/src/modules/change-impact/routes/changeImpact.routes.js": {
+      "hash": "57a18d1a43b4d5ef012ddd03a3fc7212e091c0e617a5a714ab7435f774adcee6",
+      "language": "JavaScript"
+    },
+    "backend/src/modules/change-impact/controller/changeImpact.controller.js": {
+      "hash": "f521a3f583db487b412c24e56d5e5f64d2bb72fd847e912e0178f1a21ac3b9e4",
       "language": "JavaScript"
     },
     "backend/change-detection-demo/App.js": {
@@ -290,11 +306,11 @@
       "language": "JavaScript"
     },
     "frontend/src/App.jsx": {
-      "hash": "a9a4653010ca6cb11134224a50842098b71dd1036ae5bbea3df12da757edb1ce",
+      "hash": "7dcc4774ce1b9e00132efdd82bff3538cbb85dd7ba10928239dabbec6a4bc214",
       "language": "JavaScript"
     },
     "frontend/src/main.jsx": {
-      "hash": "e0ae2b1eb0d00d56fad4f7ba592e75f6626547709a368366780180765167cbe2",
+      "hash": "4e085e5547f56ef2fc0c124c866386557776f93ac2c35f4f54059272cc471361",
       "language": "JavaScript"
     },
     "frontend/src/pages/AIAssistant.jsx": {
@@ -310,7 +326,7 @@
       "language": "JavaScript"
     },
     "frontend/src/pages/Analyzer.jsx": {
-      "hash": "85a384abcfd495097c60fa6f5d6e062aa2b6e300688e3ed2a56c80585632b902",
+      "hash": "ec794c39ec37b3cfe507f736e87ce075b39268db2487a6a39cf3a2719a5604dc",
       "language": "JavaScript"
     },
     "frontend/src/pages/CodeGraph.jsx": {
@@ -319,6 +335,10 @@
     },
     "frontend/src/pages/Dashboard.jsx": {
       "hash": "c5f7d2c274895ae09ef382db2596dc68bcd03ae61d411ca4397db4c7a298ef58",
+      "language": "JavaScript"
+    },
+    "frontend/src/pages/ChangeImpactAnalyzer.jsx": {
+      "hash": "468b1971ad00ed459bd23dae7b06f538515520fddb1f7cf93abccf9672bd31d5",
       "language": "JavaScript"
     },
     "frontend/src/modules/change-detection/components/ChangedFilesList.jsx": {
@@ -342,7 +362,7 @@
       "language": "JavaScript"
     },
     "frontend/src/modules/analyzer/hooks/useProjectAnalysis.js": {
-      "hash": "d73e7450b821440c0540c09c1ec4bcd6c40c8d0cf23348e6821aaccb1e4f20cc",
+      "hash": "66188a36d7abedf425035f57ed53aa650b2a592b770a53d47f8fadcd69b93fec",
       "language": "JavaScript"
     },
     "frontend/src/modules/analyzer/api/analyzer.api.js": {
@@ -354,7 +374,7 @@
       "language": "JavaScript"
     },
     "frontend/src/modules/analyzer/components/FileAnalysisResults.jsx": {
-      "hash": "e27631dfb7a72d745f0f2d59721dcd25c3d470f15f560ed35de8fd95960a812c",
+      "hash": "7ce6445b0a9917e949df94c2f84a00f7ebf3397ee2fa0bbfc93a8f58ea1b61b4",
       "language": "JavaScript"
     },
     "frontend/src/modules/analyzer/components/FileGraphNode.jsx": {
@@ -422,7 +442,7 @@
       "language": "JavaScript"
     },
     "frontend/src/components/layout/Sidebar.jsx": {
-      "hash": "768a3fe98ce3dde2a9838554f755a721f96fde9b3983a88695e0f1b342c7e2a5",
+      "hash": "fa4e631f76c768a3b50717eb6f2939b0ba341b773c97de84bfba4d260fd8cdbf",
       "language": "JavaScript"
     },
     "frontend/src/components/dashboard/ProjectStatistics.jsx": {

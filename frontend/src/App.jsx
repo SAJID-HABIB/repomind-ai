@@ -2,6 +2,7 @@ import { useState } from "react";
 import { Routes, Route, Navigate } from "react-router-dom";
 import Sidebar from "./components/layout/Sidebar";
 import Navbar from "./components/layout/Navbar";
+import ChangeImpactAnalyzer from "./pages/ChangeImpactAnalyzer";
 import { useRepositoryContext } from "./modules/repository-manager/context/useRepositoryContext";
 import Repositories from "./pages/Repositories";
 import Analyzer from "./pages/Analyzer";
@@ -60,9 +61,12 @@ function App() {
           <Routes>
             <Route
               path="/"
-              element={<Dashboard totalFiles={analysisResult?.totalFiles ?? 0} />}
+              element={
+                <Dashboard totalFiles={analysisResult?.totalFiles ?? 0} />
+              }
             />
             <Route path="/analyzer" element={<Analyzer />} />
+            <Route path="/change-impact" element={<ChangeImpactAnalyzer />} />
             <Route
               path="/api-tracing"
               element={

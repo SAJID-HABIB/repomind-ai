@@ -2,7 +2,7 @@ import express from "express";
 import cors from "cors";
 import analyzerRoutes from "./modules/analyzer/analyzer.routes.js";
 import apiFlowRoutes from "./modules/api-flow/routes/api-flow.routes.js";
-
+import changeImpactRoutes from "./modules/change-impact/routes/changeImpact.routes.js";
 const app = express();
 
 // Middleware
@@ -27,5 +27,5 @@ app.get("/api/health", (req, res) => {
 // Analyzer routes
 app.use("/api/analyzer", analyzerRoutes);
 app.use("/api/api-flow", apiFlowRoutes)
-
+app.use("/api/change-impact", changeImpactRoutes);
 export default app;

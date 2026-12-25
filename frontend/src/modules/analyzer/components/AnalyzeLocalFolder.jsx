@@ -15,12 +15,13 @@ function AnalyzeLocalFolder({
       </p>
 
       <div className="mt-5">
-        <label
-          htmlFor="project-folder"
+        <button
+          type="button"
+          onClick={handleFolderChange}
           className="inline-block cursor-pointer rounded-xl bg-blue-600 px-5 py-3 text-sm font-medium text-white transition hover:bg-blue-500"
         >
-          Browse Folder
-        </label>
+          📁 Browse Folder
+        </button>
 
         <input
           id="project-folder"

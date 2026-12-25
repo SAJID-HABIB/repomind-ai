@@ -1,3 +1,4 @@
+import { startRepositoryWatcher } from "../change-detection/services/repository-watcher.service.js";
 import { createRepositorySnapshot } from "../repository-snapshot/services/snapshot.service.js";
 import { detectRepositoryChanges } from "../change-detection/services/change-detection.service.js";
 import { analyzeRepository, analyzeSelectedFiles } from "./analyzer.service.js";
@@ -6,6 +7,8 @@ import { analyzeGitHubRepository } from "./services/githubRepository.service.js"
 import { buildDependencyGraph } from "./services/dependencyGraph.service.js";
 
 async function analyzeRepositoryController(req, res) {
+    console.log("ANALYZER CONTROLLER CALLED");
+
   try {
     const { repositoryPath, selectedFiles, repositoryUrl, repositoryName } =
       req.body ?? {};
@@ -26,6 +29,7 @@ async function analyzeRepositoryController(req, res) {
     }
 
     if (Array.isArray(selectedFiles)) {
+      console.log("SCAN METHOD: selectedFiles");
       const result = await analyzeSelectedFiles(selectedFiles);
       result.repositoryName = repositoryName;
       const { previousSnapshot, currentSnapshot } =
@@ -47,11 +51,13 @@ async function analyzeRepositoryController(req, res) {
     }
 
     if (typeof repositoryPath === "string" && repositoryPath.trim() !== "") {
+      console.log("SCAN METHOD: repositoryPath");
       const result = await analyzeRepository(repositoryPath);
-
+      startRepositoryWatcher(result.rootPath, ({ eventType, file }) => {
+        console.log("Repository change detected:", eventType, file);
+      });
       const { previousSnapshot, currentSnapshot } =
         await createRepositorySnapshot(result);
-
       const changes = previousSnapshot
         ? detectRepositoryChanges(previousSnapshot, currentSnapshot)
         : null;

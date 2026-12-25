@@ -4,6 +4,12 @@ const navigationItems = [
   { name: "Dashboard", icon: "⌂", path: "/", title: "Dashboard" },
   { name: "Analyzer", icon: "⌁", path: "/analyzer", title: "Analyzer" },
   {
+    name: "Change Impact",
+    icon: "⌘",
+    path: "/change-impact",
+    title: "Change Impact Analyzer",
+  },
+  {
     name: "Repositories",
     icon: "▤",
     path: "/repositories",

@@ -9,6 +9,9 @@ function FileAnalysisResults({
   setCurrentPage,
   searchQuery,
   setSearchQuery,
+  languageFilter,
+  setLanguageFilter,
+  availableLanguages,
 }) {
   return (
     <>
@@ -49,6 +52,28 @@ function FileAnalysisResults({
               </p>
             </div>
           </div>
+        </div>
+        <div className="mt-4">
+          <label className="mb-2 block text-sm font-medium text-slate-300">
+            Filter by Language
+          </label>
+
+          <select
+            value={languageFilter}
+            onChange={(e) => {
+              setLanguageFilter(e.target.value);
+              setCurrentPage(1);
+            }}
+            className="w-full rounded-xl border border-slate-700 bg-slate-800 px-4 py-3 text-sm text-white outline-none focus:border-cyan-500 sm:w-64"
+          >
+            <option value="All">All Languages</option>
+
+            {availableLanguages.map((language) => (
+              <option key={language} value={language}>
+                {language}
+              </option>
+            ))}
+          </select>
         </div>
         {/* Search Files */}
         <div className="mt-6">
@@ -116,7 +141,6 @@ function FileAnalysisResults({
         <div className="mt-3 space-y-3">
           {files.length === 0 ? (
             <p>No file available for the analysis.</p>
-            
           ) : (
             currentFiles.map((file) => (
               <div
@@ -274,8 +298,12 @@ function FileAnalysisResults({
                                 </span>
                               </p>
                               {inheritance.superClass && (
-                                <p className="mt-1 text-sm text-slate-400">Parent File:{""}
-                                <span className="break-all text-cyan-300">{inheritance.parentFile || "Parent file not resolved"}</span>
+                                <p className="mt-1 text-sm text-slate-400">
+                                  Parent File:{""}
+                                  <span className="break-all text-cyan-300">
+                                    {inheritance.parentFile ||
+                                      "Parent file not resolved"}
+                                  </span>
                                 </p>
                               )}
                             </div>

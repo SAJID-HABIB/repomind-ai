@@ -1,7 +1,4 @@
-import { useState } from "react";
-import SnapshotDetails from "../modules/repository-snapshot/components/SnapshotDetails";
-import ChangeSummary from "../modules/change-detection/components/ChangeSummary";
-import ChangedFilesList from "../modules/change-detection/components/ChangedFilesList";
+import { useState, useEffect, useRef, useCallback } from "react";
 import useProjectFiles from "../modules/analyzer/hooks/useProjectFiles";
 import useProjectAnalysis from "../modules/analyzer/hooks/useProjectAnalysis";
 import AnalyzeLocalFolder from "../modules/analyzer/components/AnalyzeLocalFolder";
@@ -19,9 +16,11 @@ function Analyzer() {
   } = useRepositoryContext();
   const { selectedFiles, selectedFolderName, handleFolderChange } =
     useProjectFiles();
+  const monitoringEnabledRef = useRef(false);
   const [currentPage, setCurrentPage] = useState(1);
   const [searchQuery, setSearchQuery] = useState("");
   const [expandedFile, setExpandedFile] = useState(null);
+  const [languageFilter, setLanguageFilter] = useState("All");
 
   const {
     isLocalScanning,
@@ -37,32 +36,35 @@ function Analyzer() {
     setExpandedFile,
   });
 
-  const saveRepository = (repositoryData, scanOutput) => {
-    const { analysisResult, sourceFiles } = scanOutput;
+  const saveRepository = useCallback(
+    (repositoryData, scanOutput) => {
+      const { analysisResult, sourceFiles } = scanOutput;
 
-const optimizedAnalysisResult = { ...analysisResult };
-delete optimizedAnalysisResult.sourceFiles;
+      const optimizedAnalysisResult = { ...analysisResult };
+      delete optimizedAnalysisResult.sourceFiles;
 
-    const existingRepository = repositories.find(
-      (repository) =>
-        repository.source === repositoryData.source &&
-        repository.identifier === repositoryData.identifier,
-    );
+      const existingRepository = repositories.find(
+        (repository) =>
+          repository.source === repositoryData.source &&
+          repository.identifier === repositoryData.identifier,
+      );
 
-    const repository = existingRepository || addRepository(repositoryData);
+      const repository = existingRepository || addRepository(repositoryData);
 
-    updateRepository(repository.id, {
-      status: "analyzed",
-      totalFiles: analysisResult.files?.length || 0,
-      lastAnalyzed: new Date().toLocaleString(),
-      analysisResult: optimizedAnalysisResult,
-      sourceFiles,
-    });
+      updateRepository(repository.id, {
+        status: "analyzed",
+        totalFiles: analysisResult.files?.length || 0,
+        lastAnalyzed: new Date().toLocaleString(),
+        analysisResult: optimizedAnalysisResult,
+        sourceFiles,
+      });
 
-    selectRepository(repository.id);
+      selectRepository(repository.id);
 
-    return repository;
-  };
+      return repository;
+    },
+    [repositories, addRepository, updateRepository, selectRepository],
+  );
 
   const handleScanProject = async () => {
     const identifier = selectedFolderName || "Local Repository";
@@ -89,6 +91,7 @@ delete optimizedAnalysisResult.sourceFiles;
       },
       scanOutput,
     );
+    monitoringEnabledRef.current = true;
   };
 
   const handleScanGitHubRepository = async (repositoryUrl) => {
@@ -122,15 +125,50 @@ delete optimizedAnalysisResult.sourceFiles;
       scanOutput,
     );
   };
+  useEffect(() => {
+    if (!monitoringEnabledRef.current || selectedFiles.length === 0) {
+      return;
+    }
 
+    const timeout = setTimeout(async () => {
+      console.log("File changes detected. Re-analyzing repository...");
+
+      const scanOutput = await scanLocalProject();
+
+      if (!scanOutput) return;
+
+      saveRepository(
+        {
+          name: selectedFolderName,
+          source: "local",
+          identifier: selectedFolderName,
+        },
+        scanOutput,
+      );
+
+      console.log("Repository analysis updated automatically.");
+    }, 1500);
+
+    return () => clearTimeout(timeout);
+  }, [selectedFiles, scanLocalProject, selectedFolderName, saveRepository]);
   const analysisResult = selectedRepository?.analysisResult || null;
-  const repositoryChanges = analysisResult?.changes;
-  const repositorySnapshot = analysisResult?.snapshot;
 
   const files = analysisResult?.files || [];
-  const filteredFiles = files.filter((file) =>
-    (file.file || "").toLowerCase().includes(searchQuery.toLowerCase()),
-  );
+
+  const availableLanguages = [
+    ...new Set(files.map((file) => file.language).filter(Boolean)),
+  ];
+
+  const filteredFiles = files.filter((file) => {
+    const matchesSearch = (file.file || "")
+      .toLowerCase()
+      .includes(searchQuery.toLowerCase());
+
+    const matchesLanguage =
+      languageFilter === "All" || file.language === languageFilter;
+
+    return matchesSearch && matchesLanguage;
+  });
   const filesPerPage = 5;
   const totalPages = Math.max(
     1,
@@ -185,6 +223,9 @@ delete optimizedAnalysisResult.sourceFiles;
               <FileAnalysisResults
                 analysisResult={analysisResult}
                 files={filteredFiles}
+                languageFilter={languageFilter}
+                setLanguageFilter={setLanguageFilter}
+                availableLanguages={availableLanguages}
                 currentFiles={currentFiles}
                 currentPage={currentPage}
                 totalPages={totalPages}
@@ -194,34 +235,6 @@ delete optimizedAnalysisResult.sourceFiles;
                 searchQuery={searchQuery}
                 setSearchQuery={setSearchQuery}
               />
-              {/* Change Detection */}
-              {repositoryChanges && (
-                <div className="space-y-5">
-                  <ChangeSummary summary={repositoryChanges.summary} />
-
-                  <ChangedFilesList changes={repositoryChanges.changes} />
-                </div>
-              )}
-
-              {/* Repository Snapshot */}
-              {repositorySnapshot && (
-                <SnapshotDetails snapshot={repositorySnapshot} />
-              )}
-
-              {/* First Snapshot */}
-              {repositoryChanges === null && (
-                <section className="rounded-xl border border-blue-500/20 bg-blue-500/5 p-5">
-                  <h2 className="font-semibold text-white">
-                    Repository Baseline Created
-                  </h2>
-
-                  <p className="mt-2 text-sm text-slate-400">
-                    This is the first snapshot. No previous snapshot exists to
-                    compare changes against. Scan again after making repository
-                    changes to detect them.
-                  </p>
-                </section>
-              )}
               <section className="overflow-hidden rounded-xl border border-slate-700 bg-slate-900">
                 <div className="flex flex-wrap items-center justify-between gap-3 border-b border-slate-700 px-5 py-4">
                   <div>
