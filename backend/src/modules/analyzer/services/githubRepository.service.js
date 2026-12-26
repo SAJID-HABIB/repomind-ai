@@ -10,24 +10,40 @@ const MAX_FILES_SIZE = 1024 * 1024;
 const MAX_TOTAL_SIZE = 8 * 1024 * 1024;
 
 async function fetchGitHubJson(url) {
-  const response = await fetch(url, {
-    headers: {
-      Accept: "application/vnd.github+json",
-      "X-GitHub-Api-Version": "2022-11-28",
-    },
-  });
-  if (!response.ok) {
-    if (response.status === 400) {
-      throw new Error(
-        "GitHub repository or branch was not found, or the repository is private.",
-      );
+  console.log("GitHub API Request:", url);
+
+  try {
+    const response = await fetch(url, {
+      headers: {
+        Accept: "application/vnd.github+json",
+        "X-GitHub-Api-Version": "2022-11-28",
+      },
+      signal: AbortSignal.timeout(20000),
+    });
+
+    console.log("GitHub API Status:", response.status, url);
+
+    if (!response.ok) {
+      if (response.status === 400) {
+        throw new Error(
+          "GitHub repository or branch was not found, or the repository is private.",
+        );
+      }
+
+      if (response.status === 403 || response.status === 429) {
+        throw new Error(
+          "GitHub API rate limit reached. Please try again later",
+        );
+      }
+
+      throw new Error(`GitHub API request failed: ${response.status}`);
     }
-    if (response.status === 403 || response.status === 429) {
-      throw new Error("GitHub API rate limit reached. Please try again later");
-    }
-    throw new Error(`GitHub API request failed: ${response.status}`);
+
+    return response.json();
+  } catch (error) {
+    console.error("GitHub API Fetch Failed:", url, error);
+    throw error;
   }
-  return response.json();
 }
 
 function shouldIgnorePath(filePath) {
@@ -63,7 +79,7 @@ function parseGitHubUrl(repositoryUrl) {
     );
   }
   const [owner, rawRepository] = segments;
-  const repository = rawRepository.replace("/\.g$i", "");
+  const repository = rawRepository.replace(/\.git$/i, "");
   if (!owner || !rawRepository) {
     throw new Error("The GitHub repository URL is incomplete.");
   }
@@ -114,51 +130,98 @@ async function analyzeGitHubRepository(repositoryUrl) {
       "The repository's supported source files exceed the 8 MB total limit.",
     );
   }
+
   const files = [];
   const sourceCodeFiles = [];
-  for (const sourceFilesItem of selectedFile) {
-    const rawUrl = `https://raw.githubusercontent.com/${encodeURIComponent(owner)}/${encodeURIComponent(repository)}/${encodeURIComponent(branch)}/${sourceFilesItem.path.split("/").map(encodeURIComponent).join("/")}`;
-    const response = await fetch(rawUrl, {
-      signal: AbortSignal.timeout(15000),
-    });
-    if (!response.ok) {
-      throw new Error(`Could not retrieve source file: ${sourceFilesItem.path}`);
-    }
-    const sourceCode = await response.text();
+  const downloadedFiles = [];
+
+  const CONCURRENT_DOWNLOADS = 5;
+
+  // Download files in batches of 5.
+  for (let i = 0; i < selectedFile.length; i += CONCURRENT_DOWNLOADS) {
+    const batch = selectedFile.slice(i, i + CONCURRENT_DOWNLOADS);
+
+    const downloadedBatch = await Promise.all(
+      batch.map(async (sourceFilesItem) => {
+        console.log("Downloading GitHub file:", sourceFilesItem.path);
+
+        const rawUrl = `https://raw.githubusercontent.com/${encodeURIComponent(owner)}/${encodeURIComponent(repository)}/${encodeURIComponent(branch)}/${sourceFilesItem.path.split("/").map(encodeURIComponent).join("/")}`;
+
+        const response = await fetch(rawUrl, {
+          signal: AbortSignal.timeout(15000),
+        });
+
+        if (!response.ok) {
+          throw new Error(
+            `Could not retrieve source file: ${sourceFilesItem.path}`,
+          );
+        }
+
+        const sourceCode = await response.text();
+
+        return {
+          sourceFilesItem,
+          sourceCode,
+        };
+      }),
+    );
+
+    downloadedFiles.push(...downloadedBatch);
+  }
+
+  // Analyze downloaded files.
+  for (const { sourceFilesItem, sourceCode } of downloadedFiles) {
     sourceCodeFiles.push({
       path: sourceFilesItem.path,
       content: sourceCode,
     });
-    if (sourceFilesItem.path === "package.json") {
-    }
+
     const extension = sourceFilesItem.path
       .slice(sourceFilesItem.path.lastIndexOf("."))
       .toLowerCase();
+
     const fileResult = {
       file: sourceFilesItem.path,
       extension,
       language: supportedExtensions[extension],
     };
+
     if (sourceFilesItem.path.endsWith("package.json")) {
       try {
         const packageData = JSON.parse(sourceCode);
+
         fileResult.packageDependencies = packageData.dependencies || {};
+
         fileResult.devDependencies = packageData.devDependencies || {};
       } catch (error) {
         fileResult.analysisError = error.message;
       }
     }
+
     const javascriptExtensions = [".js", ".jsx", ".mjs", ".cjs", ".ts", ".tsx"];
+
     if (javascriptExtensions.includes(extension)) {
       try {
         const structure = analyzeJavaScriptSource(sourceCode, extension);
+
         Object.assign(fileResult, structure);
       } catch (error) {
+        console.error("BABEL PARSER ERROR:", {
+          file: sourceFilesItem.path,
+          extension,
+          firstCharacters: JSON.stringify(sourceCode.slice(0, 100)),
+          message: error.message,
+          reasonCode: error.reasonCode,
+          location: error.loc,
+        });
+
         fileResult.analysisError = error.message;
       }
     }
+
     files.push(fileResult);
   }
+
   const filePaths = new Set(files.map((file) => file.file));
 
   for (const file of files) {

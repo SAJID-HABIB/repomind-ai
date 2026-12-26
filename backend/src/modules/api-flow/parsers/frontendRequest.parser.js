@@ -1,5 +1,11 @@
 import { parse, parseExpression } from "@babel/parser";
-function extractUrl(argument, sourceCode, visited = new Set()) {
+function extractUrl(
+  argument,
+  sourceCode,
+  visited = new Set(),
+  importedConstants = [],
+  filePath = "",
+) {
   if (!argument) {
     return null;
   }
@@ -9,26 +15,40 @@ function extractUrl(argument, sourceCode, visited = new Set()) {
   }
 
   if (argument.type === "TemplateLiteral") {
-    const parts = [];
+    let url = "";
 
     argument.quasis.forEach((quasi, index) => {
-      parts.push(quasi.value.cooked ?? quasi.value.raw);
+      url += quasi.value.cooked ?? quasi.value.raw;
 
       if (index < argument.expressions.length) {
-        const expression = argument.expressions[index];
+        // Ignore a dynamic base URL, but preserve dynamic path parameters.
+        const isBaseUrl = /^https?:\/\/[^/]+\/?$/.test(url) || url === "";
 
-        parts.push(
-          "${" + sourceCode.slice(expression.start, expression.end) + "}",
-        );
+        if (!isBaseUrl && url.includes("/")) {
+          url += ":param";
+        }
       }
     });
 
-    return parts.join("");
+    return url.trim() || null;
   }
 
   if (argument.type === "BinaryExpression" && argument.operator === "+") {
-    const left = extractUrl(argument.left, sourceCode, visited);
-    const right = extractUrl(argument.right, sourceCode, visited);
+    const left = extractUrl(
+      argument.left,
+      sourceCode,
+      visited,
+      importedConstants,
+      filePath,
+    );
+
+    const right = extractUrl(
+      argument.right,
+      sourceCode,
+      visited,
+      importedConstants,
+      filePath,
+    );
 
     if (left !== null && right !== null) {
       return left + right;
@@ -39,12 +59,23 @@ function extractUrl(argument, sourceCode, visited = new Set()) {
 
   if (argument.type === "Identifier") {
     const variableName = argument.name;
+
     if (visited.has(variableName)) {
       return null;
     }
 
     visited.add(variableName);
 
+    // Resolve imported constants first.
+    const importedConstant = importedConstants.find(
+      (item) => item.importedIn === filePath && item.localName === variableName,
+    );
+
+    if (importedConstant) {
+      return importedConstant.value;
+    }
+
+    // Resolve locally declared constants.
     const variableRegex = new RegExp(
       `\\b(?:const|let|var)\\s+${variableName}\\s*=\\s*([^;\\n]+)`,
     );
@@ -54,15 +85,19 @@ function extractUrl(argument, sourceCode, visited = new Set()) {
     if (match) {
       const variableValue = match[1].trim();
 
-      const variableAst = parse(variableValue, {
-        sourceType: "unambiguous",
-      });
+      try {
+        const variableExpression = parseExpression(variableValue);
 
-      const variableExpression = parseExpression(variableValue);
-
-      const resolvedUrl = extractUrl(variableExpression, sourceCode, visited);
-
-      return resolvedUrl;
+        return extractUrl(
+          variableExpression,
+          sourceCode,
+          visited,
+          importedConstants,
+          filePath,
+        );
+      } catch {
+        return null;
+      }
     }
 
     return null;
@@ -76,15 +111,28 @@ function extractFrontendRequests(
   filePath,
   extension,
   importedAxiosInstances = [],
+  importedConstants = [],
 ) {
+  // Normalize file path
+  const normalizedFilePath = filePath.replace(/\\/g, "/").toLowerCase();
+
+  // Ignore backend implementation files
+  if (/(^|\/)(backend|server)\/src\//.test(normalizedFilePath)) {
+    return [];
+  }
+
   const plugins = [];
+
   if ([".ts", ".tsx"].includes(extension)) {
     plugins.push("typescript");
   }
+
   if ([".jsx", ".tsx"].includes(extension)) {
     plugins.push("jsx");
   }
+
   let ast;
+
   try {
     ast = parse(sourceCode, {
       sourceType: "unambiguous",
@@ -100,6 +148,8 @@ function extractFrontendRequests(
       { cause: error },
     );
   }
+
+  // Keep all your remaining existing code here.
 
   const requests = [];
   const axiosInstances = new Map();
@@ -231,7 +281,13 @@ function extractFrontendRequests(
       requests.push({
         method,
         url: (() => {
-          return extractUrl(node.arguments[0], sourceCode);
+          return extractUrl(
+            node.arguments[0],
+            sourceCode,
+            new Set(),
+            importedConstants,
+            filePath,
+          );
         })(),
         requestType: "fetch",
         sourceFile: filePath,
@@ -277,7 +333,13 @@ function extractFrontendRequests(
           importedInstanceMap.has(objectName);
 
         if (isAxios) {
-          const requestUrl = extractUrl(node.arguments[0], sourceCode);
+          const requestUrl = extractUrl(
+            node.arguments[0],
+            sourceCode,
+            new Set(),
+            importedConstants,
+            filePath,
+          );
           const axiosInstance =
             axiosInstances.get(objectName) ||
             importedInstanceMap.get(objectName);

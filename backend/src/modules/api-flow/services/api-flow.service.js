@@ -7,11 +7,18 @@ import { matchEndpoints } from "./endpointMatcher.service.js";
 import { createExecutionFlow } from "./executionTracer.service.js";
 import { extractMiddlewareDetails } from "../parsers/middleware.parser.js";
 import { extractMountRoutes } from "../parsers/mountRoutes.parser.js";
-import { buildImportExportMap } from "./importExport.resolver.js";
+import {
+  buildImportExportMap,
+  resolveImportedConstants,
+} from "./importExport.resolver.js";
 import { resolveImportedAxiosInstances } from "./axiosInstance.resolver.js";
 
 async function analyzeApiFlow(selectedFiles) {
   const importExportMap = buildImportExportMap(selectedFiles);
+  const importedConstants = resolveImportedConstants(
+  selectedFiles,
+  importExportMap,
+);
 
   const importedAxiosInstances = resolveImportedAxiosInstances(
     selectedFiles,
@@ -26,51 +33,57 @@ async function analyzeApiFlow(selectedFiles) {
   const middlewareDetails = [];
   const controllerDeclarations = [];
   // Step 1: Process all selected files
+  // Step 1: Process supported source files
   for (const file of selectedFiles) {
-    const extension = "." + file.path.split(".").pop();
+    const extension = "." + file.path.split(".").pop().toLowerCase();
+
     const isSupportedSourceFile = [".js", ".jsx", ".ts", ".tsx"].includes(
       extension,
     );
+
+    // Skip non-JavaScript/TypeScript files
+    if (!isSupportedSourceFile) continue;
+
     const mountResult = extractMountRoutes(file.content, file.path, extension);
 
     mountRoutes.push(...mountResult.mountRoutes);
     importedRouters.push(...mountResult.importedRouters);
-    if (isSupportedSourceFile) {
-      // Frontend request detection
-      try {
-        const requests = extractFrontendRequests(
-          file.content,
-          file.path,
-          extension,
-          importedAxiosInstances,
-        );
 
-        frontendRequests.push(...requests);
-      } catch (error) {
-        console.warn(`Frontend parsing skipped: ${file.path}`, error.message);
-      }
-
-      // Backend route detection
-      try {
-        const routes = extractBackendRoutes(file.content, file.path, extension);
-
-        backendRoutes.push(...routes);
-      } catch (error) {
-        console.warn(`Backend parsing skipped: ${file.path}`, error.message);
-      }
-    }
-
-    if (isSupportedSourceFile) {
-      const controllerResult = extractControllerCalls(
+    // Frontend request detection
+    try {
+      const requests = extractFrontendRequests(
         file.content,
         file.path,
         extension,
+        importedAxiosInstances,
+        importedConstants,
       );
 
-      controllerCalls.push(...controllerResult.serviceCalls);
-      controllerDeclarations.push(...controllerResult.controllers);
+      frontendRequests.push(...requests);
+    } catch (error) {
+      console.warn(`Frontend parsing skipped: ${file.path}`, error.message);
     }
+
+    // Backend route detection
+    try {
+      const routes = extractBackendRoutes(file.content, file.path, extension);
+
+      backendRoutes.push(...routes);
+    } catch (error) {
+      console.warn(`Backend parsing skipped: ${file.path}`, error.message);
+    }
+
+    const controllerResult = extractControllerCalls(
+      file.content,
+      file.path,
+      extension,
+    );
+
+    controllerCalls.push(...controllerResult.serviceCalls);
+    controllerDeclarations.push(...controllerResult.controllers);
+
     const services = extractServiceDetails(file.content, file.path, extension);
+
     const middlewares = extractMiddlewareDetails(
       file.content,
       file.path,
@@ -121,7 +134,9 @@ async function analyzeApiFlow(selectedFiles) {
 
   // Match frontend requests with final backend routes
   const matchedEndpoints = matchEndpoints(frontendRequests, finalBackendRoutes);
-
+console.log("FRONTEND REQUESTS:", frontendRequests);
+console.log("BACKEND ROUTES:", finalBackendRoutes);
+console.log("MOUNT ROUTES:", mountRoutes);
   // Step 3: Create execution flows
   const executionFlows = matchedEndpoints.map((match) => {
     if (!match.matched) {

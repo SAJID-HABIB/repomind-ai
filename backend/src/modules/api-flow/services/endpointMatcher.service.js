@@ -1,10 +1,16 @@
 function normalizePath(path) {
   if (!path) return "";
 
-  try {
-    path = new URL(path).pathname;
-  } catch {
-    // Keep relative paths unchanged
+  // Remove unresolved template variables
+  path = path.replace(/\$\{[^}]*\}/g, "");
+
+  // Extract pathname only from actual HTTP URLs
+  if (/^https?:\/\//i.test(path)) {
+    try {
+      path = new URL(path).pathname;
+    } catch {
+      return "";
+    }
   }
 
   return path.split("?")[0].replace(/\/+$/, "") || "/";

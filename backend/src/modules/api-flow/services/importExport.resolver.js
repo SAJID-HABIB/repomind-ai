@@ -172,6 +172,81 @@ function resolveExport(filePath, exportName, fileRecords, visited = new Set()) {
   }
   return uniqueExports[0];
 }
+
+function resolveImportedConstants(selectedFiles, importExportMap) {
+  const fileContents = new Map(
+    selectedFiles.map((file) => [normalizePath(file.path), file.content]),
+  );
+
+  const resolvedConstants = [];
+
+  for (const record of importExportMap) {
+    const sourceCode = fileContents.get(record.filePath);
+    if (!sourceCode) continue;
+
+    const ast = parseFile({
+      path: record.filePath,
+      content: sourceCode,
+    });
+
+    if (!ast) continue;
+
+    for (const imported of record.imports) {
+      if (!imported.resolvedPath) continue;
+
+      for (const specifier of imported.specifiers) {
+        const resolvedExport = specifier.resolvedExport;
+
+        if (!resolvedExport || resolvedExport.type === "namespace") {
+          continue;
+        }
+
+        const targetCode = fileContents.get(resolvedExport.filePath);
+        if (!targetCode) continue;
+
+        const targetAst = parseFile({
+          path: resolvedExport.filePath,
+          content: targetCode,
+        });
+
+        if (!targetAst) continue;
+
+        for (const node of targetAst.program.body) {
+          if (node.type !== "VariableDeclaration") continue;
+
+          for (const declaration of node.declarations) {
+            if (
+              declaration.id.type !== "Identifier" ||
+              declaration.id.name !== resolvedExport.local
+            ) {
+              continue;
+            }
+
+            if (
+              declaration.init?.type === "StringLiteral" ||
+              declaration.init?.type === "TemplateLiteral"
+            ) {
+              resolvedConstants.push({
+                importedIn: record.filePath,
+                localName: specifier.local,
+                value:
+                  declaration.init.type === "StringLiteral"
+                    ? declaration.init.value
+                    : declaration.init.quasis
+                        .map((quasi) => quasi.value.cooked ?? quasi.value.raw)
+                        .join(""),
+                sourceFile: resolvedExport.filePath,
+              });
+            }
+          }
+        }
+      }
+    }
+  }
+
+  return resolvedConstants;
+}
+
 function buildImportExportMap(selectedFiles) {
   const fileMap = new Map();
 
@@ -360,4 +435,4 @@ function buildImportExportMap(selectedFiles) {
   return results;
 }
 
-export { buildImportExportMap, normalizePath };
+export { buildImportExportMap, normalizePath, resolveImportedConstants};
