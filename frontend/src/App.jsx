@@ -65,6 +65,7 @@ function App() {
                 <Dashboard totalFiles={analysisResult?.totalFiles ?? 0} />
               }
             />
+{/* Change Impact test */}
             <Route path="/analyzer" element={<Analyzer />} />
             <Route path="/change-impact" element={<ChangeImpactAnalyzer />} />
             <Route

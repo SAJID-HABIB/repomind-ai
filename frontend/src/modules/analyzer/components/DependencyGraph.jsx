@@ -1,11 +1,6 @@
 import { useMemo, useState } from "react";
-import {
-  ReactFlow,
-  MarkerType,
-  Background,
-  Controls,
-  MiniMap,
-} from "@xyflow/react";
+import { ChevronDown } from "lucide-react";
+import { ReactFlow, MarkerType, Background, Controls } from "@xyflow/react";
 import dagre from "@dagrejs/dagre";
 import FileGraphNode from "./FileGraphNode";
 
@@ -75,11 +70,21 @@ function getLayoutedElements(nodes, edges) {
   };
 }
 
-function DependencyGraph({ nodes = [], edges = [], files = [] }) {
+function DependencyGraph({
+  nodes = [],
+  edges = [],
+  files = [],
+  impactMode = false,
+}) {
   const [selectedNode, setSelectedNode] = useState(null);
   const [fileSearch, setFileSearch] = useState("");
   const [showIsolatedFiles, setShowIsolatedFiles] = useState(false);
-
+  const [showMoreLeft, setShowMoreLeft] = useState(false);
+  const [showAllFiles, setShowAllFiles] = useState(false);
+  const [expandedSection, setExpandedSection] = useState(null);
+  const [showFileTypes, setShowFileTypes] = useState(true);
+  const [showHotFiles, setShowHotFiles] = useState(true);
+  const [showDependencyInsights, setShowDependencyInsights] = useState(true);
   const { graphNodes, graphEdges } = useMemo(() => {
     const layout = getLayoutedElements(nodes, edges);
     const connectedNodeIds = new Set();
@@ -96,18 +101,32 @@ function DependencyGraph({ nodes = [], edges = [], files = [] }) {
     }
 
     return {
-      graphNodes: layout.nodes.map((node) => ({
-        ...node,
-        selected: node.id === selectedNode,
-        data: {
-          ...node.data,
-          isConnected: connectedNodeIds.has(node.id),
-          isDimmed:
-            selectedNode !== null &&
-            node.id !== selectedNode &&
-            !connectedNodeIds.has(node.id),
-        },
-      })),
+      graphNodes: layout.nodes.map((node) => {
+        const impactType = node.impactType || node.data?.impactType;
+
+        const impactColors = {
+          changed: "#f97316",
+          direct: "#eab308",
+          indirect: "#a855f7",
+        };
+
+        return {
+          ...node,
+          selected: node.id === selectedNode,
+          data: {
+            ...node.data,
+            impactType,
+            impactMode,
+            impactColor: impactColors[impactType] || "#0d9488",
+            isConnected: connectedNodeIds.has(node.id),
+            isDimmed:
+              selectedNode !== null &&
+              node.id !== selectedNode &&
+              !connectedNodeIds.has(node.id),
+          },
+        };
+      }),
+
       graphEdges: layout.edges.map((edge, index) => {
         const connectionColors = [
           "#a855f7",
@@ -136,7 +155,8 @@ function DependencyGraph({ nodes = [], edges = [], files = [] }) {
 
           label: selectedNode && isConnected ? "imports" : "",
 
-          animated: false,
+          animated: true,
+          className: `flow-speed-${index % 5}`,
 
           style: {
             stroke: edgeColor,
@@ -171,7 +191,7 @@ function DependencyGraph({ nodes = [], edges = [], files = [] }) {
         };
       }),
     };
-  }, [nodes, edges, selectedNode]);
+  }, [nodes, edges, selectedNode, impactMode]);
 
   const dependencyInsights = useMemo(() => {
     const dependencyCounts = new Map();
@@ -227,6 +247,8 @@ function DependencyGraph({ nodes = [], edges = [], files = [] }) {
 
     return fileName.toLowerCase().includes(searchText.toLowerCase());
   });
+
+  const visibleNodes = showAllFiles ? filteredNodes : filteredNodes.slice(0, 5);
 
   const selectedFileImports = edges.filter(
     (edge) => edge.source === selectedNode,
@@ -360,7 +382,7 @@ function DependencyGraph({ nodes = [], edges = [], files = [] }) {
               {fileSearch && (
                 <button
                   type="button"
-                  onClick={() => setFileSearch("")}
+                  onClick={() => setShowAllFiles((prev) => !prev)}
                   aria-label="Clear file search"
                   className="text-xs text-slate-500 hover:text-teal-300"
                 >
@@ -370,7 +392,7 @@ function DependencyGraph({ nodes = [], edges = [], files = [] }) {
             </div>
 
             <div className="max-h-64 space-y-1 overflow-y-auto pr-1">
-              {filteredNodes.map((node) => (
+              {visibleNodes.map((node) => (
                 <button
                   key={node.id}
                   type="button"
@@ -398,163 +420,216 @@ function DependencyGraph({ nodes = [], edges = [], files = [] }) {
                 </p>
               )}
             </div>
+            <button
+              type="button"
+              onClick={() => setShowAllFiles((prev) => !prev)}
+              className="mt-2 w-full rounded-md border border-[#25404a] px-3 py-2 text-xs text-teal-300 transition hover:bg-[#102129]"
+            >
+              {showAllFiles
+                ? "Show Less ↑"
+                : `Show All Files (${filteredNodes.length}) ↓`}
+            </button>
           </div>
 
           {/* File Type Statistics */}
           <div className="border-b border-[#1c343d] p-4">
-            <h3 className="mb-3 text-[10px] font-semibold uppercase tracking-[0.16em] text-slate-500">
-              File types
-            </h3>
+            <button
+              type="button"
+              onClick={() => setShowFileTypes((prev) => !prev)}
+              className="flex w-full items-center justify-between"
+            >
+              <h3 className="text-[10px] font-semibold uppercase tracking-[0.16em] text-slate-500">
+                File Types
+              </h3>
 
-            <div className="space-y-2">
-              {Object.entries(fileExtensionCounts)
-                .sort((a, b) => b[1] - a[1])
-                .slice(0, 5)
-                .map(([extension, count]) => (
-                  <div
-                    key={extension}
-                    className="flex items-center justify-between gap-3"
-                  >
-                    <span className="text-xs text-slate-400">
-                      .{extension.toLowerCase()}
-                    </span>
+              <ChevronDown
+                size={14}
+                className={`text-slate-500 transition-transform ${
+                  showFileTypes ? "rotate-180" : ""
+                }`}
+              />
+            </button>
 
-                    <span className="text-xs font-medium text-slate-300">
-                      {count}
-                    </span>
-                  </div>
-                ))}
-            </div>
+            {showFileTypes && (
+              <div className="mt-3 space-y-2">
+                {Object.entries(fileExtensionCounts)
+                  .sort((a, b) => b[1] - a[1])
+                  .slice(0, 5)
+                  .map(([extension, count]) => (
+                    <div
+                      key={extension}
+                      className="flex items-center justify-between gap-3"
+                    >
+                      <span className="text-xs text-slate-400">
+                        .{extension.toLowerCase()}
+                      </span>
+
+                      <span className="text-xs font-medium text-slate-300">
+                        {count}
+                      </span>
+                    </div>
+                  ))}
+              </div>
+            )}
           </div>
 
           {/* Most Connected Files */}
-          <div className="p-4">
-            <h3 className="mb-3 text-[10px] font-semibold uppercase tracking-[0.16em] text-slate-500">
-              Hot files
-            </h3>
+          <div className="border-b border-[#1c343d] p-4">
+            <button
+              type="button"
+              onClick={() => setShowHotFiles((prev) => !prev)}
+              className="flex w-full items-center justify-between"
+            >
+              <h3 className="text-[10px] font-semibold uppercase tracking-[0.16em] text-slate-500">
+                Hot Files
+              </h3>
 
-            <div className="space-y-1">
-              {hotFiles.map((node) => (
-                <button
-                  key={node.id}
-                  type="button"
-                  onClick={() => setSelectedNode(node.id)}
-                  title={node.id}
-                  className={`flex w-full items-center gap-2 rounded-md px-2 py-2 text-left transition ${
-                    selectedNode === node.id
-                      ? "bg-teal-400/10"
-                      : "hover:bg-[#102129]"
-                  }`}
-                >
-                  <span className="h-1.5 w-1.5 shrink-0 rounded-full bg-teal-400" />
+              <ChevronDown
+                size={14}
+                className={`text-slate-500 transition-transform ${
+                  showHotFiles ? "rotate-180" : ""
+                }`}
+              />
+            </button>
 
-                  <span className="min-w-0 flex-1 truncate text-xs text-slate-400">
-                    {node.data.label}
-                  </span>
+            {showHotFiles && (
+              <div className="mt-3 space-y-1">
+                {hotFiles.map((node) => (
+                  <button
+                    key={node.id}
+                    type="button"
+                    onClick={() => setSelectedNode(node.id)}
+                    title={node.id}
+                    className={`flex w-full items-center gap-2 rounded-md px-2 py-2 text-left transition ${
+                      selectedNode === node.id
+                        ? "bg-teal-400/10"
+                        : "hover:bg-[#102129]"
+                    }`}
+                  >
+                    <span className="h-1.5 w-1.5 shrink-0 rounded-full bg-teal-400" />
 
-                  <span className="text-[10px] text-slate-500">
-                    {node.connectionCount}
-                  </span>
-                </button>
-              ))}
-            </div>
+                    <span className="min-w-0 flex-1 truncate text-xs text-slate-400">
+                      {node.data.label}
+                    </span>
+
+                    <span className="text-[10px] text-slate-500">
+                      {node.connectionCount}
+                    </span>
+                  </button>
+                ))}
+              </div>
+            )}
           </div>
 
           {/* Dependency Insights */}
           <div className="border-t border-[#1c343d] p-4">
-            <h3 className="mb-3 text-[10px] font-semibold uppercase tracking-[0.16em] text-slate-500">
-              Dependency Insights
-            </h3>
+            <button
+              type="button"
+              onClick={() => setShowDependencyInsights((prev) => !prev)}
+              className="flex w-full items-center justify-between"
+            >
+              <h3 className="text-[10px] font-semibold uppercase tracking-[0.16em] text-slate-500">
+                Dependency Insights
+              </h3>
 
-            <div className="space-y-3">
-              {/* Most Dependencies */}
-              <button
-                type="button"
-                disabled={!dependencyInsights.mostDependencies}
-                onClick={() =>
-                  dependencyInsights.mostDependencies &&
-                  setSelectedNode(dependencyInsights.mostDependencies.id)
-                }
-                className="w-full rounded-md border border-[#25404a] bg-[#071117] p-3 text-left transition hover:border-teal-400/40"
-              >
-                <span className="block text-[10px] text-slate-500">
-                  Most Dependencies
-                </span>
+              <ChevronDown
+                size={14}
+                className={`text-slate-500 transition-transform ${
+                  showDependencyInsights ? "rotate-180" : ""
+                }`}
+              />
+            </button>
 
-                <span className="mt-1 block truncate text-xs font-medium text-teal-300">
-                  {dependencyInsights.mostDependencies?.label || "No files"}
-                </span>
-
-                <span className="mt-1 block text-[10px] text-slate-500">
-                  {dependencyInsights.mostDependencies?.outgoingCount || 0}{" "}
-                  outgoing connections
-                </span>
-              </button>
-
-              {/* Most Imported */}
-              <button
-                type="button"
-                disabled={!dependencyInsights.mostImported}
-                onClick={() =>
-                  dependencyInsights.mostImported &&
-                  setSelectedNode(dependencyInsights.mostImported.id)
-                }
-                className="w-full rounded-md border border-[#25404a] bg-[#071117] p-3 text-left transition hover:border-teal-400/40"
-              >
-                <span className="block text-[10px] text-slate-500">
-                  Most Imported
-                </span>
-
-                <span className="mt-1 block truncate text-xs font-medium text-teal-300">
-                  {dependencyInsights.mostImported?.label || "No files"}
-                </span>
-
-                <span className="mt-1 block text-[10px] text-slate-500">
-                  {dependencyInsights.mostImported?.incomingCount || 0} incoming
-                  connections
-                </span>
-              </button>
-
-              {/* Isolated Files */}
-              {/* Isolated Files */}
-              <div className="rounded-md border border-[#25404a] bg-[#071117] p-3">
+            {showDependencyInsights && (
+              <div className="mt-3 space-y-3">
+                {/* Most Dependencies */}
                 <button
                   type="button"
-                  onClick={() => setShowIsolatedFiles((prev) => !prev)}
-                  disabled={dependencyInsights.isolatedFiles.length === 0}
-                  className="w-full text-left"
+                  disabled={!dependencyInsights.mostDependencies}
+                  onClick={() =>
+                    dependencyInsights.mostDependencies &&
+                    setSelectedNode(dependencyInsights.mostDependencies.id)
+                  }
+                  className="w-full rounded-md border border-[#25404a] bg-[#071117] p-3 text-left transition hover:border-teal-400/40"
                 >
                   <span className="block text-[10px] text-slate-500">
-                    Isolated Files
+                    Most Dependencies
                   </span>
 
-                  <span className="mt-1 block text-lg font-semibold text-white">
-                    {dependencyInsights.isolatedFiles.length}
+                  <span className="mt-1 block truncate text-xs font-medium text-teal-300">
+                    {dependencyInsights.mostDependencies?.label || "No files"}
                   </span>
 
                   <span className="mt-1 block text-[10px] text-slate-500">
-                    {showIsolatedFiles
-                      ? "Hide isolated files"
-                      : "View isolated files"}
+                    {dependencyInsights.mostDependencies?.outgoingCount || 0}{" "}
+                    outgoing connections
                   </span>
                 </button>
 
-                {showIsolatedFiles && (
-                  <div className="mt-3 space-y-2 border-t border-[#25404a] pt-3">
-                    {dependencyInsights.isolatedFiles.map((file) => (
-                      <button
-                        key={file.id}
-                        type="button"
-                        onClick={() => setSelectedNode(file.id)}
-                        className="block w-full truncate rounded border border-[#25404a] px-2 py-2 text-left text-xs text-teal-300 hover:border-teal-400/40"
-                      >
-                        {file.label}
-                      </button>
-                    ))}
-                  </div>
-                )}
+                {/* Most Imported */}
+                <button
+                  type="button"
+                  disabled={!dependencyInsights.mostImported}
+                  onClick={() =>
+                    dependencyInsights.mostImported &&
+                    setSelectedNode(dependencyInsights.mostImported.id)
+                  }
+                  className="w-full rounded-md border border-[#25404a] bg-[#071117] p-3 text-left transition hover:border-teal-400/40"
+                >
+                  <span className="block text-[10px] text-slate-500">
+                    Most Imported
+                  </span>
+
+                  <span className="mt-1 block truncate text-xs font-medium text-teal-300">
+                    {dependencyInsights.mostImported?.label || "No files"}
+                  </span>
+
+                  <span className="mt-1 block text-[10px] text-slate-500">
+                    {dependencyInsights.mostImported?.incomingCount || 0}{" "}
+                    incoming connections
+                  </span>
+                </button>
+
+                {/* Isolated Files */}
+                <div className="rounded-md border border-[#25404a] bg-[#071117] p-3">
+                  <button
+                    type="button"
+                    onClick={() => setShowIsolatedFiles((prev) => !prev)}
+                    disabled={dependencyInsights.isolatedFiles.length === 0}
+                    className="w-full text-left"
+                  >
+                    <span className="block text-[10px] text-slate-500">
+                      Isolated Files
+                    </span>
+
+                    <span className="mt-1 block text-lg font-semibold text-white">
+                      {dependencyInsights.isolatedFiles.length}
+                    </span>
+
+                    <span className="mt-1 block text-[10px] text-slate-500">
+                      {showIsolatedFiles
+                        ? "Hide isolated files"
+                        : "View isolated files"}
+                    </span>
+                  </button>
+
+                  {showIsolatedFiles && (
+                    <div className="mt-3 space-y-2 border-t border-[#25404a] pt-3">
+                      {dependencyInsights.isolatedFiles.map((file) => (
+                        <button
+                          key={file.id}
+                          type="button"
+                          onClick={() => setSelectedNode(file.id)}
+                          className="block w-full truncate rounded border border-[#25404a] px-2 py-2 text-left text-xs text-teal-300 hover:border-teal-400/40"
+                        >
+                          {file.label}
+                        </button>
+                      ))}
+                    </div>
+                  )}
+                </div>
               </div>
-            </div>
+            )}
           </div>
         </aside>
 
@@ -592,7 +667,7 @@ function DependencyGraph({ nodes = [], edges = [], files = [] }) {
               </p>
             </div>
           ) : (
-            <div className="h-[560px] min-w-0 bg-[#060d12]">
+            <div className="h-[70vh] min-h-[560px] min-w-0 bg-[#060d12]">
               <ReactFlow
                 nodes={graphNodes}
                 edges={graphEdges}
@@ -609,44 +684,9 @@ function DependencyGraph({ nodes = [], edges = [], files = [] }) {
                 <Background color="#19323b" gap={24} size={1} />
 
                 <Controls className="!overflow-hidden !rounded-lg !border !border-[#25404a] !bg-[#0b1a20] [&>button]:!border-[#25404a] [&>button]:!bg-[#0b1a20] [&>button]:!fill-teal-300" />
-
-                <MiniMap
-                  nodeColor={(node) =>
-                    node.id === selectedNode ? "#5eead4" : "#178f88"
-                  }
-                  maskColor="rgba(3, 10, 14, 0.45)"
-                  style={{
-                    width: 140,
-                    height: 90,
-                    background: "#0a171d",
-                    border: "1px solid #25404a",
-                    borderRadius: "8px",
-                  }}
-                />
               </ReactFlow>
             </div>
           )}
-
-          <div className="flex flex-wrap items-center gap-x-4 gap-y-2 border-t border-[#1c343d] px-4 py-3">
-            <span className="text-[10px] uppercase tracking-wider text-slate-500">
-              Legend
-            </span>
-
-            <span className="flex items-center gap-1.5 text-[10px] text-slate-400">
-              <span className="h-2 w-2 rounded-full bg-teal-300" />
-              Selected file
-            </span>
-
-            <span className="flex items-center gap-1.5 text-[10px] text-slate-400">
-              <span className="h-2 w-2 rounded-full bg-teal-700" />
-              File node
-            </span>
-
-            <span className="flex items-center gap-1.5 text-[10px] text-slate-400">
-              <span className="h-0.5 w-4 bg-teal-400" />
-              Import relationship
-            </span>
-          </div>
         </main>
 
         {/* RIGHT PANEL: FILE INSPECTOR */}
@@ -696,117 +736,175 @@ function DependencyGraph({ nodes = [], edges = [], files = [] }) {
               </div>
 
               {/* Imports */}
-              <div>
-                <div className="mb-2 flex items-center justify-between">
-                  <h4 className="text-[10px] font-semibold uppercase tracking-[0.15em] text-slate-400">
-                    Imports
-                  </h4>
+              <div className="rounded-lg border border-[#1c343d] bg-[#071117] p-3">
+                <button
+                  type="button"
+                  onClick={() =>
+                    setExpandedSection((prev) =>
+                      prev === "imports" ? null : "imports",
+                    )
+                  }
+                  className="flex w-full items-center justify-between"
+                >
+                  <div className="flex items-center gap-2">
+                    <h4 className="text-[10px] font-semibold uppercase tracking-[0.15em] text-slate-400">
+                      Imports
+                    </h4>
 
-                  <span className="rounded border border-teal-400/20 bg-teal-400/5 px-2 py-0.5 text-[10px] text-teal-300">
-                    {selectedFileImports.length}
-                  </span>
-                </div>
+                    <span className="rounded border border-teal-400/20 bg-teal-400/5 px-2 py-0.5 text-[10px] text-teal-300">
+                      {selectedFileImports.length}
+                    </span>
+                  </div>
 
-                <div className="space-y-1.5">
-                  {selectedFileImports.length === 0 ? (
-                    <p className="rounded-md border border-[#1c343d] bg-[#071117] p-3 text-[10px] leading-5 text-slate-500">
-                      No internal files imported.
-                    </p>
-                  ) : (
-                    selectedFileImports.map((edge, index) => (
-                      <button
-                        key={`${edge.source}-${edge.target}-${index}`}
-                        type="button"
-                        onClick={() => setSelectedNode(edge.target)}
-                        title={edge.target}
-                        className="w-full rounded-md border border-[#1c343d] bg-[#071117] p-2.5 text-left transition hover:border-teal-400/30 hover:bg-[#0c2026]"
-                      >
-                        <span className="mb-1 block text-[10px] text-teal-300">
-                          → imports
-                        </span>
+                  <ChevronDown
+                    size={14}
+                    className={`text-slate-500 transition-transform ${
+                      expandedSection === "imports" ? "rotate-180" : ""
+                    }`}
+                  />
+                </button>
 
-                        <span className="block break-all text-[10px] leading-4 text-slate-300">
-                          {edge.target}
-                        </span>
-                      </button>
-                    ))
-                  )}
-                </div>
+                {expandedSection === "imports" && (
+                  <div className="mt-3 space-y-1.5">
+                    {selectedFileImports.length === 0 ? (
+                      <p className="text-[10px] leading-5 text-slate-500">
+                        No internal files imported.
+                      </p>
+                    ) : (
+                      selectedFileImports.map((edge, index) => (
+                        <button
+                          key={`${edge.source}-${edge.target}-${index}`}
+                          type="button"
+                          onClick={() => setSelectedNode(edge.target)}
+                          title={edge.target}
+                          className="w-full rounded-md border border-[#1c343d] bg-[#091820] p-2.5 text-left transition hover:border-teal-400/30 hover:bg-[#0c2026]"
+                        >
+                          <span className="mb-1 block text-[10px] text-teal-300">
+                            → imports
+                          </span>
+                          <span className="block break-all text-[10px] leading-4 text-slate-300">
+                            {edge.target}
+                          </span>
+                        </button>
+                      ))
+                    )}
+                  </div>
+                )}
               </div>
 
               {/* Imported By */}
-              <div>
-                <div className="mb-2 flex items-center justify-between">
-                  <h4 className="text-[10px] font-semibold uppercase tracking-[0.15em] text-slate-400">
-                    Imported by
-                  </h4>
+              <div className="rounded-lg border border-[#1c343d] bg-[#071117] p-3">
+                <button
+                  type="button"
+                  onClick={() =>
+                    setExpandedSection((prev) =>
+                      prev === "importedBy" ? null : "importedBy",
+                    )
+                  }
+                  className="flex w-full items-center justify-between"
+                >
+                  <div className="flex items-center gap-2">
+                    <h4 className="text-[10px] font-semibold uppercase tracking-[0.15em] text-slate-400">
+                      Imported By
+                    </h4>
 
-                  <span className="rounded border border-teal-400/20 bg-teal-400/5 px-2 py-0.5 text-[10px] text-teal-300">
-                    {selectedFileImportedBy.length}
-                  </span>
-                </div>
+                    <span className="rounded border border-teal-400/20 bg-teal-400/5 px-2 py-0.5 text-[10px] text-teal-300">
+                      {selectedFileImportedBy.length}
+                    </span>
+                  </div>
 
-                <div className="space-y-1.5">
-                  {selectedFileImportedBy.length === 0 ? (
-                    <p className="rounded-md border border-[#1c343d] bg-[#071117] p-3 text-[10px] leading-5 text-slate-500">
-                      No other files import this file.
-                    </p>
-                  ) : (
-                    selectedFileImportedBy.map((edge, index) => (
-                      <button
-                        key={`${edge.source}-${edge.target}-${index}`}
-                        type="button"
-                        onClick={() => setSelectedNode(edge.source)}
-                        title={edge.source}
-                        className="w-full rounded-md border border-[#1c343d] bg-[#071117] p-2.5 text-left transition hover:border-teal-400/30 hover:bg-[#0c2026]"
-                      >
-                        <span className="mb-1 block text-[10px] text-teal-300">
-                          ← imported by
-                        </span>
+                  <ChevronDown
+                    size={14}
+                    className={`text-slate-500 transition-transform ${
+                      expandedSection === "importedBy" ? "rotate-180" : ""
+                    }`}
+                  />
+                </button>
 
-                        <span className="block break-all text-[10px] leading-4 text-slate-300">
-                          {edge.source}
-                        </span>
-                      </button>
-                    ))
-                  )}
-                </div>
+                {expandedSection === "importedBy" && (
+                  <div className="mt-3 space-y-1.5">
+                    {selectedFileImportedBy.length === 0 ? (
+                      <p className="text-[10px] leading-5 text-slate-500">
+                        No other files import this file.
+                      </p>
+                    ) : (
+                      selectedFileImportedBy.map((edge, index) => (
+                        <button
+                          key={`${edge.source}-${edge.target}-${index}`}
+                          type="button"
+                          onClick={() => setSelectedNode(edge.source)}
+                          title={edge.source}
+                          className="w-full rounded-md border border-[#1c343d] bg-[#091820] p-2.5 text-left transition hover:border-teal-400/30 hover:bg-[#0c2026]"
+                        >
+                          <span className="mb-1 block text-[10px] text-teal-300">
+                            ← imported by
+                          </span>
+                          <span className="block break-all text-[10px] leading-4 text-slate-300">
+                            {edge.source}
+                          </span>
+                        </button>
+                      ))
+                    )}
+                  </div>
+                )}
               </div>
+
               <div>
-                <div className="mb-2 flex items-center justify-between">
-                  <h4 className="text-[10px] font-semibold uppercase tracking-[0.15em] text-slate-400">
-                    Exports
-                  </h4>
+                <div className="rounded-lg border border-[#1c343d] bg-[#071117] p-3">
+                  <button
+                    type="button"
+                    onClick={() =>
+                      setExpandedSection((prev) =>
+                        prev === "exports" ? null : "exports",
+                      )
+                    }
+                    className="flex w-full items-center justify-between"
+                  >
+                    <div className="flex items-center gap-2">
+                      <h4 className="text-[10px] font-semibold uppercase tracking-[0.15em] text-slate-400">
+                        Exports
+                      </h4>
 
-                  <span className="rounded border border-teal-400/20 bg-teal-400/5 px-2 py-0.5 text-[10px] text-teal-300">
-                    {selectedFile.exports?.length || 0}
-                  </span>
-                </div>
+                      <span className="rounded border border-teal-400/20 bg-teal-400/5 px-2 py-0.5 text-[10px] text-teal-300">
+                        {selectedFile.exports?.length || 0}
+                      </span>
+                    </div>
 
-                <div className="space-y-1.5">
-                  {!selectedFile.exports?.length ? (
-                    <p className="rounded-md border border-[#1c343d] bg-[#071117] p-3 text-[10px] leading-5 text-slate-500">
-                      No exports found in this file.
-                    </p>
-                  ) : (
-                    selectedFile.exports.map((item, index) => (
-                      <div
-                        key={index}
-                        className="rounded-md border border-[#1c343d] bg-[#071117] p-2.5"
-                      >
-                        <span className="mb-1 block text-[10px] text-teal-300">
-                          ↑ exported
-                        </span>
+                    <ChevronDown
+                      size={14}
+                      className={`text-slate-500 transition-transform ${
+                        expandedSection === "exports" ? "rotate-180" : ""
+                      }`}
+                    />
+                  </button>
 
-                        <span className="block break-all text-[10px] leading-4 text-slate-300">
-                          {typeof item === "string"
-                            ? item
-                            : item.name ||
-                              item.exportedName ||
-                              JSON.stringify(item)}
-                        </span>
-                      </div>
-                    ))
+                  {expandedSection === "exports" && (
+                    <div className="mt-3 space-y-1.5">
+                      {!selectedFile.exports?.length ? (
+                        <p className="text-[10px] leading-5 text-slate-500">
+                          No exports found in this file.
+                        </p>
+                      ) : (
+                        selectedFile.exports.map((item, index) => (
+                          <div
+                            key={index}
+                            className="rounded-md border border-[#1c343d] bg-[#091820] p-2.5"
+                          >
+                            <span className="mb-1 block text-[10px] text-teal-300">
+                              ↑ exported
+                            </span>
+
+                            <span className="block break-all text-[10px] leading-4 text-slate-300">
+                              {typeof item === "string"
+                                ? item
+                                : item.name ||
+                                  item.exportedName ||
+                                  JSON.stringify(item)}
+                            </span>
+                          </div>
+                        ))
+                      )}
+                    </div>
                   )}
                 </div>
               </div>

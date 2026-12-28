@@ -50,6 +50,12 @@ async function scanDriectroies(driectroyPath, rootPath, results) {
       try {
         const sourceCode = await fs.readFile(fullPath, "utf-8");
         const structure = analyzeJavaScriptSource(sourceCode, extension);
+        if (structure.imports.length > 0) {
+    console.log("IMPORT DEBUG:", {
+      file: relativePath,
+       imports: structure.imports,
+    });
+   }
         Object.assign(fileResult, structure);
       } catch (error) {
         fileResult.analysisError = error.message;

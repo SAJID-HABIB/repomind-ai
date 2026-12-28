@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useRef, useState } from "react";
 import analyzeSelectedFiles, {
   analyzeGitHubRepository,
 } from "../api/analyzer.api";
@@ -10,12 +10,15 @@ function useProjectAnalysis({
   setCurrentPage,
   setExpandedFile,
 }) {
+const localScanLock = useRef(false);
   const [isLocalScanning, setIsLocalScanning] = useState(false);
   const [isGitHubScanning, setIsGitHubScanning] = useState(false);
   const [localScanError, setLocalScanError] = useState("");
   const [githubScanError, setGithubScanError] = useState("");
 
   const handleScanProject = async () => {
+    if (localScanLock.current) return;
+localScanLock.current = true;
     if (selectedFiles.length === 0) {
       setLocalScanError("Please select a project folder first.");
       return;
@@ -75,8 +78,9 @@ function useProjectAnalysis({
         error.message || "Something went wrong during scanning.",
       );
     } finally {
-      setIsLocalScanning(false);
-    }
+  setIsLocalScanning(false);
+  localScanLock.current = false;
+}
   };
 
   const handleScanGitHubRepository = async (repositoryUrl) => {

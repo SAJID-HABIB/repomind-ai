@@ -34,7 +34,12 @@ async function analyzeRepositoryController(req, res) {
       result.repositoryName = repositoryName;
       const { previousSnapshot, currentSnapshot } =
         await createRepositorySnapshot(result);
-
+        console.log("SELECTED FILES SNAPSHOT INPUT:", {
+  repositoryName: result.repositoryName,
+  filesCount: result.files?.length,
+  sourceFilesCount: result.sourceFiles?.length,
+  firstSourceFile: result.sourceFiles?.[0]?.path,
+});
       const changes = previousSnapshot
         ? detectRepositoryChanges(previousSnapshot, currentSnapshot)
         : null;
@@ -58,6 +63,12 @@ async function analyzeRepositoryController(req, res) {
       });
       const { previousSnapshot, currentSnapshot } =
         await createRepositorySnapshot(result);
+        console.log("SNAPSHOT DEBUG:", {
+  repositoryName,
+  previousSnapshotExists: Boolean(previousSnapshot),
+  previousFiles: Object.keys(previousSnapshot?.files || {}).length,
+  currentFiles: Object.keys(currentSnapshot?.files || {}).length,
+});
       const changes = previousSnapshot
         ? detectRepositoryChanges(previousSnapshot, currentSnapshot)
         : null;

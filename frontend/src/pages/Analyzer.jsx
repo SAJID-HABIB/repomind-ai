@@ -1,4 +1,4 @@
-import { useState, useEffect, useRef, useCallback } from "react";
+import { useState, useRef, useCallback } from "react";
 import useProjectFiles from "../modules/analyzer/hooks/useProjectFiles";
 import useProjectAnalysis from "../modules/analyzer/hooks/useProjectAnalysis";
 import AnalyzeLocalFolder from "../modules/analyzer/components/AnalyzeLocalFolder";
@@ -16,7 +16,6 @@ function Analyzer() {
   } = useRepositoryContext();
   const { selectedFiles, selectedFolderName, handleFolderChange } =
     useProjectFiles();
-  const monitoringEnabledRef = useRef(false);
   const [currentPage, setCurrentPage] = useState(1);
   const [searchQuery, setSearchQuery] = useState("");
   const [expandedFile, setExpandedFile] = useState(null);
@@ -91,7 +90,6 @@ function Analyzer() {
       },
       scanOutput,
     );
-    monitoringEnabledRef.current = true;
   };
 
   const handleScanGitHubRepository = async (repositoryUrl) => {
@@ -125,32 +123,6 @@ function Analyzer() {
       scanOutput,
     );
   };
-  useEffect(() => {
-    if (!monitoringEnabledRef.current || selectedFiles.length === 0) {
-      return;
-    }
-
-    const timeout = setTimeout(async () => {
-      console.log("File changes detected. Re-analyzing repository...");
-
-      const scanOutput = await scanLocalProject();
-
-      if (!scanOutput) return;
-
-      saveRepository(
-        {
-          name: selectedFolderName,
-          source: "local",
-          identifier: selectedFolderName,
-        },
-        scanOutput,
-      );
-
-      console.log("Repository analysis updated automatically.");
-    }, 1500);
-
-    return () => clearTimeout(timeout);
-  }, [selectedFiles, scanLocalProject, selectedFolderName, saveRepository]);
   const analysisResult = selectedRepository?.analysisResult || null;
 
   const files = analysisResult?.files || [];

@@ -5,6 +5,7 @@ function AnalyzeLocalFolder({
   handleScanProject,
   isScanning,
   scanError,
+  isLocalScanning,
 }) {
   return (
     <section className="min-w-0 rounded-2xl border border-slate-800 bg-slate-900 p-4 sm:p-6">
@@ -18,6 +19,7 @@ function AnalyzeLocalFolder({
         <button
           type="button"
           onClick={handleFolderChange}
+          disabled={isLocalScanning}
           className="inline-block cursor-pointer rounded-xl bg-blue-600 px-5 py-3 text-sm font-medium text-white transition hover:bg-blue-500"
         >
           📁 Browse Folder

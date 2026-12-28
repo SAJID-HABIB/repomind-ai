@@ -1,4 +1,5 @@
 import path from "node:path";
+import { resolveLocalDependency } from "./dependency.service.js";
 import { resolveClassInheritance } from "./classInheritance.service.js";
 import {
   buildDependencyGraph,
@@ -95,6 +96,27 @@ async function analyzeSelectedFiles(selectedFiles) {
   if (files.length === 0) {
     throw new Error("No supported files were found for analysis.");
   }
+  const filePaths = new Set(files.map((file) => file.file));
+
+for (const file of files) {
+  file.dependencies = [];
+
+  if (!Array.isArray(file.imports)) {
+    continue;
+  }
+
+  for (const importSource of file.imports) {
+    const dependency = resolveLocalDependency(
+      file.file,
+      importSource,
+      filePaths,
+    );
+
+    if (dependency && !file.dependencies.includes(dependency)) {
+      file.dependencies.push(dependency);
+    }
+  }
+}
   resolveClassInheritance(files);
   const { nodes, edges } = buildDependencyGraph(files);
 
