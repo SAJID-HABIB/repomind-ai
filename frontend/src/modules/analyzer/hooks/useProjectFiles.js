@@ -1,14 +1,17 @@
-
-import { useState, useRef, useEffect } from "react";
+import { useState, useRef, useEffect, useCallback } from "react";
 
 function useProjectFiles() {
   const [selectedFiles, setSelectedFiles] = useState([]);
   const [selectedFolderName, setSelectedFolderName] = useState("");
   const [folderAccessGranted, setFolderAccessGranted] = useState(false);
-
+  const [fileChanges, setFileChanges] = useState({
+    added: [],
+    modified: [],
+    deleted: [],
+  });
   const directoryHandleRef = useRef(null);
   const signatureRef = useRef("");
-
+  const previousFilesRef = useRef(new Map());
   const excludedFolders = new Set([
     "node_modules",
     ".git",
@@ -23,8 +26,9 @@ function useProjectFiles() {
 
   function getSignature(files) {
     return files
-      .map((file) =>
-        `${file.webkitRelativePath}:${file.size}:${file.lastModified}`,
+      .map(
+        (file) =>
+          `${file.webkitRelativePath}:${file.size}:${file.lastModified}`,
       )
       .sort()
       .join("|");
@@ -64,7 +68,18 @@ function useProjectFiles() {
       directoryHandleRef.current = directoryHandle;
 
       const files = await readDirectory(directoryHandle);
+      previousFilesRef.current = new Map(
+        files.map((file) => [
+          file.webkitRelativePath,
+          `${file.size}:${file.lastModified}`,
+        ]),
+      );
 
+      setFileChanges({
+        added: [],
+        modified: [],
+        deleted: [],
+      });
       signatureRef.current = getSignature(files);
 
       setSelectedFiles(files);
@@ -76,32 +91,70 @@ function useProjectFiles() {
       }
     }
   };
-
+  const clearFileChanges = useCallback(() => {
+    setFileChanges({
+      added: [],
+      modified: [],
+      deleted: [],
+    });
+  }, []);
   useEffect(() => {
+    console.log("MONITOR EFFECT:", {
+      folderAccessGranted,
+      selectedFolder: directoryHandleRef.current?.name,
+    });
+
     if (!folderAccessGranted) return;
 
     let checking = false;
-
     const interval = setInterval(async () => {
       if (checking || !directoryHandleRef.current) return;
-
       checking = true;
-
       try {
-        const permission =
-          await directoryHandleRef.current.queryPermission({
-            mode: "read",
-          });
-
-        if (permission !== "granted") return;
-
+        const permission = await directoryHandleRef.current.queryPermission({
+          mode: "read",
+        });
+        if (permission !== "granted") {
+          console.warn("Folder read permission is not granted:", permission);
+          return;
+        }
+        console.log("MONITORING SCAN STARTED");
         const files = await readDirectory(directoryHandleRef.current);
-        const newSignature = getSignature(files);
+        const previousFiles = previousFilesRef.current;
 
-        if (newSignature !== signatureRef.current) {
-          signatureRef.current = newSignature;
+        const currentFilesMap = new Map(
+          files.map((file) => [
+            file.webkitRelativePath,
+            `${file.size}:${file.lastModified}`,
+          ]),
+        );
+        const added = [];
+        const modified = [];
+        const deleted = [];
+        files.forEach((file) => {
+          const oldSignature = previousFiles.get(file.webkitRelativePath);
+          const newSignature = `${file.size}:${file.lastModified}`;
+
+          if (!oldSignature) {
+            added.push(file);
+          } else if (oldSignature !== newSignature) {
+            modified.push(file);
+          }
+        });
+        previousFiles.forEach((_, filePath) => {
+          if (!currentFilesMap.has(filePath)) {
+            deleted.push(filePath);
+          }
+        });
+        if (added.length || modified.length || deleted.length) {
+          console.log("FILE CHANGES DETECTED:", {
+            added: added.map((file) => file.webkitRelativePath),
+            modified: modified.map((file) => file.webkitRelativePath),
+            deleted,
+          });
+          setFileChanges({ added, modified, deleted });
+          previousFilesRef.current = currentFilesMap;
           setSelectedFiles(files);
-          console.log("Repository changes detected.");
         }
       } catch (error) {
         console.error("Folder monitoring error:", error);
@@ -117,8 +170,9 @@ function useProjectFiles() {
     selectedFiles,
     selectedFolderName,
     folderAccessGranted,
+    fileChanges,
+    clearFileChanges,
     handleFolderChange,
   };
 }
-
 export default useProjectFiles;

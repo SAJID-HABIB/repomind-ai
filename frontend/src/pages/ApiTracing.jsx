@@ -1000,17 +1000,34 @@ function ApiTracing({ sourceFiles = [] }) {
                                         {/* Database Details */}
                                         <div className="mt-4 space-y-4 border-t border-slate-700 pt-4">
                                           {flow.executionFlow?.map(
-                                            (execution, executionIndex) => (
-                                              <div key={executionIndex}>
-                                                <p className="text-xs text-slate-500">
-                                                  Route {executionIndex + 1}{" "}
-                                                  Database Operations
-                                                </p>
+                                            (execution, executionIndex) => {
+                                              const services =
+                                                execution.services || [];
+                                              const databaseServices =
+                                                services.filter(
+                                                  (service) =>
+                                                    service.databaseCalls
+                                                      ?.length > 0,
+                                                );
 
-                                                {execution.services?.length >
-                                                0 ? (
-                                                  <>
-                                                    {execution.services.map(
+                                              const totalDatabaseCalls =
+                                                databaseServices.reduce(
+                                                  (total, service) =>
+                                                    total +
+                                                    service.databaseCalls
+                                                      .length,
+                                                  0,
+                                                );
+
+                                              return (
+                                                <div key={executionIndex}>
+                                                  <p className="text-xs text-slate-500">
+                                                    Route {executionIndex + 1}{" "}
+                                                    Database Operations
+                                                  </p>
+
+                                                  {totalDatabaseCalls > 0 ? (
+                                                    databaseServices.map(
                                                       (
                                                         service,
                                                         serviceIndex,
@@ -1019,107 +1036,85 @@ function ApiTracing({ sourceFiles = [] }) {
                                                           key={serviceIndex}
                                                           className="mt-3"
                                                         >
-                                                          {service.databaseCalls
-                                                            ?.length > 0 ? (
-                                                            service.databaseCalls.map(
-                                                              (
-                                                                databaseCall,
-                                                                callIndex,
-                                                              ) => (
-                                                                <div
-                                                                  key={
-                                                                    callIndex
+                                                          {service.databaseCalls.map(
+                                                            (
+                                                              databaseCall,
+                                                              callIndex,
+                                                            ) => (
+                                                              <div
+                                                                key={callIndex}
+                                                                className="mt-2 rounded-lg border border-orange-500/20 bg-slate-900/50 p-3"
+                                                              >
+                                                                <p className="text-sm font-semibold text-orange-400">
+                                                                  {databaseCall.model ||
+                                                                    "Unknown Model"}
+                                                                </p>
+
+                                                                <p className="mt-1 text-xs text-slate-400">
+                                                                  Service
+                                                                  Database
+                                                                  Calls:{" "}
+                                                                  {
+                                                                    service
+                                                                      .databaseCalls
+                                                                      .length
                                                                   }
-                                                                  className="mt-2 rounded-lg border border-orange-500/20 bg-slate-900/50 p-3"
-                                                                >
-                                                                  <p className="text-sm font-semibold text-orange-400">
-                                                                    {databaseCall.model ||
-                                                                      "Unknown Model"}
-                                                                  </p>
-                                                                  <p className="mt-1 text-xs text-slate-400">
-                                                                    Service
-                                                                    Database
-                                                                    Calls:{" "}
-                                                                    {
-                                                                      service
-                                                                        .databaseCalls
-                                                                        .length
-                                                                    }
-                                                                  </p>
-                                                                  <p className="mt-2 text-xs text-slate-500">
-                                                                    Service Name
-                                                                  </p>
+                                                                </p>
 
-                                                                  <p className="mt-1 text-sm font-medium text-white">
-                                                                    {service
-                                                                      .service
-                                                                      ?.functionName ||
-                                                                      service.method ||
-                                                                      "Unknown Service"}
-                                                                  </p>
-                                                                  <p className="mt-2 text-xs text-slate-500">
-                                                                    Database
-                                                                    Operation
-                                                                  </p>
+                                                                <p className="mt-2 text-xs text-slate-500">
+                                                                  Service Name
+                                                                </p>
+                                                                <p className="mt-1 text-sm font-medium text-white">
+                                                                  {service
+                                                                    .service
+                                                                    ?.functionName ||
+                                                                    service.method ||
+                                                                    "Unknown Service"}
+                                                                </p>
 
-                                                                  <p className="mt-1 text-sm font-medium text-white">
-                                                                    {databaseCall.method ||
-                                                                      "Unknown"}
-                                                                  </p>
+                                                                <p className="mt-2 text-xs text-slate-500">
+                                                                  Database
+                                                                  Operation
+                                                                </p>
+                                                                <p className="mt-1 text-sm font-medium text-white">
+                                                                  {databaseCall.method ||
+                                                                    "Unknown"}
+                                                                </p>
 
-                                                                  <p className="mt-2 text-xs text-slate-500">
-                                                                    Source File
-                                                                  </p>
+                                                                <p className="mt-2 text-xs text-slate-500">
+                                                                  Source File
+                                                                </p>
+                                                                <p className="mt-1 break-all text-xs text-slate-300">
+                                                                  {service
+                                                                    .service
+                                                                    ?.sourceFile ||
+                                                                    service.sourceFile ||
+                                                                    "Unknown"}
+                                                                </p>
 
-                                                                  <p className="mt-1 break-all text-xs text-slate-300">
-                                                                    {service
-                                                                      .service
-                                                                      ?.sourceFile ||
-                                                                      service.sourceFile ||
-                                                                      "Unknown"}
-                                                                  </p>
-
-                                                                  <p className="mt-2 text-xs text-slate-500">
-                                                                    Line Number
-                                                                  </p>
-
-                                                                  <p className="mt-1 text-xs text-slate-300">
-                                                                    {databaseCall.line ??
-                                                                      "N/A"}
-                                                                  </p>
-                                                                </div>
-                                                              ),
-                                                            )
-                                                          ) : (
-                                                            <p className="mt-2 text-xs text-slate-500">
-                                                              No database calls
-                                                              found for this
-                                                              service.
-                                                            </p>
+                                                                <p className="mt-2 text-xs text-slate-500">
+                                                                  Line Number
+                                                                </p>
+                                                                <p className="mt-1 text-xs text-slate-300">
+                                                                  {databaseCall.line ??
+                                                                    "N/A"}
+                                                                </p>
+                                                              </div>
+                                                            ),
                                                           )}
                                                         </div>
                                                       ),
-                                                    )}
-
-                                                    {!execution.services.some(
-                                                      (service) =>
-                                                        service.databaseCalls
-                                                          ?.length > 0,
-                                                    ) && (
-                                                      <p className="mt-2 text-xs text-slate-500">
-                                                        No database operations
-                                                        detected for this route.
-                                                      </p>
-                                                    )}
-                                                  </>
-                                                ) : (
-                                                  <p className="mt-2 text-xs text-slate-500">
-                                                    No services detected for
-                                                    this route.
-                                                  </p>
-                                                )}
-                                              </div>
-                                            ),
+                                                    )
+                                                  ) : (
+                                                    <p className="mt-2 text-xs text-slate-500">
+                                                      {services.length === 0
+                                                        ? "No services detected for this route."
+                                                        : "No database operations detected for this route."}
+                                                    </p>
+                                                  )}
+                                                </div>
+                                              );
+                                            },
                                           )}
                                         </div>
                                       </div>

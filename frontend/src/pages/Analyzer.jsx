@@ -1,4 +1,4 @@
-import { useState, useRef, useCallback } from "react";
+import { useState, useEffect, useCallback } from "react";
 import useProjectFiles from "../modules/analyzer/hooks/useProjectFiles";
 import useProjectAnalysis from "../modules/analyzer/hooks/useProjectAnalysis";
 import AnalyzeLocalFolder from "../modules/analyzer/components/AnalyzeLocalFolder";
@@ -13,9 +13,15 @@ function Analyzer() {
     updateRepository,
     selectedRepository,
     selectRepository,
+    sendRepositoryFileEvent,
   } = useRepositoryContext();
-  const { selectedFiles, selectedFolderName, handleFolderChange } =
-    useProjectFiles();
+  const {
+    selectedFiles,
+    selectedFolderName,
+    handleFolderChange,
+    fileChanges,
+    clearFileChanges,
+  } = useProjectFiles();
   const [currentPage, setCurrentPage] = useState(1);
   const [searchQuery, setSearchQuery] = useState("");
   const [expandedFile, setExpandedFile] = useState(null);
@@ -34,7 +40,74 @@ function Analyzer() {
     setCurrentPage,
     setExpandedFile,
   });
+  useEffect(() => {}, [selectedRepository, repositories, selectedFolderName]);
+  useEffect(() => {
+    console.log("LIVE MONITOR DEBUG:", {
+      selectedRepository,
+      selectedRepositoryId: selectedRepository?.id,
+      selectedSource: selectedRepository?.source,
+      selectedIdentifier: selectedRepository?.identifier,
+      repositories,
+      selectedFolderName,
+    });
 
+    if (selectedRepository?.source !== "local") {
+      console.log("Selected repository is not local");
+      return;
+    }
+    console.log("Repository matching debug:", {
+      repositoryIdentifier: selectedRepository.identifier,
+      selectedFolderName,
+    });
+
+    const sendChanges = async () => {
+      try {
+        for (const file of fileChanges.added) {
+          sendRepositoryFileEvent({
+            event: "add",
+            repositoryName: selectedFolderName,
+            filePath: file.webkitRelativePath.split("/").slice(1).join("/"),
+            content: await file.text(),
+          });
+        }
+
+        for (const file of fileChanges.modified) {
+          sendRepositoryFileEvent({
+            event: "change",
+            repositoryName: selectedFolderName,
+            filePath: file.webkitRelativePath.split("/").slice(1).join("/"),
+            content: await file.text(),
+          });
+        }
+
+        for (const filePath of fileChanges.deleted) {
+          sendRepositoryFileEvent({
+            event: "unlink",
+            repositoryName: selectedFolderName,
+            filePath: filePath.split("/").slice(1).join("/"),
+          });
+        }
+      } catch (error) {
+        console.error("Failed to send repository changes:", error);
+      } finally {
+        clearFileChanges();
+      }
+    };
+
+    if (
+      fileChanges.added.length ||
+      fileChanges.modified.length ||
+      fileChanges.deleted.length
+    ) {
+      sendChanges();
+    }
+  }, [
+    fileChanges,
+    selectedRepository,
+    selectedFolderName,
+    sendRepositoryFileEvent,
+    clearFileChanges,
+  ]);
   const saveRepository = useCallback(
     (repositoryData, scanOutput) => {
       const { analysisResult, sourceFiles } = scanOutput;

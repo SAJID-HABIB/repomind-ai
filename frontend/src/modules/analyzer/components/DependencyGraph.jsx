@@ -79,7 +79,7 @@ function DependencyGraph({
   const [selectedNode, setSelectedNode] = useState(null);
   const [fileSearch, setFileSearch] = useState("");
   const [showIsolatedFiles, setShowIsolatedFiles] = useState(false);
-  const [showMoreLeft, setShowMoreLeft] = useState(false);
+  // const [showMoreLeft, setShowMoreLeft] = useState(false);
   const [showAllFiles, setShowAllFiles] = useState(false);
   const [expandedSection, setExpandedSection] = useState(null);
   const [showFileTypes, setShowFileTypes] = useState(true);

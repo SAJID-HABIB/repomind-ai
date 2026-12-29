@@ -23,58 +23,72 @@ io.on("connection", (socket) => {
 
   // Receive repository file events
   socket.on("repository:file-event", async (data) => {
-  try {
-    console.log("Repository File Event:", data);
+    try {
+      console.log("Repository File Event:", data);
 
-    // Only analyze added or modified files
-    if (!["add", "change"].includes(data.event)) {
-      return;
-    }
+      // Only analyze added or modified files
+      if (!["add", "change", "unlink"].includes(data.event)) return;
+      if (data.event === "unlink") {
+        io.emit("repository:file-analysis", {
+          success: true,
+          event: "unlink",
+          repositoryName: data.repositoryName,
+          filePath: data.filePath,
+        });
+        return;
+      }
+      // Current sample repository
+      const relativePath = path.normalize(data.filePath || "");
 
-    // Current sample repository
-    const repositoryRoot = path.resolve("sample-project");
+      if (
+        !data.repositoryName ||
+        !relativePath ||
+        path.isAbsolute(relativePath) ||
+        relativePath.split(/[\\/]/).includes("..")
+      ) {
+        return;
+      }
 
-    const absolutePath = path.resolve(data.filePath);
-    const relativePath = path.relative(repositoryRoot, absolutePath);
+      let content;
 
-    // Prevent paths outside the repository
-    if (
-      relativePath.startsWith("..") ||
-      path.isAbsolute(relativePath)
-    ) {
-      console.log("File is outside the repository.");
-      return;
-    }
+      if (typeof data.content === "string") {
+        content = data.content;
+      } else {
+        const repositoryRoot = path.resolve("sample-project");
+        const absolutePath = path.resolve(repositoryRoot, relativePath);
 
-    // Read updated file content
-    const content = await fs.readFile(absolutePath, "utf-8");
+        if (!absolutePath.startsWith(repositoryRoot + path.sep)) return;
 
-    // Reuse existing analyzer
-    const result = await analyzeSelectedFiles([
-      {
-        path: relativePath,
+        content = await fs.readFile(absolutePath, "utf-8");
+      }
+
+      // Reuse existing analyzer
+      const result = await analyzeSelectedFiles([
+        {
+          path: relativePath,
+          content,
+        },
+      ]);
+
+      console.log("Real-time File Analysis:", result);
+
+      io.emit("repository:file-analysis", {
+        success: true,
+        event: data.event,
+        repositoryName: data.repositoryName,
+        filePath: relativePath,
         content,
-      },
-    ]);
+        data: result,
+      });
+    } catch (error) {
+      console.error("Real-time Analysis Error:", error.message);
 
-    console.log("Real-time File Analysis:", result);
-
-    io.emit("repository:file-analysis", {
-      success: true,
-      event: data.event,
-      repositoryName: path.basename(repositoryRoot),
-  filePath: relativePath,
-      data: result,
-    });
-  } catch (error) {
-    console.error("Real-time Analysis Error:", error.message);
-
-    io.emit("repository:file-analysis", {
-      success: false,
-      message: error.message,
-    });
-  }
-});
+      io.emit("repository:file-analysis", {
+        success: false,
+        message: error.message,
+      });
+    }
+  });
   socket.on("disconnect", () => {
     console.log("Agent disconnected:", socket.id);
   });

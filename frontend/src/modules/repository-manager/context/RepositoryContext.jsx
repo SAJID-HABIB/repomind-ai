@@ -1,5 +1,5 @@
 import { io } from "socket.io-client";
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useCallback, useRef, useState } from "react";
 import RepositoryContext from "./repositoryContext";
 import useRepositories from "../hooks/useRepositories";
 
@@ -10,6 +10,7 @@ function RepositoryProvider({ children }) {
   const { repositories, removeRepository: removeStoredRepository } =
     repositoryStore;
   const repositoriesRef = useRef(repositories);
+  const socketRef = useRef(null);
   const [recentChanges, setRecentChanges] = useState([]);
 
   useEffect(() => {
@@ -27,7 +28,7 @@ function RepositoryProvider({ children }) {
 
   useEffect(() => {
     const socket = io("http://localhost:6002");
-
+    socketRef.current = socket;
     socket.on("connect", () => {
       console.log("Frontend connected to RepoMind AI backend:", socket.id);
     });
@@ -45,6 +46,7 @@ function RepositoryProvider({ children }) {
             id: `${Date.now()}-${payload.filePath}`,
             repositoryName: payload.repositoryName,
             filePath: payload.filePath,
+            event: payload.event,
             timestamp: new Date().toLocaleTimeString(),
           },
           ...previousChanges,
@@ -61,11 +63,52 @@ function RepositoryProvider({ children }) {
         return;
       }
 
+      const existingFiles = repository.analysisResult?.files || [];
+      
+      if (payload.event === "unlink") {
+        const updatedFiles = existingFiles.filter(
+          (file) => file.file !== payload.filePath,
+        );
+
+        const existingSourceFiles = repository.sourceFiles || [];
+
+        const sourceFileIndex = existingSourceFiles.findIndex(
+          (file) => file.path === payload.filePath,
+        );
+
+        let updatedSourceFiles = [...existingSourceFiles];
+
+        if (sourceFileIndex === -1) {
+          updatedSourceFiles.push({
+            path: payload.filePath,
+            content: payload.content,
+          });
+        } else {
+          updatedSourceFiles[sourceFileIndex] = {
+            ...updatedSourceFiles[sourceFileIndex],
+            content: payload.content,
+          };
+        }
+
+        repositoryStore.updateRepository(repository.id, {
+          status: "analyzed",
+          totalFiles,
+          lastAnalyzed: new Date().toLocaleString(),
+          sourceFiles: updatedSourceFiles,
+          analysisResult: {
+            ...repository.analysisResult,
+            totalFiles,
+            files: updatedFiles,
+            languageCounts,
+          },
+        });
+
+        return;
+      }
+
       const updatedFile = payload.data?.files?.[0];
 
       if (!updatedFile) return;
-
-      const existingFiles = repository.analysisResult?.files || [];
 
       const fileIndex = existingFiles.findIndex(
         (file) => file.file === payload.filePath,
@@ -140,7 +183,9 @@ function RepositoryProvider({ children }) {
       clearSelectedRepository();
     }
   };
-
+  const sendRepositoryFileEvent = useCallback((data) => {
+    socketRef.current?.emit("repository:file-event", data);
+  }, []);
   const value = {
     ...repositoryStore,
     recentChanges,
@@ -149,8 +194,8 @@ function RepositoryProvider({ children }) {
     selectedRepository,
     selectRepository,
     clearSelectedRepository,
+    sendRepositoryFileEvent,
   };
-
   return (
     <RepositoryContext.Provider value={value}>
       {children}
