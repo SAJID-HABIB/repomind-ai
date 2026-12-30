@@ -39,7 +39,15 @@ function useProjectFiles() {
 
     for await (const [name, handle] of directoryHandle.entries()) {
       if (handle.kind === "directory") {
-        if (excludedFolders.has(name)) continue;
+        const relativePath = basePath ? `${basePath}/${name}` : name;
+
+        if (
+          excludedFolders.has(name) ||
+          relativePath === "backend/storage" ||
+          relativePath.startsWith("backend/storage/")
+        ) {
+          continue;
+        }
 
         files.push(
           ...(await readDirectory(
@@ -84,6 +92,7 @@ function useProjectFiles() {
 
       setSelectedFiles(files);
       setSelectedFolderName(directoryHandle.name);
+      console.log("FOLDER SELECTED:", directoryHandle.name);
       setFolderAccessGranted(true);
     } catch (error) {
       if (error.name !== "AbortError") {

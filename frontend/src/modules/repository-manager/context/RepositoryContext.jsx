@@ -2,7 +2,6 @@ import { io } from "socket.io-client";
 import { useEffect, useCallback, useRef, useState } from "react";
 import RepositoryContext from "./repositoryContext";
 import useRepositories from "../hooks/useRepositories";
-
 const SELECTED_REPOSITORY_KEY = "repomind-selected-repository-id";
 
 function RepositoryProvider({ children }) {
@@ -20,22 +19,25 @@ function RepositoryProvider({ children }) {
   const [storedSelectedRepositoryId, setStoredSelectedRepositoryId] = useState(
     () => localStorage.getItem(SELECTED_REPOSITORY_KEY),
   );
-
+  console.log("PROVIDER REPOSITORIES:", repositories);
   const selectedRepository =
     repositories.find(
       (repository) => repository.id === storedSelectedRepositoryId,
     ) || null;
 
+  console.log("SELECTION DEBUG:", {
+    storedSelectedRepositoryId,
+    selectedRepository,
+    availableRepositoryIds: repositories.map((repo) => repo.id),
+  });
   useEffect(() => {
     const socket = io("http://localhost:6002");
     socketRef.current = socket;
     socket.on("connect", () => {
       console.log("Frontend connected to RepoMind AI backend:", socket.id);
     });
-
     socket.on("repository:file-analysis", (payload) => {
       console.log("Real-time analysis received:", payload);
-
       if (!payload.success) {
         console.error("Real-time analysis failed:", payload.message);
         return;
@@ -64,7 +66,7 @@ function RepositoryProvider({ children }) {
       }
 
       const existingFiles = repository.analysisResult?.files || [];
-      
+
       if (payload.event === "unlink") {
         const updatedFiles = existingFiles.filter(
           (file) => file.file !== payload.filePath,

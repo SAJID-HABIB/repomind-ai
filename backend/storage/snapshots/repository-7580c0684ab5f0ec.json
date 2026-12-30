@@ -3,18 +3,18 @@
   "repositoryName": "repomind-ai",
   "rootPath": null,
   "totalFiles": 114,
-  "createdAt": "2026-12-29T20:49:36.725Z",
+  "createdAt": "2026-12-30T20:49:49.156Z",
   "files": {
     "agent/index.js": {
       "hash": "60961b722d58750fa461928d278cca20cf992880b8836ec81dd24d8a1f9731c7",
       "language": "JavaScript"
     },
-    "frontend/src/components/dashboard/ProjectStatistics.jsx": {
-      "hash": "820827fc31e868c8bb25e5ab817dfdc21e6b01fb7185bfa4d0d1232f03c5b421",
-      "language": "JavaScript"
-    },
     "frontend/src/components/dashboard/StatCard.jsx": {
       "hash": "967a99199b6c5130e999f1fc3c9eccd6b1a605feab327521c630e62af2b0915d",
+      "language": "JavaScript"
+    },
+    "frontend/src/components/dashboard/ProjectStatistics.jsx": {
+      "hash": "820827fc31e868c8bb25e5ab817dfdc21e6b01fb7185bfa4d0d1232f03c5b421",
       "language": "JavaScript"
     },
     "frontend/src/components/dashboard/RecentProjects.jsx": {
@@ -45,12 +45,12 @@
       "hash": "fa6a9904d979d340ad3c67428606bfe1c60d470b107424e13e1d46e7fc81c345",
       "language": "JavaScript"
     },
-    "frontend/src/modules/repository-manager/components/AddRepositoryModal.jsx": {
-      "hash": "eada14695bc116d7ef4127707f2c35fec6bd58e0219cfe61a81ec068fb1a11f2",
-      "language": "JavaScript"
-    },
     "frontend/src/modules/repository-manager/components/RepositoryCard.jsx": {
       "hash": "0a1c2c8e691ffff3b33510fcc8857181ea740702b8a8ff48fa845e5cca5c6bda",
+      "language": "JavaScript"
+    },
+    "frontend/src/modules/repository-manager/components/AddRepositoryModal.jsx": {
+      "hash": "eada14695bc116d7ef4127707f2c35fec6bd58e0219cfe61a81ec068fb1a11f2",
       "language": "JavaScript"
     },
     "frontend/src/modules/repository-manager/utils/repository.utils.js": {
@@ -61,12 +61,12 @@
       "hash": "16c98fb2ee4dc7803e446e664f7a838972beec2b39fe8d817c19d3f56086956d",
       "language": "JavaScript"
     },
-    "frontend/src/modules/repository-manager/context/repositoryContext.js": {
-      "hash": "cb6ba7fe6ad35f54508256988f3b1000858a550e32e3f64329c262a3648e6c55",
+    "frontend/src/modules/repository-manager/context/RepositoryContext.jsx": {
+      "hash": "e58c08e1168144f5a0b851494ba4887608e608fc4983ff392e5599404db145fc",
       "language": "JavaScript"
     },
-    "frontend/src/modules/repository-manager/context/RepositoryContext.jsx": {
-      "hash": "21fddf0d3dc9d91c3e5bbea60680097e60be999ae4baf01857a08874a57c9c90",
+    "frontend/src/modules/repository-manager/context/repositoryContext.js": {
+      "hash": "cb6ba7fe6ad35f54508256988f3b1000858a550e32e3f64329c262a3648e6c55",
       "language": "JavaScript"
     },
     "frontend/src/modules/repository-manager/context/useRepositoryContext.js": {
@@ -85,12 +85,12 @@
       "hash": "ca69bd94d4311826f64238bc3463cc4c15f45919ee84ffef434126c8257b3dca",
       "language": "JavaScript"
     },
-    "frontend/src/modules/analyzer/components/DependencyGraph.jsx": {
-      "hash": "52b7ace862851933a62f5cd3ddac9758642178298df5b921f8df49c4632852e0",
-      "language": "JavaScript"
-    },
     "frontend/src/modules/analyzer/components/AnalyzeGitHubRepository.jsx": {
       "hash": "fa17aa6c46797c033f95f52f0406384da784b8cebaf13746e6e0e37ed41e5648",
+      "language": "JavaScript"
+    },
+    "frontend/src/modules/analyzer/components/DependencyGraph.jsx": {
+      "hash": "52b7ace862851933a62f5cd3ddac9758642178298df5b921f8df49c4632852e0",
       "language": "JavaScript"
     },
     "frontend/src/modules/analyzer/utils/analyzer.utils.js": {
@@ -101,12 +101,12 @@
       "hash": "c64f4ebc218073787ae870739f7519071801f732bae0e039703cc2af300dc7cd",
       "language": "JavaScript"
     },
-    "frontend/src/modules/analyzer/hooks/useProjectFiles.js": {
-      "hash": "68268d72e23d766065cb1afc4bd8a201e9823e71c9f76f1c978e163673a5443f",
-      "language": "JavaScript"
-    },
     "frontend/src/modules/analyzer/hooks/useProjectAnalysis.js": {
       "hash": "589a7994a129dd1678e170218d1460304da4991709b5c5edc967ad58f1db8237",
+      "language": "JavaScript"
+    },
+    "frontend/src/modules/analyzer/hooks/useProjectFiles.js": {
+      "hash": "9f3d18a1d1210a82499a49a8f7dd748a4a86e4fcc3416fb3c71c6aea97f50f16",
       "language": "JavaScript"
     },
     "frontend/src/modules/repository-snapshot/components/SnapshotDetails.jsx": {
@@ -117,12 +117,12 @@
       "hash": "8acad5423d83c4c8654cfa8a9b63f654ab53b5ba07e757d8d85ae759891c840c",
       "language": "JavaScript"
     },
-    "frontend/src/modules/change-detection/components/ChangedFilesList.jsx": {
-      "hash": "eb10df14eb5122f4dbdd31ac1bd0f30b4579b27991af2d5928a9c2467aeacb4a",
-      "language": "JavaScript"
-    },
     "frontend/src/modules/change-detection/components/ChangeSummary.jsx": {
       "hash": "fa4a6d1817afb37bcb5d7f19cdaefc2bf3531f10102d1853d8c57d7a00630507",
+      "language": "JavaScript"
+    },
+    "frontend/src/modules/change-detection/components/ChangedFilesList.jsx": {
+      "hash": "eb10df14eb5122f4dbdd31ac1bd0f30b4579b27991af2d5928a9c2467aeacb4a",
       "language": "JavaScript"
     },
     "frontend/src/pages/AIAssistant.jsx": {
@@ -138,19 +138,19 @@
       "language": "JavaScript"
     },
     "frontend/src/pages/Analyzer.jsx": {
-      "hash": "df44c4bfd3ccb72e4c45b34f4f36b9db3892c89dd48418445c4e4b4c7494da4f",
+      "hash": "8a9a4470b24e538bd435f24913926cf7066f830be2c1dea8503378543b986cbf",
       "language": "JavaScript"
     },
     "frontend/src/pages/CodeGraph.jsx": {
       "hash": "32bede0dd58d3ca89efcc4544d08ddc67b1f7908a4807db5ebbb449fda2285ff",
       "language": "JavaScript"
     },
-    "frontend/src/pages/ChangeImpactAnalyzer.jsx": {
-      "hash": "c3d0ec40eb4afe4b25ef92b3eff646270176073006f5c2155742df02c54b8d07",
-      "language": "JavaScript"
-    },
     "frontend/src/pages/Dashboard.jsx": {
       "hash": "c5f7d2c274895ae09ef382db2596dc68bcd03ae61d411ca4397db4c7a298ef58",
+      "language": "JavaScript"
+    },
+    "frontend/src/pages/ChangeImpactAnalyzer.jsx": {
+      "hash": "c3d0ec40eb4afe4b25ef92b3eff646270176073006f5c2155742df02c54b8d07",
       "language": "JavaScript"
     },
     "frontend/src/App.jsx": {
@@ -161,12 +161,12 @@
       "hash": "4e085e5547f56ef2fc0c124c866386557776f93ac2c35f4f54059272cc471361",
       "language": "JavaScript"
     },
-    "frontend/eslint.config.js": {
-      "hash": "0197d9a843aaae267303c4d1ab1a43afad1afacc7646cdf6cf94a5af6b815fb8",
-      "language": "JavaScript"
-    },
     "frontend/vite.config.js": {
       "hash": "b4e3dbc2a2e911b06d6dd75da3da1930beeac023473e6f7f5c920f9547c8aa92",
+      "language": "JavaScript"
+    },
+    "frontend/eslint.config.js": {
+      "hash": "0197d9a843aaae267303c4d1ab1a43afad1afacc7646cdf6cf94a5af6b815fb8",
       "language": "JavaScript"
     },
     "backend/api-change-test/app.js": {
@@ -205,6 +205,10 @@
       "hash": "c73c498e48aeac32bc49fe9eedbc387d6ff8cf51037b9d453bc25094196cdf52",
       "language": "JavaScript"
     },
+    "backend/src/modules/analyzer/services/classInheritance.service.js": {
+      "hash": "27fb78d8aa8ff264f9763d20fd3f58910bd7f2a98bfcd1474050b69af0b2b02d",
+      "language": "JavaScript"
+    },
     "backend/src/modules/analyzer/services/githubRepository.service.js": {
       "hash": "e6b310917c3caade0ea010839e29bdd3b545bd37784d8224022382de58413668",
       "language": "JavaScript"
@@ -215,10 +219,6 @@
     },
     "backend/src/modules/analyzer/services/dependencyGraph.service.js": {
       "hash": "17f8339f25ae24d1f50fefa49008ad9a8ebac8114083937e1638cabb4f933c71",
-      "language": "JavaScript"
-    },
-    "backend/src/modules/analyzer/services/classInheritance.service.js": {
-      "hash": "27fb78d8aa8ff264f9763d20fd3f58910bd7f2a98bfcd1474050b69af0b2b02d",
       "language": "JavaScript"
     },
     "backend/src/modules/analyzer/constants/analyzer.constants.js": {
@@ -253,8 +253,8 @@
       "hash": "8b62119b4736e1a5bc21de16d086a266bf96c16b8fffe72f152ff260036fb7af",
       "language": "JavaScript"
     },
-    "backend/src/modules/api-flow/parsers/middleware.parser.js": {
-      "hash": "2c3dfc2481074fb48df3a9f06203265bd933469df41f144dc6ce987b6c540dc7",
+    "backend/src/modules/api-flow/parsers/environment.parser.js": {
+      "hash": "2a40ea63acd2ed8080e2bee13a47e903bca95b4fe4ef5f76abefef02509492ef",
       "language": "JavaScript"
     },
     "backend/src/modules/api-flow/parsers/mountRoutes.parser.js": {
@@ -265,12 +265,16 @@
       "hash": "11f8fa7a579341d2e5fe63ceea88a4c7e2bf983734ce788541d5c85fd8b07954",
       "language": "JavaScript"
     },
-    "backend/src/modules/api-flow/parsers/environment.parser.js": {
-      "hash": "2a40ea63acd2ed8080e2bee13a47e903bca95b4fe4ef5f76abefef02509492ef",
+    "backend/src/modules/api-flow/parsers/middleware.parser.js": {
+      "hash": "2c3dfc2481074fb48df3a9f06203265bd933469df41f144dc6ce987b6c540dc7",
       "language": "JavaScript"
     },
     "backend/src/modules/api-flow/controllers/api-flow.controller.js": {
       "hash": "d089160054ade07e21cec9f5ba8cdda4cd58ffb9017fd7a15dbb45e572a2652f",
+      "language": "JavaScript"
+    },
+    "backend/src/modules/api-flow/services/endpointMatcher.service.js": {
+      "hash": "bde59035fe549e083f5075cae6bf07ac236a45104fdfdef45d64f9c038ce458b",
       "language": "JavaScript"
     },
     "backend/src/modules/api-flow/services/api-flow.service.js": {
@@ -283,10 +287,6 @@
     },
     "backend/src/modules/api-flow/services/importExport.resolver.js": {
       "hash": "e6ce2d776af6065f7b286e01688181c7c73d6c13f07de8bc49a79d31fa7090f3",
-      "language": "JavaScript"
-    },
-    "backend/src/modules/api-flow/services/endpointMatcher.service.js": {
-      "hash": "bde59035fe549e083f5075cae6bf07ac236a45104fdfdef45d64f9c038ce458b",
       "language": "JavaScript"
     },
     "backend/src/modules/api-flow/services/service.parser.js": {
@@ -305,12 +305,12 @@
       "hash": "4a7808c69523746a346bec1cf192f104cdca874f4f73f130074ea9bf8e3ac3e3",
       "language": "JavaScript"
     },
-    "backend/src/modules/change-detection/services/change-detection.service.js": {
-      "hash": "dce17307635cfc2d0f10dcea4f3c39a9a721a9cfb3bac6c411fc7fbdbf89096a",
-      "language": "JavaScript"
-    },
     "backend/src/modules/change-detection/services/repository-watcher.service.js": {
       "hash": "7d2fc1c093995eb8345694be59ff57cce9a28b0f743e0007210e6e0c715052be",
+      "language": "JavaScript"
+    },
+    "backend/src/modules/change-detection/services/change-detection.service.js": {
+      "hash": "dce17307635cfc2d0f10dcea4f3c39a9a721a9cfb3bac6c411fc7fbdbf89096a",
       "language": "JavaScript"
     },
     "backend/src/app.js": {
@@ -365,12 +365,12 @@
       "hash": "4056489bfb094a7110681349f09a789815250b865a26c40a17f19fa0c74c3fba",
       "language": "JavaScript"
     },
-    "backend/sample-project/src/Admin.js": {
-      "hash": "941a98885292bbdd3eb714b7f0e9043f136aa68f1f1f81cfec2c9edc5b54484f",
-      "language": "JavaScript"
-    },
     "backend/sample-project/src/Anonymous.js": {
       "hash": "ae6e1c704f71f645c93324e15218087bf97db453f1718181e076466554c15bdb",
+      "language": "JavaScript"
+    },
+    "backend/sample-project/src/Admin.js": {
+      "hash": "941a98885292bbdd3eb714b7f0e9043f136aa68f1f1f81cfec2c9edc5b54484f",
       "language": "JavaScript"
     },
     "backend/sample-project/src/Main.java": {
@@ -397,20 +397,16 @@
       "hash": "e85d3aeb702a2f9fb8e01c3c6fa278732d1b2f7d9ecef24b5f9697a7f4d140e9",
       "language": "JavaScript"
     },
-    "backend/test-snapshot.js": {
-      "hash": "583aab142ab435a1ed44347b780c1ef286271335791a2548ab0406fb7416b43c",
+    "backend/test-endpoint-matcher-multiple.js": {
+      "hash": "a8be6a8fec155ba87fe7746ede56d71ebbc22aa5199442349056e8ab401d83cd",
       "language": "JavaScript"
     },
     "backend/test-mount-routes-parser.js": {
       "hash": "fa3716c5b29f09525b1ad00b9105a72297db1bb5b325aaf0912c91e5862d9194",
       "language": "JavaScript"
     },
-    "backend/test-endpoint-matcher-multiple.js": {
-      "hash": "a8be6a8fec155ba87fe7746ede56d71ebbc22aa5199442349056e8ab401d83cd",
-      "language": "JavaScript"
-    },
-    "backend/test-analyzer.js": {
-      "hash": "1f8ca535645802a6211dc4940c4fd0f3bdec68121af620412ef15fe221c70cfd",
+    "backend/test-snapshot.js": {
+      "hash": "583aab142ab435a1ed44347b780c1ef286271335791a2548ab0406fb7416b43c",
       "language": "JavaScript"
     },
     "backend/test-repository-changes.js": {
@@ -421,8 +417,8 @@
       "hash": "40237aefe97b2aede7bc28044c647b1e540ee0116f3e0bcb118cac709fd9efce",
       "language": "JavaScript"
     },
-    "backend/test-change-detection.js": {
-      "hash": "a095cd02eb87a42cfa037ee1a7d947dbe95f8113833b70a708fc0f942adca8d5",
+    "backend/test-analyzer.js": {
+      "hash": "1f8ca535645802a6211dc4940c4fd0f3bdec68121af620412ef15fe221c70cfd",
       "language": "JavaScript"
     },
     "backend/test-endpoint-matcher.js": {
@@ -431,6 +427,10 @@
     },
     "backend/test-import-export.js": {
       "hash": "77ee80fcef41ab21e6fdc215c1f3965d9fe66b98f8ae43f7df652a0e4002ab77",
+      "language": "JavaScript"
+    },
+    "backend/test-change-detection.js": {
+      "hash": "a095cd02eb87a42cfa037ee1a7d947dbe95f8113833b70a708fc0f942adca8d5",
       "language": "JavaScript"
     },
     "backend/test-axios-instance.js": {

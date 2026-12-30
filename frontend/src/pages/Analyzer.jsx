@@ -7,6 +7,7 @@ import FileAnalysisResults from "../modules/analyzer/components/FileAnalysisResu
 import { useRepositoryContext } from "../modules/repository-manager/context/useRepositoryContext";
 
 function Analyzer() {
+  console.log("ANALYZER COMPONENT RENDERED");
   const {
     repositories,
     addRepository,
@@ -15,6 +16,11 @@ function Analyzer() {
     selectRepository,
     sendRepositoryFileEvent,
   } = useRepositoryContext();
+  console.log("ANALYZER CONTEXT CHECK:", {
+    repositories,
+    selectedRepository,
+    selectedRepositoryId: selectedRepository?.id,
+  });
   const {
     selectedFiles,
     selectedFolderName,
@@ -40,8 +46,8 @@ function Analyzer() {
     setCurrentPage,
     setExpandedFile,
   });
-  useEffect(() => {}, [selectedRepository, repositories, selectedFolderName]);
   useEffect(() => {
+    console.log("LIVE MONITOR EFFECT EXECUTED");
     console.log("LIVE MONITOR DEBUG:", {
       selectedRepository,
       selectedRepositoryId: selectedRepository?.id,
@@ -50,9 +56,21 @@ function Analyzer() {
       repositories,
       selectedFolderName,
     });
+    console.log("MONITOR MATCH CHECK:", {
+      selectedFolderName,
+      repositoryIdentifier: selectedRepository?.identifier,
+    });
 
-    if (selectedRepository?.source !== "local") {
-      console.log("Selected repository is not local");
+    if (
+      selectedRepository?.source !== "local" ||
+      !selectedFolderName ||
+      selectedRepository.identifier !== selectedFolderName
+    ) {
+      console.log("Repository not ready for monitoring:", {
+        selectedSource: selectedRepository?.source,
+        selectedIdentifier: selectedRepository?.identifier,
+        selectedFolderName,
+      });
       return;
     }
     console.log("Repository matching debug:", {
@@ -104,6 +122,7 @@ function Analyzer() {
   }, [
     fileChanges,
     selectedRepository,
+    repositories,
     selectedFolderName,
     sendRepositoryFileEvent,
     clearFileChanges,
@@ -111,18 +130,14 @@ function Analyzer() {
   const saveRepository = useCallback(
     (repositoryData, scanOutput) => {
       const { analysisResult, sourceFiles } = scanOutput;
-
       const optimizedAnalysisResult = { ...analysisResult };
       delete optimizedAnalysisResult.sourceFiles;
-
       const existingRepository = repositories.find(
         (repository) =>
           repository.source === repositoryData.source &&
           repository.identifier === repositoryData.identifier,
       );
-
       const repository = existingRepository || addRepository(repositoryData);
-
       updateRepository(repository.id, {
         status: "analyzed",
         totalFiles: analysisResult.files?.length || 0,
