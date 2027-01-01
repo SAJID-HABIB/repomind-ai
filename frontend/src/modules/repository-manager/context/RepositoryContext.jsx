@@ -2,10 +2,20 @@ import { io } from "socket.io-client";
 import { useEffect, useCallback, useRef, useState } from "react";
 import RepositoryContext from "./repositoryContext";
 import useRepositories from "../hooks/useRepositories";
+import useProjectFiles from "../../analyzer/hooks/useProjectFiles";
 const SELECTED_REPOSITORY_KEY = "repomind-selected-repository-id";
 
 function RepositoryProvider({ children }) {
   const repositoryStore = useRepositories();
+  const {
+    selectedFiles,
+    selectedFolderName,
+    handleFolderChange,
+    fileChanges,
+    clearFileChanges,
+  } = useProjectFiles();
+
+  const processingChangesRef = useRef(false);
   const { repositories, removeRepository: removeStoredRepository } =
     repositoryStore;
   const repositoriesRef = useRef(repositories);
@@ -25,6 +35,72 @@ function RepositoryProvider({ children }) {
       (repository) => repository.id === storedSelectedRepositoryId,
     ) || null;
 
+  const sendRepositoryFileEvent = useCallback((data) => {
+    socketRef.current?.emit("repository:file-event", data);
+  }, []);
+  useEffect(() => {
+    const isMatchingRepository =
+      selectedRepository?.source === "local" &&
+      selectedFolderName &&
+      selectedRepository.identifier === selectedFolderName;
+
+    if (!isMatchingRepository) return;
+
+    if (
+      !fileChanges.added.length &&
+      !fileChanges.modified.length &&
+      !fileChanges.deleted.length
+    ) {
+      return;
+    }
+
+    if (processingChangesRef.current) return;
+
+    processingChangesRef.current = true;
+
+    const sendChanges = async () => {
+      try {
+        for (const file of fileChanges.added) {
+          sendRepositoryFileEvent({
+            event: "add",
+            repositoryName: selectedFolderName,
+            filePath: file.webkitRelativePath.split("/").slice(1).join("/"),
+            content: await file.text(),
+          });
+        }
+
+        for (const file of fileChanges.modified) {
+          sendRepositoryFileEvent({
+            event: "change",
+            repositoryName: selectedFolderName,
+            filePath: file.webkitRelativePath.split("/").slice(1).join("/"),
+            content: await file.text(),
+          });
+        }
+
+        for (const filePath of fileChanges.deleted) {
+          sendRepositoryFileEvent({
+            event: "unlink",
+            repositoryName: selectedFolderName,
+            filePath: filePath.split("/").slice(1).join("/"),
+          });
+        }
+      } catch (error) {
+        console.error("Failed to send repository changes:", error);
+      } finally {
+        processingChangesRef.current = false;
+        clearFileChanges();
+      }
+    };
+
+    sendChanges();
+  }, [
+    fileChanges,
+    selectedRepository,
+    selectedFolderName,
+    sendRepositoryFileEvent,
+    clearFileChanges,
+  ]);
   console.log("SELECTION DEBUG:", {
     storedSelectedRepositoryId,
     selectedRepository,
@@ -36,7 +112,9 @@ function RepositoryProvider({ children }) {
     socket.on("connect", () => {
       console.log("Frontend connected to RepoMind AI backend:", socket.id);
     });
+
     socket.on("repository:file-analysis", (payload) => {
+      console.log("FILE ANALYSIS EVENT RECEIVED:", payload);
       console.log("Real-time analysis received:", payload);
       if (!payload.success) {
         console.error("Real-time analysis failed:", payload.message);
@@ -66,63 +144,52 @@ function RepositoryProvider({ children }) {
       }
 
       const existingFiles = repository.analysisResult?.files || [];
+      const existingSourceFiles = repository.sourceFiles || [];
+
+      let updatedFiles;
+      let updatedSourceFiles;
 
       if (payload.event === "unlink") {
-        const updatedFiles = existingFiles.filter(
+        updatedFiles = existingFiles.filter(
           (file) => file.file !== payload.filePath,
         );
 
-        const existingSourceFiles = repository.sourceFiles || [];
+        updatedSourceFiles = existingSourceFiles.filter(
+          (file) => file.path !== payload.filePath,
+        );
+      } else {
+        const updatedFile = payload.data?.files?.[0];
+
+        if (!updatedFile) return;
+
+        const fileIndex = existingFiles.findIndex(
+          (file) => file.file === payload.filePath,
+        );
+
+        updatedFiles = [...existingFiles];
+
+        if (fileIndex === -1) {
+          updatedFiles.push(updatedFile);
+        } else {
+          updatedFiles[fileIndex] = updatedFile;
+        }
 
         const sourceFileIndex = existingSourceFiles.findIndex(
           (file) => file.path === payload.filePath,
         );
 
-        let updatedSourceFiles = [...existingSourceFiles];
+        updatedSourceFiles = [...existingSourceFiles];
+
+        const sourceFile = {
+          path: payload.filePath,
+          content: payload.content,
+        };
 
         if (sourceFileIndex === -1) {
-          updatedSourceFiles.push({
-            path: payload.filePath,
-            content: payload.content,
-          });
+          updatedSourceFiles.push(sourceFile);
         } else {
-          updatedSourceFiles[sourceFileIndex] = {
-            ...updatedSourceFiles[sourceFileIndex],
-            content: payload.content,
-          };
+          updatedSourceFiles[sourceFileIndex] = sourceFile;
         }
-
-        repositoryStore.updateRepository(repository.id, {
-          status: "analyzed",
-          totalFiles,
-          lastAnalyzed: new Date().toLocaleString(),
-          sourceFiles: updatedSourceFiles,
-          analysisResult: {
-            ...repository.analysisResult,
-            totalFiles,
-            files: updatedFiles,
-            languageCounts,
-          },
-        });
-
-        return;
-      }
-
-      const updatedFile = payload.data?.files?.[0];
-
-      if (!updatedFile) return;
-
-      const fileIndex = existingFiles.findIndex(
-        (file) => file.file === payload.filePath,
-      );
-
-      let updatedFiles;
-
-      if (fileIndex === -1) {
-        updatedFiles = [...existingFiles, updatedFile];
-      } else {
-        updatedFiles = [...existingFiles];
-        updatedFiles[fileIndex] = updatedFile;
       }
 
       const languageCounts = {};
@@ -138,6 +205,7 @@ function RepositoryProvider({ children }) {
         status: "analyzed",
         totalFiles,
         lastAnalyzed: new Date().toLocaleString(),
+        sourceFiles: updatedSourceFiles,
         analysisResult: {
           ...repository.analysisResult,
           totalFiles,
@@ -146,11 +214,9 @@ function RepositoryProvider({ children }) {
         },
       });
     });
-
     socket.on("connect_error", (error) => {
       console.error("Frontend connection error:", error.message);
     });
-
     return () => {
       socket.disconnect();
     };
@@ -185,9 +251,6 @@ function RepositoryProvider({ children }) {
       clearSelectedRepository();
     }
   };
-  const sendRepositoryFileEvent = useCallback((data) => {
-    socketRef.current?.emit("repository:file-event", data);
-  }, []);
   const value = {
     ...repositoryStore,
     recentChanges,
@@ -197,6 +260,9 @@ function RepositoryProvider({ children }) {
     selectRepository,
     clearSelectedRepository,
     sendRepositoryFileEvent,
+    selectedFiles,
+    selectedFolderName,
+    handleFolderChange,
   };
   return (
     <RepositoryContext.Provider value={value}>

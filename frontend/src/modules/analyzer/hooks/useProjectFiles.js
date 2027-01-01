@@ -92,7 +92,6 @@ function useProjectFiles() {
 
       setSelectedFiles(files);
       setSelectedFolderName(directoryHandle.name);
-      console.log("FOLDER SELECTED:", directoryHandle.name);
       setFolderAccessGranted(true);
     } catch (error) {
       if (error.name !== "AbortError") {
@@ -108,11 +107,6 @@ function useProjectFiles() {
     });
   }, []);
   useEffect(() => {
-    console.log("MONITOR EFFECT:", {
-      folderAccessGranted,
-      selectedFolder: directoryHandleRef.current?.name,
-    });
-
     if (!folderAccessGranted) return;
 
     let checking = false;
@@ -127,7 +121,6 @@ function useProjectFiles() {
           console.warn("Folder read permission is not granted:", permission);
           return;
         }
-        console.log("MONITORING SCAN STARTED");
         const files = await readDirectory(directoryHandleRef.current);
         const previousFiles = previousFilesRef.current;
 
@@ -143,7 +136,6 @@ function useProjectFiles() {
         files.forEach((file) => {
           const oldSignature = previousFiles.get(file.webkitRelativePath);
           const newSignature = `${file.size}:${file.lastModified}`;
-
           if (!oldSignature) {
             added.push(file);
           } else if (oldSignature !== newSignature) {
